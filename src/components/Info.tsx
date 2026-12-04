@@ -38,19 +38,84 @@ export function HowToRead({ spot }: { spot: SpotConfig }) {
         <div>
           <dt>Tide</dt>
           <dd>
-            Height above chart datum, as in tide tables. Times and heights are computed
-            from an open numerical model calibrated against the official predictions for
-            the port of {spot.name}; treat them as indicative, not official.
+            Height above chart datum, as in tide tables. Times and heights are computed from
+            an open numerical model calibrated against the official predictions for the port
+            of {spot.name}; treat them as indicative, not official.
           </dd>
         </div>
         <div>
           <dt>Visibility</dt>
           <dd>
-            Never measured anywhere. It is inferred here from chop, swell and wind — judge
-            it on the spot.
+            Never measured anywhere. The figure shown is inferred from chop, swell, wind and
+            current with a simple published rule — judge it on the spot.
           </dd>
         </div>
       </dl>
+    </section>
+  );
+}
+
+export function AboutData({ spot }: { spot: SpotConfig }) {
+  return (
+    <section className="section info" aria-labelledby="about-title">
+      <div className="section-head">
+        <h2 id="about-title">Where every number comes from</h2>
+        <p className="muted">Nothing on this page is typed in by hand: the forecast is fetched live.</p>
+      </div>
+      <div className="about-grid">
+        <div>
+          <h3>Live data (Open-Meteo, no key)</h3>
+          <ul>
+            <li>Swell, chop, period, current, water temperature, sea level — Marine API.</li>
+            <li>Wind, gusts, air temperature, rain — Forecast API.</li>
+            <li>Models: Météo-France MFWAM (waves), Météo-France SMOC (currents, tide, SST), DWD ICON (wind).</li>
+          </ul>
+          <p className="muted small">
+            Data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer noopener">Open-Meteo.com</a>{' '}
+            (CC BY 4.0).
+          </p>
+        </div>
+        <div>
+          <h3>Computed in your browser</h3>
+          <ul>
+            <li>Tide heights and high/low water, from the 15-minute sea-level series.</li>
+            <li>Sunrise, first light, sunset and day length from the solar position.</li>
+            <li>Moon phase and illumination from the lunar age.</li>
+            <li>Two-hour blocks, ratings and the best window.</li>
+            <li>Visibility: a rule-of-thumb estimate, clearly marked as such.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Calibration for {spot.name}</h3>
+          <p className="small">
+            The tide model reports heights above mean sea level and runs slightly ahead of the
+            official tables. Two constants per location correct that; they were fitted against
+            the published high/low waters (4–12 events per port):
+          </p>
+          <dl className="kv compact">
+            <div>
+              <dt>Chart-datum offset</dt>
+              <dd>{spot.datum.toFixed(2)} m</dd>
+            </div>
+            <div>
+              <dt>Time correction</dt>
+              <dd>+{spot.tideShiftMin} min</dd>
+            </div>
+            <div>
+              <dt>Amplitude scale</dt>
+              <dd>×{spot.tideScale.toFixed(2)}</dd>
+            </div>
+            <div>
+              <dt>Coefficient unit</dt>
+              <dd>{spot.coefficientUnit != null ? `${spot.coefficientUnit.toFixed(2)} m` : 'not published here'}</dd>
+            </div>
+          </dl>
+          <p className="muted small">
+            These are the only stored constants. The full list is in{' '}
+            <code>src/config.ts</code> and the fit quality in <code>PARITY.md</code>.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -60,21 +125,20 @@ export function Footer({ spot }: { spot: SpotConfig }) {
     <footer className="footer">
       <div className="wrap footer-inner">
         <p>
-          <strong>Sea conditions for {spot.name}.</strong> Wave, wind, water and current
-          data by{' '}
+          <strong>Sea conditions for {spot.name}.</strong> Wave, wind, water and current data
+          by{' '}
           <a href="https://open-meteo.com/" target="_blank" rel="noreferrer noopener">
             Open-Meteo
           </a>{' '}
           (CC BY 4.0), from the Météo-France MFWAM / SMOC and DWD models.
         </p>
         <p className="small">
-          Sea conditions are a forecast, not a guarantee. Tides are computed from an open
-          model and are not official predictions — never use this page for navigation.
-          Never dive alone.
+          Sea conditions are a forecast, not a guarantee. Tides are computed from an open model
+          and are not official predictions — never use this page for navigation. Never dive alone.
         </p>
         <p className="small muted">
-          Updated {new Date().toLocaleString('en-GB', { hour12: false })} · forecasts
-          refresh roughly every 30 minutes.
+          Updated {new Date().toLocaleString('en-GB', { hour12: false })} · forecasts refresh
+          roughly every 30 minutes.
         </p>
       </div>
     </footer>

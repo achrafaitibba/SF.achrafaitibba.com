@@ -65,3 +65,50 @@ First light, sunset and daylight duration match to the minute.
 4. **Tide source.** The reference uses SHOM's official predictions. This site
    computes tides from the SMOC model with per-port calibration constants; the
    numbers agree to ~2 cm and ~3 min but are **not** official predictions.
+
+
+## All 51 locations
+
+Tide calibration was re-fitted per port against 3 days of published high/low
+waters (11–12 events each). Three constants per port are stored (datum offset,
+time correction, amplitude scale); the coefficient unit is fitted by least
+squares where the reference publishes a coefficient. The amplitude scale
+matters: the model overestimates the tide at some ports (El Jadida ×0.71,
+Temara ×0.89) and underestimates at others (Tanger ×1.06, Dakhla ×1.04).
+
+| Metric | Atlantic / Strait ports | Mediterranean ports |
+|---|---|---|
+| Mean high/low time error | 2–6 min | 5–25 min (tide < 0.5 m, marked *indicative*) |
+| Height residual (sd) | 0.02–0.08 m | 0.1–0.3 m (reference itself is inconsistent there) |
+
+Spot check (4 Dec 2026, reference → ours):
+
+| Port | Reference | Ours |
+|---|---|---|
+| Casablanca | 04:36 / 10:48 / 17:07 / 23:18 | 04:37 / 10:52 / 17:02 / 23:22 |
+| Mohammedia | 04:38 / 10:49 / 17:07 / 23:20 | 04:37 / 10:52 / 17:07 / 23:22 |
+| Temara | 04:39 / 10:51 / 17:10 / 23:20 | 04:38 / 10:53 / 17:08 / 23:23 |
+| Tangier | 05:05 / 11:13 / 17:41 / 23:44 | 04:59 / 11:14 / 17:36 / 23:44 |
+| Dakhla | 03:01 / 09:07 / 15:31 / 21:39 | 02:59 / 09:07 / 15:29 / 21:44 |
+| El Jadida | 04:40 / 10:52 / 17:11 / 23:23 | 04:44 / 10:52 / 17:14 / 23:22 |
+| Safi | 04:32 / 10:44 / 17:05 / 23:15 | 04:27 / 10:42 / 17:05 / 23:12 |
+
+## Visibility
+
+Not measured anywhere (the reference says the same). This site shows an
+estimate from chop, swell, wind and current, labelled as estimated and given as
+a range. The formula is in `src/lib/visibility.ts`; it is a documented starting
+point, not a calibrated measurement.
+
+## Hard-coded values
+
+Audit: the only stored numbers are
+
+1. per-location tide calibration (`src/config.ts`): datum offset, time
+   correction, coefficient unit;
+2. the rating bands (`src/lib/score.ts`), calibrated against the reference;
+3. the visibility coefficients (`src/lib/visibility.ts`), documented heuristic.
+
+Every other value — swell, period, chop, wind, current, water temperature, air
+temperature, tide heights, sunrise, moon — is fetched live or computed from the
+response in the browser.

@@ -18,7 +18,7 @@ export function buildTideSeries(
   for (let i = 0; i < minutely.time.length; i++) {
     const v = minutely.sea_level_height_msl[i];
     if (v == null || !Number.isFinite(v)) continue;
-    out.push({ t: parseUTC(minutely.time[i]) + shift, h: v + spot.datum });
+    out.push({ t: parseUTC(minutely.time[i]) + shift, h: spot.datum + spot.tideScale * v });
   }
   out.sort((a, b) => a.t - b.t);
   return out;
@@ -43,9 +43,20 @@ export function tideAt(series: TideSample[], t: number): number | null {
   return a.h + (b.h - a.h) * f;
 }
 
-/** High/low water between two instants, refined with a 3-point parabola. */
-export function tideEvents(series: TideSample[], from: number, to: number): TideEvent[] {
-  const out: TideEvent[] = [];
+/**
+ * High/low water between two instants, refined with a 3-point parabola.
+ *
+ * `prominence` (metres) discards micro-extrema: on the Mediterranean coast the
+ * tide is only a few tens of centimetres, and the 3-hourly model grid produces
+ * noise that would otherwise show up as a dozen "high waters" a day.
+ */
+export function tideEvents(
+  series: TideSample[],
+  from: number,
+  to: number,
+  prominence = 0.04,
+): TideEvent[] {
+  const raw: TideEvent[] = [];
   for (let i = 1; i < series.length - 1; i++) {
     const a = series[i - 1].h;
     const b = series[i].h;
@@ -60,10 +71,24 @@ export function tideEvents(series: TideSample[], from: number, to: number): Tide
     const step = series[i + 1].t - series[i].t;
     const t = series[i].t + off * step;
     const h = b - 0.25 * (a - c) * off;
-    if (t < from || t >= to) continue;
-    out.push({ type, t, h });
+    raw.push({ type, t, h });
   }
-  return out;
+
+  // Keep only alternating extrema that are separated by a real rise/fall.
+  const deduped: TideEvent[] = [];
+  for (const e of raw) {
+    const last = deduped[deduped.length - 1];
+    if (last && last.type === e.type) {
+      if ((e.type === 'high' && e.h > last.h) || (e.type === 'low' && e.h < last.h)) {
+        deduped[deduped.length - 1] = e;
+      }
+      continue;
+    }
+    if (last && Math.abs(e.h - last.h) < prominence) continue;
+    deduped.push(e);
+  }
+
+  return deduped.filter((e) => e.t >= from && e.t < to);
 }
 
 /** Highest minus lowest water over a window (sampled every 5 minutes). */

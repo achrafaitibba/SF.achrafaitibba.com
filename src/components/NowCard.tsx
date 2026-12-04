@@ -1,7 +1,9 @@
 import type { Conditions } from '../types';
 import type { SpotConfig } from '../config';
 import { compass, m1, timeOf, RANK_CLASS } from '../lib/format';
+import { RANK_LABEL } from '../types';
 import { scoreConditions, verdictAnswer, verdictNote } from '../lib/score';
+import { estimateVisibility } from '../lib/visibility';
 import { fmtLongDate } from '../lib/time';
 
 interface Props {
@@ -16,6 +18,7 @@ export function NowCard({ conditions, spot }: Props) {
     ? { score: block.score, limiting: block.limiting }
     : scoreConditions({ sea: now.wave, wind: now.wind, chop: now.chop, current: now.current });
 
+  const visibility = estimateVisibility({ ...now, coast: spot.coast });
   const tidePreview = today.tideEvents.slice(0, 4);
 
   return (
@@ -25,9 +28,19 @@ export function NowCard({ conditions, spot }: Props) {
           <p className="eyebrow">Right now · {fmtLongDate(today.date)}</p>
           <h2 id="now-title" className="now-verdict">
             <span className={`dot dot-${RANK_CLASS[score]}`} aria-hidden="true" />
-            {score === 3 ? 'Excellent' : score === 2 ? 'Good' : score === 1 ? 'Fair' : 'Poor'}
+            {RANK_LABEL[score]}
           </h2>
           <p className="now-note">{verdictNote(score, limiting)}</p>
+          <p className="visibility">
+            <span className="vis-label">Visibility</span>
+            <span className="vis-value">
+              ≈ {visibility.minM}–{visibility.maxM} m
+            </span>
+            <span className={`vis-tag vis-${visibility.label.toLowerCase().replace(' ', '-')}`}>
+              {visibility.label}
+            </span>
+            <span className="vis-note">estimated from chop and swell — never measured</span>
+          </p>
         </div>
         <div className="now-metrics" role="list">
           <Metric label="Swell" value={`${m1(now.swell)} m`} sub={`${Math.round(now.period)} s · ${compass(now.swellDir)}`} />
@@ -50,7 +63,8 @@ export function NowCard({ conditions, spot }: Props) {
 
         <div className="today-tides">
           <h3>
-            Tides at {spot.name} today <span className="coef">coef. {today.coefficient}</span>
+            Tides at {spot.name} today
+            {today.coefficient != null && <span className="coef">coef. {today.coefficient}</span>}
           </h3>
           <div className="tide-events">
             {tidePreview.map((e, i) => (
@@ -73,8 +87,10 @@ export function NowCard({ conditions, spot }: Props) {
             </p>
           )}
           <p className="tide-note">
-            Heights above chart datum. Tide times and heights computed from an open
-            numerical model, calibrated against the official tables for the port.
+            Heights above chart datum. Times and heights computed from an open numerical model,
+            calibrated against the official tables for the port.
+            {spot.tideQuality === 'indicative' &&
+              ' On this coast the tide is only a few tens of centimetres — treat the times as indicative.'}
           </p>
         </div>
       </div>

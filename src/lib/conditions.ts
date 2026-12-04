@@ -116,6 +116,7 @@ export function buildConditions(
     const from = Date.parse(`${date}T00:00:00Z`) + offsetMs;
     const to = from + DAY_MS;
     const range = tideRange(tide, from, to);
+    const eventProminence = Math.max(0.03, range * 0.08);
     return {
       date,
       hours: dayHours,
@@ -124,9 +125,9 @@ export function buildConditions(
       swellMax: summary.swell,
       periodMax: summary.period,
       windMax: summary.wind,
-      tideEvents: tideEvents(tide, from, to),
+      tideEvents: tideEvents(tide, from, to, eventProminence),
       tideRange: range,
-      coefficient: coefficient(range, spot.coefficientUnit),
+      coefficient: spot.coefficientUnit ? coefficient(range, spot.coefficientUnit) : null,
       astro: computeAstro(date, spot),
     };
   };

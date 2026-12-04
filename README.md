@@ -1,7 +1,7 @@
 # SF.achrafaitibba.com
 
-Sea conditions, tides and the best spearfishing hours for Casablanca, Morocco —
-a single static page with **no backend and no API key**.
+Sea conditions, tides and the best spearfishing hours for **51 locations on the
+Moroccan coast** — a single static page with **no backend and no API key**.
 
 Live: <https://SF.achrafaitibba.com>
 
@@ -14,6 +14,9 @@ Live: <https://SF.achrafaitibba.com>
 - Seven-day outlook with a rating per day and a "best window".
 - The day in 2-hour blocks and an hour-by-hour table (05:00–21:00).
 - Sunrise, first light, sunset, daylight, moon phase and air temperature.
+- An estimated visibility range (clearly marked as an estimate).
+- A location picker grouped by coast (Mediterranean, North Atlantic, Central
+  Atlantic, South & Sahara) and `?spot=` / `?day=` URL parameters.
 
 ## Data
 
@@ -22,6 +25,7 @@ Live: <https://SF.achrafaitibba.com>
 | Waves, swell, chop, current, SST, sea level | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) (Météo-France MFWAM + SMOC) |
 | Wind, gusts, air temperature | [Open-Meteo Forecast](https://open-meteo.com/en/docs) (DWD ICON) |
 | Sunrise / sunset / twilight / moon | computed in the browser |
+| Visibility | computed in the browser (rule of thumb, not measured) |
 
 Open-Meteo data is CC BY 4.0. Free, non-commercial, keyless.
 
@@ -61,7 +65,9 @@ npm run preview
 
 `?day=YYYY-MM-DD` selects a day of the seven-day window.
 
-Spot constants live in [`src/config.ts`](src/config.ts); the tide engine is
+Per-location constants (chart-datum offset, tide time correction, coefficient
+unit) live in [`src/config.ts`](src/config.ts); they are the only stored values
+and were fitted against published tide tables for each port. The tide engine is
 [`src/lib/tide.ts`](src/lib/tide.ts), ratings [`src/lib/score.ts`](src/lib/score.ts),
 aggregation [`src/lib/conditions.ts`](src/lib/conditions.ts).
 

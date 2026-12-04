@@ -21,7 +21,8 @@ export function Planning({ day }: Props) {
       <div className="plan-grid">
         <div className="plan-card">
           <h3>
-            Tides <span className="coef">coef. {day.coefficient}</span>
+            Tides
+            {day.coefficient != null && <span className="coef">coef. {day.coefficient}</span>}
           </h3>
           <p className="muted small">Range {m1(day.tideRange)} m</p>
           <ul className="tide-list">

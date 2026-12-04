@@ -90,7 +90,7 @@ export interface DayView {
   windMax: number;
   tideEvents: TideEvent[];
   tideRange: number;
-  coefficient: number;
+  coefficient: number | null;
   astro: Astro;
 }
 

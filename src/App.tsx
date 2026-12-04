@@ -9,7 +9,8 @@ import { AtAGlance } from './components/AtAGlance';
 import { Planning } from './components/Planning';
 import { TideCurve } from './components/TideCurve';
 import { HourlyTable } from './components/HourlyTable';
-import { Footer, HowToRead } from './components/Info';
+import { SpotPicker } from './components/SpotPicker';
+import { AboutData, Footer, HowToRead } from './components/Info';
 
 type Status = 'loading' | 'ready' | 'error';
 
@@ -21,8 +22,26 @@ function readParam(name: string): string | null {
   }
 }
 
+function writeParam(name: string, value: string | null) {
+  try {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+    window.history.replaceState(null, '', url);
+  } catch {
+    /* ignore */
+  }
+}
+
+function coordsLabel(lat: number, lon: number): string {
+  const la = `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'}`;
+  const lo = `${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
+  return `${la} ${lo}`;
+}
+
 export default function App() {
-  const spot = useMemo(() => resolveSpot(readParam('spot')), []);
+  const [spotSlug, setSpotSlug] = useState<string>(() => readParam('spot') ?? 'casablanca');
+  const spot = useMemo(() => resolveSpot(spotSlug), [spotSlug]);
   const [raw, setRaw] = useState<RawConditions | null>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [stale, setStale] = useState(false);
@@ -33,6 +52,7 @@ export default function App() {
     (isRefresh = false) => {
       let cancelled = false;
       const cached = readCache(spot);
+      setStatus((s) => (cached ? s : 'loading'));
       if (cached && cached.ageMs < CACHE_TTL_MS) {
         setRaw(cached);
         setStatus('ready');
@@ -65,7 +85,11 @@ export default function App() {
     [spot],
   );
 
-  useEffect(() => load(false), [load]);
+  useEffect(() => {
+    setRaw(null);
+    setDate(readParam('day') ?? '');
+    return load(false);
+  }, [load, spot]);
 
   useEffect(() => {
     const tick = () => {
@@ -90,19 +114,27 @@ export default function App() {
 
   useEffect(() => {
     if (!conditions) return;
-    document.title = `${conditions.selected.date === conditions.today.date ? 'Today' : fmtLongDate(conditions.selected.date)} · ${spot.name} — sea conditions and tides`;
+    document.title = `${spot.name} — sea conditions and tides`;
   }, [conditions, spot.name]);
 
-  const select = (next: string) => {
+  const selectDay = (next: string) => {
     setDate(next);
+    writeParam('day', next);
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('day', next);
-      window.history.replaceState(null, '', url);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
       /* ignore */
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const selectSpot = (slug: string) => {
+    setSpotSlug(slug);
+    writeParam('spot', slug);
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      /* ignore */
+    }
   };
 
   return (
@@ -125,7 +157,7 @@ export default function App() {
             <div>
               <p className="brand-name">Sea conditions</p>
               <h1>
-                {spot.name} <span className="coords">{spot.coast} · 33.60°N 7.70°W</span>
+                {spot.name} <span className="coords">{spot.coast} · {coordsLabel(spot.lat, spot.lon)}</span>
               </h1>
             </div>
           </div>
@@ -140,6 +172,7 @@ export default function App() {
                 })}
               </span>
             )}
+            <SpotPicker current={spot} onSelect={selectSpot} />
           </div>
         </div>
       </header>
@@ -172,7 +205,7 @@ export default function App() {
                   role="tab"
                   aria-selected={d.date === conditions.selected.date}
                   className={`day-tab ${d.date === conditions.selected.date ? 'is-active' : ''}`}
-                  onClick={() => select(d.date)}
+                  onClick={() => selectDay(d.date)}
                 >
                   {d.date === conditions.today.date ? 'Today' : fmtLongDate(d.date).split(' ')[0]}
                 </button>
@@ -184,15 +217,15 @@ export default function App() {
             <WeekCards
               conditions={conditions}
               selected={conditions.selected.date}
-              onSelect={select}
+              onSelect={selectDay}
             />
 
             <AtAGlance day={conditions.selected} />
 
-            <section className="section" aria-labelledby="planning-wrap-title">
+            <section className="section" aria-labelledby="curve-title">
               <div className="section-head">
-                <h2 id="planning-wrap-title" className="sr-only">
-                  Planning
+                <h2 id="curve-title" className="sr-only">
+                  Tide curve
                 </h2>
               </div>
               <TideCurve day={conditions.selected} />
@@ -203,6 +236,8 @@ export default function App() {
             <HourlyTable day={conditions.selected} />
 
             <HowToRead spot={spot} />
+
+            <AboutData spot={spot} />
           </>
         )}
       </main>

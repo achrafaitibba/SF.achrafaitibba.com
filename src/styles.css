@@ -731,9 +731,35 @@ button {
 }
 
 .curve-label {
-  font-size: 8px;
+  font-size: 10.5px;
   fill: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.curve-label.high {
+  fill: var(--good);
+}
+
+.curve-label.low {
+  fill: var(--ink-2);
+}
+
+.curve-grid {
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.curve-axis-label {
+  font-size: 9.5px;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.curve-hour-label {
+  font-size: 9.5px;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- planning ---------- */
@@ -929,4 +955,262 @@ table.hourly tbody th {
 .footer .small {
   color: var(--muted);
   font-size: 12px;
+}
+
+
+/* ---------- spot picker ---------- */
+
+.head-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.spot-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.spot-button:hover {
+  border-color: var(--accent);
+}
+
+.spot-button-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spot-button-name {
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 24, 28, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 8px;
+}
+
+.modal-head h2 {
+  font-size: 16px;
+}
+
+.modal-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.modal-close:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.modal-search {
+  margin: 6px 18px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.modal-search:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.modal-list {
+  overflow-y: auto;
+  padding: 0 18px 18px;
+}
+
+.modal-group + .modal-group {
+  margin-top: 14px;
+}
+
+.modal-coast {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.modal-spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modal-spot {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.modal-spot:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.modal-spot.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- visibility ---------- */
+
+.visibility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  font-size: 13px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.vis-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.vis-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vis-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.vis-clear {
+  background: var(--exc-soft);
+  color: var(--exc);
+}
+.vis-good {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.vis-moderate {
+  background: var(--fair-soft);
+  color: var(--fair);
+}
+.vis-poor,
+.vis-very-poor {
+  background: var(--poor-soft);
+  color: var(--poor);
+}
+
+.vis-note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- about the data ---------- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-grid > div {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 14px;
+}
+
+.about-grid h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.about-grid ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.about-grid li + li {
+  margin-top: 4px;
+}
+
+.kv.compact {
+  margin-top: 8px;
+}
+
+.kv.compact dt,
+.kv.compact dd {
+  font-size: 12.5px;
 }
