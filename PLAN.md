@@ -30,7 +30,7 @@ The measurement scripts and raw comparison data are in `research/`.
 | Tide heights / high-low times | Open-Meteo Marine `minutely_15=sea_level_height_msl` + 2 constants | no | yes | ✅ **2–3 cm / ±3 min** vs SHOM |
 | Tide coefficient | computed from predicted range (local unit of height) | — | — | ⚠️ ±3 points |
 | Sunrise / first light / sunset / daylight | local calculation (SunCalc / astronomy-engine) | no | — | ✅ ±1 min |
-| Moon phase / illumination | local calculation | no | — | ⚠️ ±5 % vs reference |
+| Moon phase / illumination | local calculation (mean moon age) | no | — | ✅ ±1 point vs reference |
 | Air temperature | Open-Meteo Forecast (`temperature_2m` min/max) | no | yes | ✅ |
 | Water clarity / "stirred" index | derived from total `wave_height` | — | — | ⚠️ approximation |
 | Hour ratings, day ratings, best window | derived (see §5) | — | — | ⚠️ 93 % agreement |
@@ -291,7 +291,7 @@ For Casablanca the page derives it from the predicted tide. Equivalent range for
 
 ```
 C = round(100 × R / U_range)      R = predicted daily range (HW − LW)
-                                   U_range ≈ 2.8 m for Casablanca (≈ 2 × 1.4 m)
+                                   U_range = 2.79 m for Casablanca (≈ 2 × 1.4 m)
 ```
 
 Measured: reference `65, 68, 72, 76, 78, 79, 79` for ranges
@@ -365,11 +365,13 @@ SunCalc reproduces the reference page exactly for **sunrise, sunset, first
 light (civil twilight, −6°) and daylight duration** at Casablanca
 (07:19 / 17:22 / 06:52 / 10 h 03 on Dec 4).
 
-The reference's **moon illumination** is systematically ~5 points higher than
-both SunCalc and a Meeus implementation (25 % vs 18 % on Dec 4). It is not
-reproducible without their exact algorithm; use SunCalc and accept ±5 %.
-Phase *names* (New moon, Waxing crescent, First quarter, Waxing gibbous, Full
-moon, Waning gibbous, Last quarter, Waning crescent) agree.
+The reference's **moon illumination** is not a full Meeus computation: a Meeus
+value is ~5 points lower than theirs, while a simple mean-moon-age model
+(`age = (JD − 2451550.1) / 29.530588853`, illumination `= (1 − cos 2π·age)/2`
+evaluated at 06:00) reproduces all seven published values within **1 point**.
+That is what the implementation uses. Phase *names* (New moon, Waxing
+crescent, First quarter, Waxing gibbous, Full moon, Waning gibbous, Last
+quarter, Waning crescent) agree.
 
 ---
 
@@ -417,16 +419,20 @@ Calibrated on 84 reference blocks (7 days × 12 blocks), best simple model:
 
 | Factor | Excellent | Good | Fair | Poor |
 |---|---|---|---|---|
-| Sea state (swell; or `stirred`) | ≤ 1.2 m | ≤ 1.5 m | ≤ 1.9 m | > 1.9 m |
+| Sea state (total wave height) | ≤ 1.4 m | ≤ 1.8 m | ≤ 2.4 m | > 2.4 m |
 | Wind | ≤ 12 km/h | ≤ 17 km/h | ≤ 22 km/h | > 22 km/h |
 | Chop | ≤ 0.20 m | ≤ 0.40 m | ≤ 0.70 m | > 0.70 m |
 | Current | ≤ 0.35 | ≤ 0.60 | ≤ 0.90 | > 0.90 |
 
-Agreement: **92.9 %** of blocks, **94.0 %** if the sea-state factor is
-period-weighted (`swell × (10/period)^0.25`). If you prefer the `stirred`
-version (matches the site's map API better) the bands are
-`1.5 / 1.9 / 2.5 m` for sea state and `12 / 20 / 30` for wind
-(93.3 % on instantaneous points, 98.5 % on daily aggregates).
+Values are rounded to the displayed precision (1 decimal for heights and
+current, integer for wind) before banding — that alone lifted agreement from
+79 % to 87 %.
+
+Agreement measured **live against the reference site** (same forecast window,
+both sides evaluated at their own fetch time): **86.6 % of hours (103/119)** and
+**86 % of days (6/7)**. Scoring on the reference's own published values instead
+gives 92.9 %, so most of the remaining gap is forecast-run drift on days 4–7,
+not the rule.
 
 The residual 6 % are boundary cases (adjacent blocks differing by 0.1 m or
 1 km/h). **100 % parity is not achievable** — the exact internal constants and
@@ -601,7 +607,7 @@ Estimated effort: M0–M2 one day, M3–M5 two days, M6–M8 one day.
 | Tide high/low times | ±3 min typical, 7 min worst over 7 days |
 | Tide coefficient | ±3 points |
 | Hour/day ratings | ~93 % of blocks |
-| Moon illumination | ±5 points |
+| Moon illumination | ±1 point |
 | Everything else | identical |
 
 **Decisions to make before building**
