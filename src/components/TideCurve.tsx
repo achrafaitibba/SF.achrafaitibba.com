@@ -92,7 +92,7 @@ export function TideCurve({ day }: Props) {
   return (
     <div className="tide-curve" ref={ref}>
       <div className="curve-head">
-        <span className="eyebrow">{t('common.tideCurve')}</span>
+        <span className="eyebrow">{t('common.tideCurve')} · {t('time.utc')}</span>
         <span className="muted">{rangeText}</span>
       </div>
 
@@ -101,7 +101,7 @@ export function TideCurve({ day }: Props) {
         width={width}
         height={height}
         role="img"
-        aria-label={t('curve.aria', { date: formatLongDate(day.date) })}
+        aria-label={`${t('curve.aria', { date: formatLongDate(day.date) })} — ${t('time.utc')}`}
         style={{ maxWidth: '100%', display: 'block' }}
       >
         <rect

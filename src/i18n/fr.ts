@@ -44,6 +44,10 @@ export const fr: Record<TranslationKey, string> = {
   'unit.c': '°C',
   'unit.min': 'min',
   'unit.h': 'h',
+  'time.utc': 'UTC',
+  'time.allTimesUtc': 'Toutes les heures sont en UTC.',
+  'time.utcNote':
+    'Toutes les heures sont en UTC — pas à l’heure locale marocaine. Le Maroc est à UTC+1 (UTC+0 pendant le Ramadan), et cette page ne change pas avec les changements d’heure locaux ou d’été.',
 
   // ---------- ranks ----------
   'rank.exc': 'Excellent',
@@ -200,6 +204,7 @@ export const fr: Record<TranslationKey, string> = {
   'hourly.noWindow': 'Aucune fenêtre exploitable de jour aujourd’hui',
   'hourly.highlight': 'Surligner la fenêtre de chasse',
   'hourly.hour': 'Heure',
+  'hourly.hourUtc': 'Heure (UTC)',
   'hourly.state': 'État',
   'hourly.fish': 'Poissons',
   'hourly.fishRange': '1–5',
@@ -240,8 +245,11 @@ export const fr: Record<TranslationKey, string> = {
   'info.text.current':
     'Dérive de surface. Au-delà d’environ 1 km/h, tenir sa position devient un vrai effort, même par mer plate.',
   'info.term.tide': 'Marée',
+  'info.term.time': 'Heures',
   'info.text.tide':
     'Hauteur au-dessus du zéro des cartes, comme dans les annuaires de marée. Heures et hauteurs sont calculées à partir d’un modèle numérique ouvert, calibré sur les prédictions officielles du port de {spot} ; à considérer comme indicatives, non officielles.',
+  'info.text.time':
+    'Les heures de marée, de lever et coucher du soleil et de fenêtre de chasse sont en UTC. Le Maroc est à UTC+1 (UTC+0 pendant le Ramadan) ; la page reste en UTC pour qu’un futur changement d’heure ne décale pas les prévisions.',
   'info.term.visibility': 'Visibilité',
   'info.text.visibility':
     'Jamais mesurée nulle part. Le chiffre affiché est déduit du clapot, de la houle, du vent et du courant par une règle simple publiée — jugez sur place.',
@@ -298,7 +306,7 @@ export const fr: Record<TranslationKey, string> = {
     'Les conditions de mer sont une prévision, pas une garantie. Les marées sont calculées à partir d’un modèle ouvert et ne sont pas des prédictions officielles — n’utilisez jamais cette page pour la navigation. L’activité des poissons est un indice calculé, pas une mesure. Ne plongez jamais seul.',
   'footer.guide': 'Guide des poissons — espèces, tailles légales et saisons',
   'footer.updated':
-    'Mis à jour le {date} · les prévisions sont rafraîchies environ toutes les 30 minutes.',
+    'Mis à jour le {date} UTC · les prévisions sont rafraîchies environ toutes les 30 minutes.',
 
   // ---------- spot picker ----------
   'picker.location': 'Lieu',

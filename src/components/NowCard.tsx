@@ -1,6 +1,6 @@
 import type { Conditions } from '../types';
 import type { SpotConfig } from '../config';
-import { timeOf, RANK_CLASS } from '../lib/format';
+import { RANK_CLASS } from '../lib/format';
 import { RANK_KEY } from '../types';
 import {
   limitingNoteKey,
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function NowCard({ conditions, spot }: Props) {
-  const { t, n1, formatLongDate, compass, spotName } = useI18n();
+  const { t, n1, formatLongDate, formatClock, compass, spotName } = useI18n();
   const { now, today, tomorrow, readAt } = conditions;
   const block = today.blocks.find((b) => b.startHour === Math.floor(now.hour / 2) * 2);
   const { score, limiting } = block
@@ -84,7 +84,7 @@ export function NowCard({ conditions, spot }: Props) {
           <Metric
             label={t('metric.tide')}
             value={`${n1(conditions.nowTide)} ${t('unit.m')}`}
-            sub={t('metric.atTime', { time: timeOf(readAt) })}
+            sub={t('metric.atTime', { time: formatClock(readAt) })}
           />
         </div>
       </div>
@@ -119,7 +119,7 @@ export function NowCard({ conditions, spot }: Props) {
                 <span className="tide-kind">
                   {e.type === 'high' ? t('tide.highWater') : t('tide.lowWater')}
                 </span>
-                <span className="tide-time">{timeOf(e.t)}</span>
+                <span className="tide-time">{formatClock(e.t)}</span>
                 <span className="tide-height">{n1(e.h)} {t('unit.m')}</span>
               </div>
             ))}
@@ -130,7 +130,7 @@ export function NowCard({ conditions, spot }: Props) {
               {tomorrow.tideEvents.slice(0, 3).map((e, i) => (
                 <span key={i}>
                   {i > 0 && ' · '}
-                  {e.type === 'high' ? t('common.high') : t('common.low')} {timeOf(e.t)}
+                  {e.type === 'high' ? t('common.high') : t('common.low')} {formatClock(e.t)}
                 </span>
               ))}
             </p>

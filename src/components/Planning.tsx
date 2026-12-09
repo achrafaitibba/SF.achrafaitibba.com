@@ -1,6 +1,5 @@
 import type { DayView, TideType } from '../types';
 import { RANK_KEY } from '../types';
-import { timeOf } from '../lib/format';
 import { useI18n, type TranslationKey } from '../i18n';
 
 interface Props {
@@ -14,7 +13,7 @@ const TIDE_LABEL: Record<TideType, TranslationKey> = {
 };
 
 export function Planning({ day }: Props) {
-  const { t, n1, formatDuration } = useI18n();
+  const { t, n1, formatDuration, formatClock, formatClockRange } = useI18n();
   const temps = day.hours.map((h) => h.air);
   const airMin = Math.min(...temps);
   const airMax = Math.max(...temps);
@@ -34,14 +33,14 @@ export function Planning({ day }: Props) {
           <p className="eyebrow">{t('planning.when')}</p>
           <h3 className="hunt-time">
             {best
-              ? `${timeOf(best.start)} – ${timeOf(best.end)}`
+              ? formatClockRange(best.start, best.end)
               : t('planning.noWindow')}
           </h3>
           {best ? (
             <p className="hunt-sub">
               {best.fallback
                 ? t('planning.bestBlock')
-                : t('planning.slackAt', { time: timeOf(best.event) })}{' '}
+                : t('planning.slackAt', { time: formatClock(best.event) })}{' '}
               ·{' '}
               {t('planning.seaFish', {
                 rank: t(`rank.${RANK_KEY[best.seaRank]}` as TranslationKey),
@@ -100,7 +99,7 @@ export function Planning({ day }: Props) {
                 <span className={`tide-kind ${e.type}`}>
                   {e.type === 'high' ? t('tide.highWater') : t('tide.lowWater')}
                 </span>
-                <span className="tide-time">{timeOf(e.t)}</span>
+                <span className="tide-time">{formatClock(e.t)}</span>
                 <span className="tide-height">{n1(e.h)} {t('unit.m')}</span>
               </li>
             ))}
@@ -112,15 +111,15 @@ export function Planning({ day }: Props) {
           <dl className="kv">
             <div>
               <dt>{t('planning.firstLight')}</dt>
-              <dd>{timeOf(day.astro.firstLight)}</dd>
+              <dd>{formatClock(day.astro.firstLight)}</dd>
             </div>
             <div>
               <dt>{t('planning.sunrise')}</dt>
-              <dd>{timeOf(day.astro.sunrise)}</dd>
+              <dd>{formatClock(day.astro.sunrise)}</dd>
             </div>
             <div>
               <dt>{t('planning.sunset')}</dt>
-              <dd>{timeOf(day.astro.sunset)}</dd>
+              <dd>{formatClock(day.astro.sunset)}</dd>
             </div>
             <div>
               <dt>{t('planning.daylight')}</dt>

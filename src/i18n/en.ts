@@ -46,6 +46,10 @@ export const en = {
   'unit.c': '°C',
   'unit.min': 'min',
   'unit.h': 'h',
+  'time.utc': 'UTC',
+  'time.allTimesUtc': 'All times are UTC.',
+  'time.utcNote':
+    'All times are UTC — not Morocco local time. Morocco is UTC+1 (UTC+0 during Ramadan), and the page does not shift with local clock or summer-time changes.',
 
   // ---------- ranks ----------
   'rank.exc': 'Excellent',
@@ -198,6 +202,7 @@ export const en = {
   'hourly.noWindow': 'No workable daylight window today',
   'hourly.highlight': 'Highlight hunt window',
   'hourly.hour': 'Hour',
+  'hourly.hourUtc': 'Hour (UTC)',
   'hourly.state': 'State',
   'hourly.fish': 'Fish',
   'hourly.fishRange': '1–5',
@@ -238,8 +243,11 @@ export const en = {
   'info.text.current':
     'Surface drift. Beyond roughly 1 km/h it becomes real work to hold a position, even on a flat sea.',
   'info.term.tide': 'Tide',
+  'info.term.time': 'Times',
   'info.text.tide':
     'Height above chart datum, as in tide tables. Times and heights are computed from an open numerical model calibrated against the official predictions for the port of {spot}; treat them as indicative, not official.',
+  'info.text.time':
+    'Tide, sunrise, sunset and hunt-window times are UTC. Morocco runs UTC+1 (UTC+0 during Ramadan); the page stays on UTC so a future summer-time change cannot shift the forecast.',
   'info.term.visibility': 'Visibility',
   'info.text.visibility':
     'Never measured anywhere. The figure shown is inferred from chop, swell, wind and current with a simple published rule — judge it on the spot.',
@@ -290,7 +298,7 @@ export const en = {
   'footer.disclaimer':
     'Sea conditions are a forecast, not a guarantee. Tides are computed from an open model and are not official predictions — never use this page for navigation. Fish activity is a computed index, not a measurement. Never dive alone.',
   'footer.guide': 'Fish guide — species, legal sizes and seasons',
-  'footer.updated': 'Updated {date} · forecasts refresh roughly every 30 minutes.',
+  'footer.updated': 'Updated {date} UTC · forecasts refresh roughly every 30 minutes.',
 
   // ---------- spot picker ----------
   'picker.location': 'Location',

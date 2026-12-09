@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CACHE_TTL_MS, fetchRaw, readCache, writeCache, type RawConditions } from './api';
 import { resolveSpot } from './config';
 import { buildConditions } from './lib/conditions';
-import { timeOf } from './lib/format';
 import { NowCard } from './components/NowCard';
 import { WeekCards } from './components/WeekCards';
 import { AtAGlance } from './components/AtAGlance';
@@ -37,7 +36,7 @@ function writeParam(name: string, value: string | null) {
 }
 
 export default function App() {
-  const { t, spotName, coastName, coordsLabel } = useI18n();
+  const { t, spotName, coastName, coordsLabel, formatClock } = useI18n();
   const [spotSlug, setSpotSlug] = useState<string>(() => readParam('spot') ?? 'casablanca');
   const spot = useMemo(() => resolveSpot(spotSlug), [spotSlug]);
   const localSpot = spotName(spot.name, spot.slug);
@@ -165,7 +164,7 @@ export default function App() {
             </a>
             {conditions && (
               <span className={`status ${stale ? 'is-stale' : ''}`}>
-                {stale ? t('header.offline') : t('header.live')} · {timeOf(conditions.fetchedAt)}
+                {stale ? t('header.offline') : t('header.live')} · {formatClock(conditions.fetchedAt)}
               </span>
             )}
             <LanguagePicker />
@@ -194,6 +193,11 @@ export default function App() {
 
         {status === 'ready' && conditions && (
           <>
+            <p className="timezone-strip">
+              <span className="tz-badge">{t('time.utc')}</span>
+              <span>{t('time.utcNote')}</span>
+            </p>
+
             <NowCard conditions={conditions} spot={spot} />
 
             <DayTabs

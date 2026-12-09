@@ -29,13 +29,13 @@ export function AtAGlance({ day }: Props) {
     <section className="section" aria-labelledby="glance-title">
       <div className="section-head">
         <h2 id="glance-title">{t('glance.title', { date: formatLongDate(day.date) })}</h2>
-        <p className="muted">{t('glance.desc')}</p>
+        <p className="muted">{t('glance.desc')} {t('time.allTimesUtc')}</p>
       </div>
 
       <div className="glance-scroll">
         <div className="glance">
           <div className="glance-hours">
-            <span className="glance-label">{t('glance.hour')}</span>
+            <span className="glance-label">{t('hourly.hourUtc')}</span>
             <div className="glance-cells">
               {day.blocks.map((b) => (
                 <span key={b.startHour} className="glance-hour">

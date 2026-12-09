@@ -31,6 +31,10 @@ export function HowToRead({ spot }: { spot: SpotConfig }) {
           <dd>{t('info.text.tide', { spot: localSpot })}</dd>
         </div>
         <div>
+          <dt>{t('info.term.time')}</dt>
+          <dd>{t('info.text.time')}</dd>
+        </div>
+        <div>
           <dt>{t('info.term.visibility')}</dt>
           <dd>{t('info.text.visibility')}</dd>
         </div>

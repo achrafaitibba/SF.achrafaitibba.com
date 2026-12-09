@@ -55,7 +55,7 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
       <div className="section-head">
         <div>
           <h2 id="hourly-title">{t('hourly.title')}</h2>
-          <p className="muted">{t('hourly.desc')}</p>
+          <p className="muted">{t('hourly.desc')} {t('time.allTimesUtc')}</p>
         </div>
 
         <div className="hourly-tools">
@@ -113,7 +113,7 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
         <table id="hourly-table" className={`hourly ${highlight ? 'is-highlighted' : ''}`}>
           <thead>
             <tr>
-              <th scope="col">{t('hourly.hour')}</th>
+              <th scope="col">{t('hourly.hourUtc')}</th>
               <th scope="col">{t('hourly.state')}</th>
               <th scope="col" title={t('hourly.fishTitle')}>
                 {t('hourly.fish')} <span className="unit">{t('hourly.fishRange')}</span>

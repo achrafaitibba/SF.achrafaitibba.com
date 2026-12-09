@@ -39,6 +39,15 @@ Live: <https://SF.achrafaitibba.com>
 
 Open-Meteo data is CC BY 4.0. Free, non-commercial, keyless.
 
+### Times
+
+Every clock time on the page — tides, sunrise/sunset, the hourly table and the
+hunt window — is **UTC**, not Morocco local time. Morocco is UTC+1 (UTC+0 during
+Ramadan); the page deliberately stays on UTC so a future summer-time or
+clock-change decision cannot move the forecast. The UTC label is shown in the
+header, beside each section with clock times, and explained in “How to read
+these numbers”.
+
 ### Tides
 
 The official predictions for the port are SHOM's. SHOM is paid and not usable

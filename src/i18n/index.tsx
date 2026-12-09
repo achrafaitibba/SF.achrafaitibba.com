@@ -12,6 +12,7 @@ import { en, type TranslationKey } from './en';
 import { fr } from './fr';
 import { BCP47, type Locale } from './types';
 import { compassName, coordsLabel, spotName } from './places';
+import { timeOf } from '../lib/format';
 
 export type { Locale, TranslationKey };
 export { LOCALES } from './types';
@@ -78,6 +79,10 @@ export interface I18nValue {
   formatMonthShort: (monthIndex: number) => string;
   formatDuration: (minutes: number) => string;
   formatDateTime: (ms: number) => string;
+  /** HH:MM plus an explicit UTC label. */
+  formatClock: (ms: number) => string;
+  /** 07:00 – 08:30 UTC, with one label for the range. */
+  formatClockRange: (start: number, end: number) => string;
   /** One decimal, with the French comma separator. */
   n1: (v: number) => string;
   /** Two decimals, with the French comma separator. */
@@ -159,6 +164,7 @@ export function I18nProvider({
     const dateTime = new Intl.DateTimeFormat(tag, {
       dateStyle: 'medium',
       timeStyle: 'short',
+      timeZone: 'UTC',
     });
 
     const formatDuration = (minutes: number) => {
@@ -192,6 +198,8 @@ export function I18nProvider({
         monthShort.format(new Date(Date.UTC(2026, monthIndex, 15))),
       formatDuration,
       formatDateTime: (ms) => dateTime.format(new Date(ms)),
+      formatClock: (ms) => `${timeOf(ms)} ${t('time.utc')}`,
+      formatClockRange: (start, end) => `${timeOf(start)} – ${timeOf(end)} ${t('time.utc')}`,
       n1,
       n2,
       spotName: (name, slug) => spotName(name, slug, locale),
