@@ -1655,3 +1655,27 @@ table.hourly tbody tr.is-night > td {
   font-size: 10px;
   color: var(--muted);
 }
+
+/* day selector above the hourly table */
+
+.hourly-daybar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hourly-daybar-label {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hourly-daybar .day-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+}

@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CACHE_TTL_MS, fetchRaw, readCache, writeCache, type RawConditions } from './api';
 import { resolveSpot } from './config';
 import { buildConditions } from './lib/conditions';
-import { fmtLongDate } from './lib/time';
 import { NowCard } from './components/NowCard';
 import { WeekCards } from './components/WeekCards';
 import { AtAGlance } from './components/AtAGlance';
 import { Planning } from './components/Planning';
 import { TideCurve } from './components/TideCurve';
 import { HourlyTable } from './components/HourlyTable';
+import { DayTabs } from './components/DayTabs';
 import { SpotPicker } from './components/SpotPicker';
 import { AboutData, Footer, HowToRead } from './components/Info';
 
@@ -197,20 +197,12 @@ export default function App() {
           <>
             <NowCard conditions={conditions} spot={spot} />
 
-            <div className="day-nav" role="tablist" aria-label="Choose a day">
-              {conditions.days.map((d) => (
-                <button
-                  key={d.date}
-                  type="button"
-                  role="tab"
-                  aria-selected={d.date === conditions.selected.date}
-                  className={`day-tab ${d.date === conditions.selected.date ? 'is-active' : ''}`}
-                  onClick={() => selectDay(d.date)}
-                >
-                  {d.date === conditions.today.date ? 'Today' : fmtLongDate(d.date).split(' ')[0]}
-                </button>
-              ))}
-            </div>
+            <DayTabs
+              days={conditions.days}
+              selected={conditions.selected.date}
+              today={conditions.today.date}
+              onSelect={selectDay}
+            />
 
             <WeekCards
               conditions={conditions}
@@ -231,7 +223,12 @@ export default function App() {
 
             <Planning day={conditions.selected} />
 
-            <HourlyTable day={conditions.selected} />
+            <HourlyTable
+              day={conditions.selected}
+              days={conditions.days}
+              today={conditions.today.date}
+              onSelectDay={selectDay}
+            />
 
             <HowToRead spot={spot} />
 

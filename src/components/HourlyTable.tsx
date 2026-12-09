@@ -1,13 +1,17 @@
 import { useState } from 'react';
-import type { DayView, HourPoint, Rank, TideSample } from '../types';
+import type { DaySummary, DayView, HourPoint, Rank, TideSample } from '../types';
 import { compass, m1, RANK_CLASS } from '../lib/format';
 import { hourScore } from '../lib/conditions';
 import { tideDirection } from '../lib/tide';
 import { RANK_LABEL } from '../types';
 import { pad2 } from '../lib/time';
+import { DayTabs } from './DayTabs';
 
 interface Props {
   day: DayView;
+  days: DaySummary[];
+  today: string;
+  onSelectDay: (date: string) => void;
 }
 
 /** Hours inside the chosen window; Poor sea is the red signal. */
@@ -27,7 +31,7 @@ function rowClass(
   return classes.length ? classes.join(' ') : undefined;
 }
 
-export function HourlyTable({ day }: Props) {
+export function HourlyTable({ day, days, today, onSelectDay }: Props) {
   const [highlight, setHighlight] = useState(false);
   const rows = day.hours.map((h) => ({
     h,
@@ -92,6 +96,18 @@ export function HourlyTable({ day }: Props) {
             <span>Highlight hunt window</span>
           </button>
         </div>
+      </div>
+
+      <div className="hourly-daybar">
+        <span className="hourly-daybar-label">Day</span>
+        <DayTabs
+          days={days}
+          selected={day.date}
+          today={today}
+          onSelect={onSelectDay}
+          className="hourly-days"
+          label="Choose a day for the hourly table"
+        />
       </div>
 
       <div className="table-scroll">
