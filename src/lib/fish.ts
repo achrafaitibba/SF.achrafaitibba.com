@@ -1,113 +1,84 @@
-import type { FishDay, HourPoint, TideSample } from '../types';
+import type { FishDay, HourPoint, TideEvent, TideSample } from '../types';
 import type { SpotConfig } from '../config';
-import { HOUR_MS, MINUTE_MS } from './consts';
+import { MINUTE_MS } from './consts';
 import { solarAltitude } from './astro';
-import { moonHourAngle } from './moon';
-import { tideAt } from './tide';
+import { tidePhase } from './tide';
 
 /**
- * Fish activity, 1 (nothing moving) to 5 (peak feeding).
+ * Fish activity, 1 (nothing moving) to 5 (peak feeding), for visual daytime
+ * spearfishing.
  *
- * No public forecast of fish activity exists, so this is a transparent model of
- * the four drivers that the literature actually reports:
+ * The model is deliberately small and auditable:
  *
- *  - light     (44 %)  Crepuscular feeding peaks at dawn and dusk. Telemetry of
- *                      Mediterranean sparids (Sarpa salpa) and groupers shows
- *                      mobility/feeding maxima at the twilight transitions.
- *  - tide flow (28 %)  Moving water carries plankton and dislodges prey; reef-fish
- *                      aggregations and snapper feeding track flood tides.
- *  - water temp(18 %)  Metabolism and appetite rise with temperature up to the
- *                      species' optimum, then fall off. Broad coastal band used.
- *  - solunar   (10 %)  Moon transit/anti-transit and moonrise/moonset periods.
- *                      Traditional (Knight) and weak: solunar tables failed to
- *                      predict trout CPUE (Quigley et al. 2023, SN Appl. Sci.),
- *                      while a 342k-fish muskie dataset found a ~5 % lunar-phase
- *                      effect (Vinson & Angradi 2014, PLOS ONE). Kept small.
+ *  - light     (45 %)  Dawn/dusk is when most of these species feed; activity
+ *                      falls through the day and is low at night. Based on
+ *                      solar altitude, normalised so the twilight peak is 1.0.
+ *  - tide phase(35 %)  Slack water and the first ~2 h of the new tide are the
+ *                      productive window; peak flow is the hardest part of the
+ *                      cycle. This replaces the old |dh/dt| term, which peaked
+ *                      at exactly the wrong time for spearfishing.
+ *  - water temp(20 %)  Appetite rises to an optimum and falls in cold or very
+ *                      warm water. One broad coastal curve is used: this is a
+ *                      generic index, not a species-specific model.
  *
- * The raw score is mapped to 1..5 with fixed thresholds, so the number means the
- * same thing every hour and in every spot. It is a model, not a measurement.
+ * Solunar timing is deliberately absent: the evidence is weak (≈5 % lunar
+ * phase effect in a 342k-fish dataset, none for solunar tables against trout
+ * CPUE), and it added complexity without predictive value.
+ *
+ * Night is not zeroed — several species in the guide are nocturnal — but a
+ * daylight gate keeps the hourly value at 1–2 outside legal daylight. The UI
+ * also labels those rows as outside the legal window.
+ *
+ * It is a relative index, not a fish count.
  */
-export const FISH_WEIGHTS = {
-  light: 0.44,
-  flow: 0.28,
-  temp: 0.18,
-  solunar: 0.1,
-} as const;
+export const FISH_WEIGHTS = { light: 0.45, tide: 0.35, temp: 0.2 } as const;
+
+/** In the Mediterranean the tide is negligible: drop it and renormalise. */
+export const MED_WEIGHTS = { light: 0.69, temp: 0.31 } as const;
 
 /** Raw score needed for each level: 2, 3, 4 and 5. */
-const LEVEL_CUTS = [0.26, 0.44, 0.62, 0.8] as const;
-
-/** Peak rate of a sinusoidal tide, m/h per metre of range: π / 12.42 h. */
-const FLOW_PER_RANGE = Math.PI / 12.42;
-
-/** Moon hour angle advances ~14.5°/h (sidereal rate minus the Moon's own motion). */
-const HA_RATE_DEG_PER_H = 14.5;
-
-export interface FishSetup {
-  spot: SpotConfig;
-  tide: TideSample[];
-  /** peak tide flow of a spring day for this port, m/h */
-  flowRef: number;
-  /** moonrise + moonset instants (UTC epoch ms) around the week */
-  moonEvents: number[];
-}
+const LEVEL_CUTS = [0.63, 0.75, 0.8, 0.83] as const;
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const smoothstep = (v: number) => {
+  const x = clamp01(v);
+  return x * x * (3 - 2 * x);
+};
 
 /**
- * Sun-height factor: 1 in the dawn/dusk band, ~0.77 in full day, ~0.25 at night.
- * Based on the geometric solar altitude, so it follows the season and latitude.
+ * Sun-height factor. 1.00 in the dawn/dusk band (solar altitude ≈ −2°),
+ * ≈0.60–0.66 in full day, ≈0.17 at night. The raw weights are normalised by
+ * 0.82 so the twilight peak is exactly 1.
  */
 export function lightFactor(sunAltitudeDeg: number): number {
-  const day = clamp01((sunAltitudeDeg + 2) / 12);
-  const twilight = Math.exp(-0.5 * ((sunAltitudeDeg + 1.5) / 5) ** 2);
-  return clamp01((0.15 + 0.35 * day + 0.5 * twilight) / 0.65);
+  const day = smoothstep(sunAltitudeDeg / 10);
+  const twilight = Math.exp(-0.5 * ((sunAltitudeDeg + 2) / 4.5) ** 2);
+  return clamp01((0.14 + 0.35 * day + 0.68 * twilight) / 0.82);
 }
 
 /**
- * Water-temperature factor for the target coastal species (sea bass, bream,
- * dentex, amberjack, grouper): full appetite between 18 and 26 °C, ramping in
- * from 12 °C and easing off above 26 °C.
+ * Water-temperature factor for the broad Moroccan coastal assemblage: full
+ * appetite between 18 and 26 °C, ramping in from 10 °C, easing after 26 °C and
+ * bottoming at 0.40 in very warm water (not zero — warm-water pelagics remain).
+ * This is a generic curve; cold bottom species (hake, turbot, sole) are noted on
+ * their species sheets rather than forced into this one.
  */
 export function waterFactor(sst: number): number {
   if (!Number.isFinite(sst) || sst <= 0) return 0.5;
-  if (sst <= 12) return 0;
-  if (sst < 18) return (sst - 12) / 6;
+  if (sst <= 10) return 0;
+  if (sst < 18) return (sst - 10) / 8;
   if (sst <= 26) return 1;
-  if (sst < 31) return 1 - (sst - 26) / 10;
-  return 0.5;
-}
-
-/** Central-difference tide flow at an instant, in metres per hour. */
-export function tideFlow(tide: TideSample[], t: number): number | null {
-  const before = tideAt(tide, t - 30 * MINUTE_MS);
-  const after = tideAt(tide, t + 30 * MINUTE_MS);
-  if (before == null || after == null) return null;
-  return Math.abs(after - before);
-}
-
-export function flowFactor(flow: number | null, flowRef: number): number {
-  if (flow == null || !(flowRef > 0)) return 0.5;
-  return clamp01(flow / flowRef);
+  if (sst < 30) return 1 - 0.6 * ((sst - 26) / 4);
+  return 0.4;
 }
 
 /**
- * Solunar factor: 1 on the Moon's transit or anti-transit, 0.75 on moonrise or
- * moonset. Gaussian windows ~±1 h (major) and ~±0.5 h (minor), the usual
- * definition of solunar periods.
+ * Daylight gate: 1 from civil twilight onwards, falling to 0.25 in deep night.
+ * It keeps the tide and temperature terms from carrying a midnight hour to 3–4
+ * while preserving the full dawn/dusk peak.
  */
-export function solunarFactor(t: number, lon: number, moonEvents: number[]): number {
-  const ha = moonHourAngle(t, lon);
-  const toMajor = Math.min(Math.abs(ha), 180 - Math.abs(ha)) / HA_RATE_DEG_PER_H;
-  const major = Math.exp(-0.5 * (toMajor / 0.8) ** 2);
-
-  let minor = 0;
-  for (const e of moonEvents) {
-    const hours = Math.abs(t - e) / HOUR_MS;
-    if (hours > 2.5) continue;
-    minor = Math.max(minor, 0.75 * Math.exp(-0.5 * (hours / 0.55) ** 2));
-  }
-  return Math.max(major, minor);
+export function nightGate(sunAltitudeDeg: number): number {
+  return 0.25 + 0.75 * smoothstep((sunAltitudeDeg + 18) / 12);
 }
 
 /** Raw 0..1 score to the 1..5 scale. */
@@ -119,34 +90,37 @@ export function activityLevel(raw: number): number {
   return 1;
 }
 
-/** Peak spring-tide flow for the port (m/h), used to normalise tide flow. */
-export function flowReference(dailyRanges: number[], coefficientUnit: number | null): number {
-  const valid = dailyRanges.filter((r) => Number.isFinite(r) && r > 0).sort((a, b) => a - b);
-  const base = coefficientUnit ?? valid[Math.floor(valid.length / 2)] ?? 0.6;
-  return Math.max(0.06, FLOW_PER_RANGE * base);
+export interface FishContext {
+  spot: SpotConfig;
+  tide: TideSample[];
+  /** high/low events over the day ± 1 day, sorted */
+  events: TideEvent[];
 }
 
 /** Per-hour activity for one display day, plus the day's mean. */
-export function computeFishDay(hours: HourPoint[], setup: FishSetup): FishDay {
-  const offsetMs = setup.spot.displayOffsetMin * MINUTE_MS;
+export function computeFishDay(hours: HourPoint[], ctx: FishContext): FishDay {
+  const offsetMs = ctx.spot.displayOffsetMin * MINUTE_MS;
+  const mediterranean =
+    ctx.spot.tideRegime === 'med' ||
+    (ctx.spot.tideRegime == null && ctx.spot.coast === 'Mediterranean');
   const byHour: Record<number, number> = {};
   let sum = 0;
   let n = 0;
+
   for (const hour of hours) {
     const utc = hour.t - offsetMs;
-    const sun = lightFactor(solarAltitude(utc, setup.spot.lat, setup.spot.lon));
-    const flow = flowFactor(tideFlow(setup.tide, hour.t), setup.flowRef);
-    const water = waterFactor(hour.sst);
-    const solunar = solunarFactor(utc, setup.spot.lon, setup.moonEvents);
-    const raw =
-      FISH_WEIGHTS.light * sun +
-      FISH_WEIGHTS.flow * flow +
-      FISH_WEIGHTS.temp * water +
-      FISH_WEIGHTS.solunar * solunar;
-    const level = activityLevel(raw);
+    const altitude = solarAltitude(utc, ctx.spot.lat, ctx.spot.lon);
+    const light = lightFactor(altitude);
+    const temp = waterFactor(hour.sst);
+    const tide = mediterranean ? 0 : tidePhase(hour.t, ctx.events);
+    const raw = mediterranean
+      ? MED_WEIGHTS.light * light + MED_WEIGHTS.temp * temp
+      : FISH_WEIGHTS.light * light + FISH_WEIGHTS.tide * tide + FISH_WEIGHTS.temp * temp;
+    const level = activityLevel(raw * nightGate(altitude));
     byHour[hour.hour] = level;
     sum += level;
     n++;
   }
+
   return { byHour, average: n ? Math.round((sum / n) * 10) / 10 : 0 };
 }

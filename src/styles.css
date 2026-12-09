@@ -1495,3 +1495,163 @@ table.hourly thead .unit {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- tide phase, spring/neap and the hunt card ---------- */
+
+.coef.is-spring {
+  background: var(--poor-soft);
+  color: var(--poor);
+}
+.coef.is-mid {
+  background: var(--fair-soft);
+  color: var(--fair);
+}
+.coef.is-neap {
+  background: var(--exc-soft);
+  color: var(--exc);
+}
+
+.tide-class {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.tide-dir {
+  font-weight: 700;
+  margin-left: 2px;
+}
+.tide-dir.is-flood {
+  color: var(--exc);
+}
+.tide-dir.is-ebb {
+  color: var(--fair);
+}
+.tide-dir.is-slack {
+  color: var(--muted);
+}
+
+table.hourly tbody tr.is-night:not(.is-go):not(.is-no) > * {
+  background: var(--line-2);
+}
+table.hourly tbody tr.is-night > th,
+table.hourly tbody tr.is-night > td {
+  color: var(--muted);
+}
+
+.hunt-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.hunt-main {
+  min-width: 0;
+  flex: 1 1 380px;
+}
+
+.hunt-time {
+  margin-top: 2px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hunt-card.is-empty .hunt-time {
+  font-size: 18px;
+  color: var(--ink-2);
+}
+
+.hunt-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.hunt-notes {
+  margin: 10px 0 0;
+  padding-inline-start: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hunt-notes li + li {
+  margin-top: 3px;
+}
+
+.hunt-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: flex-start;
+  justify-content: flex-end;
+  flex: 0 1 300px;
+}
+
+.hunt-badge {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hunt-badge.is-spring {
+  border-color: transparent;
+  background: var(--poor-soft);
+  color: var(--poor);
+}
+.hunt-badge.is-mid {
+  border-color: transparent;
+  background: var(--fair-soft);
+  color: var(--fair);
+}
+.hunt-badge.is-neap {
+  border-color: transparent;
+  background: var(--exc-soft);
+  color: var(--exc);
+}
+.hunt-badge.is-na {
+  border-color: transparent;
+  background: var(--line-2);
+  color: var(--muted);
+}
+.hunt-badge.is-dir {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.hunt-badge.is-muted {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .hunt-side {
+    justify-content: flex-start;
+  }
+}
+
+.curve-window {
+  fill: var(--exc-soft);
+  opacity: 0.65;
+}
+
+.night-mark {
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}

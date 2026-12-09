@@ -64,8 +64,21 @@ export function NowCard({ conditions, spot }: Props) {
         <div className="today-tides">
           <h3>
             Tides at {spot.name} today
-            {today.coefficient != null && <span className="coef">coef. {today.coefficient}</span>}
+            {today.coefficient != null && (
+              <span className={`coef ${today.hunt.tideType ? `is-${today.hunt.tideType}` : ''}`}>
+                coef. {today.coefficient}
+              </span>
+            )}
           </h3>
+          {today.hunt.tideType && (
+            <p className="tide-class">
+              {today.hunt.tideType === 'spring'
+                ? 'Spring tides — big range, strong currents'
+                : today.hunt.tideType === 'neap'
+                  ? 'Neap tides — smaller range, longer slack'
+                  : 'Mid tides — moderate range'}
+            </p>
+          )}
           <div className="tide-events">
             {tidePreview.map((e, i) => (
               <div key={i} className={`tide-event tide-${e.type}`}>

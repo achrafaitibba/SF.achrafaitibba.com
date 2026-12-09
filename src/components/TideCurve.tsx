@@ -51,7 +51,7 @@ export function TideCurve({ day }: Props) {
 
   const height = width < 420 ? 170 : 210;
 
-  const { path, ticks, band, points } = useMemo(() => {
+  const { path, ticks, band, points, huntBand } = useMemo(() => {
     const dayStart = day.hours.length ? day.hours[0].t : 0;
     const data = samples(day, dayStart);
     const values = [...data.map((p) => p.h), ...day.tideEvents.map((e) => e.h)];
@@ -75,9 +75,11 @@ export function TideCurve({ day }: Props) {
     });
 
     const band = { x1: x(day.astro.sunrise), x2: x(day.astro.sunset) };
+    const best = day.hunt.best;
+    const huntBand = best ? { x1: x(best.start), x2: x(best.end) } : null;
     const points = day.tideEvents.map((e) => ({ x: x(e.t), y: y(e.h), e }));
 
-    return { path, ticks, band, points };
+    return { path, ticks, band, points, huntBand };
   }, [day, width, height]);
 
   return (
@@ -104,6 +106,15 @@ export function TideCurve({ day }: Props) {
           height={height - PAD_T - PAD_B}
           className="curve-daylight"
         />
+        {huntBand && (
+          <rect
+            x={huntBand.x1}
+            y={PAD_T}
+            width={Math.max(0, huntBand.x2 - huntBand.x1)}
+            height={height - PAD_T - PAD_B}
+            className="curve-window"
+          />
+        )}
         {ticks.map((t, i) => (
           <g key={i}>
             <line x1={PAD_L} y1={t.y} x2={width - PAD_R} y2={t.y} className="curve-grid" />

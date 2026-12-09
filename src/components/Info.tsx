@@ -53,11 +53,21 @@ export function HowToRead({ spot }: { spot: SpotConfig }) {
         <div>
           <dt>Fish activity</dt>
           <dd>
-            An index from 1 (nothing moving) to 5 (peak feeding), computed for every hour
-            from four drivers: sun height (dawn and dusk peaks), tide flow (moving water),
-            water temperature, and the Moon's transit, rise and set. It is a model built
-            from what the literature reports — not a count of fish, and no substitute for
-            local knowledge.
+            A relative index from 1 (nothing moving) to 5 (peak feeding). It combines sun
+            height (dawn and dusk peaks, 45 %), a slack-centred tide phase (35 %) and water
+            temperature (20 %). The Mediterranean drops the tide term, where the tide is
+            negligible. Deep-night values stay low but are not zeroed; the table marks
+            rows outside the legal daylight window. Dawn and dusk can still peak just
+            outside sunrise–sunset. It is not a count of fish.
+          </dd>
+        </div>
+        <div>
+          <dt>Hunt window</dt>
+          <dd>
+            A daylight window around each high or low water, about an hour before and after
+            the turn, narrowed at spring tides and lengthened at neaps. It blends the
+            weather rating with the fish index. The “when to get in” card gives the best
+            window of the day; it is guidance, not a guarantee.
           </dd>
         </div>
       </dl>
@@ -93,10 +103,17 @@ export function AboutData({ spot }: { spot: SpotConfig }) {
             <li>Moon phase and illumination from the lunar age.</li>
             <li>Two-hour blocks, ratings and the best window.</li>
             <li>
-              Fish activity, a 1–5 index from sun height, tide flow, water temperature and
-              the Moon's transit, rise and set.
+              Fish activity, a 1–5 index from sun height, slack-centred tide phase and
+              water temperature.
             </li>
-            <li>Visibility: a rule-of-thumb estimate, clearly marked as such.</li>
+            <li>
+              Hunt windows around daylight high/low water, with spring/neap width and
+              flood/ebb notes.
+            </li>
+            <li>
+              Swell trend from the last two days and a short clarity note; visibility remains
+              a rule-of-thumb estimate.
+            </li>
           </ul>
         </div>
         <div>

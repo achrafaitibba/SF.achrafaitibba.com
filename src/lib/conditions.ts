@@ -1,18 +1,42 @@
 import type { RawConditions } from '../api';
 import type { SpotConfig } from '../config';
-import type { Block, Conditions, DaySummary, DayView, FishDay, HourPoint, Rank } from '../types';
+import type {
+  Astro,
+  Block,
+  Conditions,
+  DaySummary,
+  DayView,
+  FishDay,
+  HourPoint,
+  HuntDay,
+  HuntWindow,
+  Rank,
+  SwellTrend,
+  TideEvent,
+  TideSample,
+} from '../types';
 import { computeAstro } from './astro';
-import { DAY_MS, MINUTE_MS } from './consts';
+import { DAY_MS, HOUR_MS, MINUTE_MS } from './consts';
 import { scoreConditions } from './score';
-import { buildTideSeries, coefficient, tideAt, tideEvents, tideRange } from './tide';
-import { computeFishDay, flowReference, type FishSetup } from './fish';
-import { moonRiseSet } from './moon';
-import type { TideSample } from '../types';
+import {
+  buildTideSeries,
+  coefficient,
+  dailyMaxFlow,
+  slackMinutes,
+  tideAt,
+  tideDirection,
+  tideEvents,
+  tideRange,
+  tideType,
+} from './tide';
+import { computeFishDay } from './fish';
 import { fmtDate, parseUTC } from './time';
 
 function num(v: number | null | undefined): number {
   return v == null || !Number.isFinite(v) ? 0 : v;
 }
+
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 function buildHours(raw: RawConditions, spot: SpotConfig, tide: TideSample[]): HourPoint[] {
   const offsetMs = spot.displayOffsetMin * MINUTE_MS;
@@ -43,6 +67,8 @@ function buildHours(raw: RawConditions, spot: SpotConfig, tide: TideSample[]): H
       currentDir: num(m.ocean_current_direction[i]),
       sst: num(m.sea_surface_temperature[i]),
       air: num(w.temperature_2m[j]),
+      cloud: clamp01(num(w.cloud_cover?.[j]) / 100),
+      rain: num(w.precipitation[j]),
       tide: tideAt(tide, t) ?? 0,
     });
   }
@@ -69,7 +95,12 @@ function buildBlocks(hours: HourPoint[]): Block[] {
       tide: (a.tide + b.tide) / 2,
       score: 3,
     };
-    const { score, limiting } = scoreConditions({ sea: block.wave, wind: block.wind, chop: block.chop, current: block.current });
+    const { score, limiting } = scoreConditions({
+      sea: block.wave,
+      wind: block.wind,
+      chop: block.chop,
+      current: block.current,
+    });
     block.score = score;
     block.limiting = limiting;
     blocks.push(block);
@@ -80,7 +111,14 @@ function buildBlocks(hours: HourPoint[]): Block[] {
 /** The hour inherits the class of the two-hour block it belongs to. */
 export function hourScore(hour: HourPoint, blocks: Block[]): Rank {
   const block = blocks.find((b) => b.startHour === Math.floor(hour.hour / 2) * 2);
-  return block ? block.score : scoreConditions({ sea: hour.wave, wind: hour.wind, chop: hour.chop, current: hour.current }).score;
+  return block
+    ? block.score
+    : scoreConditions({
+        sea: hour.wave,
+        wind: hour.wind,
+        chop: hour.chop,
+        current: hour.current,
+      }).score;
 }
 
 function summarise(date: string, hours: HourPoint[], blocks: Block[], fishAvg: number): DaySummary {
@@ -101,6 +139,187 @@ function summarise(date: string, hours: HourPoint[], blocks: Block[], fishAvg: n
   };
 }
 
+/** Max swell today versus the previous two days. */
+function swellTrendFor(hours: HourPoint[], today: string): SwellTrend | null {
+  const byDate = new Map<string, number>();
+  for (const h of hours) {
+    byDate.set(h.date, Math.max(byDate.get(h.date) ?? 0, h.swell));
+  }
+  const todayMax = byDate.get(today);
+  if (todayMax == null) return null;
+  const previous = [...byDate.keys()]
+    .filter((d) => d < today)
+    .sort()
+    .slice(-2)
+    .map((d) => byDate.get(d) ?? 0);
+  if (previous.length === 0) return null;
+  const previousMax = Math.max(...previous);
+  const diff = todayMax - previousMax;
+  return {
+    direction: diff < -0.15 ? 'easing' : diff > 0.15 ? 'building' : 'steady',
+    todayMax,
+    previousMax,
+  };
+}
+
+interface DayBuild {
+  from: number;
+  to: number;
+  coef: number | null;
+  events: TideEvent[];
+  astro: Astro;
+  swellTrend: SwellTrend | null;
+}
+
+/**
+ * Daylight slack windows, ranked by sea state and fish activity. Window width is
+ * driven by the measured slack duration: short at springs, closer to two hours at
+ * neaps. If a day has no usable daylight slack (Mediterranean, rare geometry), a
+ * plain two-hour daylight block is used and marked as a fallback.
+ */
+function buildHuntDay(
+  dayHours: HourPoint[],
+  blocks: Block[],
+  fish: FishDay,
+  tide: TideSample[],
+  build: DayBuild,
+  spot: SpotConfig,
+): HuntDay {
+  const { from, to, events, astro, coef, swellTrend } = build;
+  const tideClass = tideType(coef);
+  const mediterranean =
+    spot.tideRegime === 'med' ||
+    (spot.tideRegime == null && spot.coast === 'Mediterranean');
+  const strait = spot.tideRegime === 'strait';
+  const dayMax = dailyMaxFlow(tide, from, to);
+  const windows: HuntWindow[] = [];
+
+  const scoreOf = (seaRank: Rank, fishMean: number): number => {
+    let score = 0.6 * (seaRank / 3) + 0.4 * ((fishMean - 1) / 4);
+    if (tideClass === 'spring') score -= 0.05;
+    if (tideClass === 'neap') score += 0.03;
+    return clamp01(score);
+  };
+
+  const daylightEvents = mediterranean
+    ? []
+    : events.filter((e) => e.t >= astro.sunrise && e.t <= astro.sunset);
+  for (const event of daylightEvents) {
+    const slack = slackMinutes(tide, event, dayMax);
+    const half = Math.max(40, Math.min(75, 30 + slack / 2)) * MINUTE_MS;
+    const start = Math.max(event.t - half, astro.sunrise);
+    const end = Math.min(event.t + half, astro.sunset);
+    if (end - start < 30 * MINUTE_MS) continue;
+
+    const inWindow = dayHours.filter((h) => h.t >= start && h.t < end);
+    if (inWindow.length === 0) continue;
+    const seaRank = Math.min(...inWindow.map((h) => hourScore(h, blocks))) as Rank;
+    const fishMean =
+      inWindow.reduce((sum, h) => sum + (fish.byHour[h.hour] ?? 1), 0) / inWindow.length;
+    const direction: 'flood' | 'ebb' = event.type === 'high' ? 'ebb' : 'flood';
+    let score = scoreOf(seaRank, fishMean);
+    if (direction === 'flood' && (!spot.water || spot.water === 'open')) score = clamp01(score + 0.02);
+    if (direction === 'ebb' && spot.water && spot.water !== 'open') score = clamp01(score - 0.08);
+
+    windows.push({
+      start,
+      end,
+      event: event.t,
+      type: event.type,
+      direction,
+      score,
+      seaRank,
+      fishMean: Math.round(fishMean * 10) / 10,
+      slackMinutes: slack,
+    });
+  }
+
+  windows.sort((a, b) => b.score - a.score || a.start - b.start);
+
+  if (windows.length === 0) {
+    let bestFallback: HuntWindow | null = null;
+    for (const startHour of dayHours) {
+      const start = Math.max(startHour.t, astro.sunrise);
+      const end = Math.min(start + 2 * HOUR_MS, astro.sunset);
+      if (end - start < HOUR_MS) continue;
+      const inBlock = dayHours.filter((h) => h.t + HOUR_MS > start && h.t < end);
+      if (inBlock.length === 0) continue;
+      const seaRank = Math.min(...inBlock.map((h) => hourScore(h, blocks))) as Rank;
+      if (seaRank === 0) continue;
+      const fishMean =
+        inBlock.reduce((sum, h) => sum + (fish.byHour[h.hour] ?? 1), 0) / inBlock.length;
+      const midpoint = start + (end - start) / 2;
+      const direction: 'flood' | 'ebb' =
+        tideDirection(tide, midpoint) === 'flood' ? 'flood' : 'ebb';
+      const candidate: HuntWindow = {
+        start,
+        end,
+        event: midpoint,
+        type: 'low',
+        direction,
+        score: scoreOf(seaRank, fishMean),
+        seaRank,
+        fishMean: Math.round(fishMean * 10) / 10,
+        slackMinutes: 0,
+        fallback: true,
+      };
+      if (!bestFallback || candidate.score > bestFallback.score) bestFallback = candidate;
+    }
+    if (bestFallback) windows.push(bestFallback);
+  }
+
+  const best = windows.find((w) => w.seaRank > 0) ?? null;
+  const daylightHours = dayHours.filter((h) => h.t >= astro.sunrise && h.t <= astro.sunset);
+  const cloudPct = daylightHours.length
+    ? Math.round((daylightHours.reduce((sum, h) => sum + h.cloud, 0) / daylightHours.length) * 100)
+    : null;
+  const rainMm = Math.round(Math.max(0, ...dayHours.map((h) => h.rain)) * 10) / 10;
+
+  const notes: string[] = [];
+  if (swellTrend?.direction === 'easing') notes.push('Swell easing — the water should clear.');
+  if (swellTrend?.direction === 'building') notes.push('Swell building — expect more turbidity.');
+  if (best) {
+    if (tideClass === 'spring') notes.push('Spring tides: shorter slack, stronger current.');
+    if (tideClass === 'neap') notes.push('Neap tides: longer slack, easier water.');
+    if (best.direction === 'ebb' && spot.water && spot.water !== 'open') {
+      notes.push('The ebb at this river/lagoon mouth can be turbid.');
+    }
+    if (best.direction === 'flood' && spot.water && spot.water !== 'open') {
+      notes.push('The flood pushes clearer ocean water in.');
+    }
+    if (best.fallback && !mediterranean) {
+      notes.push('No daylight slack window: the best daylight block is shown.');
+    }
+  }
+  if (mediterranean) {
+    notes.push('Mediterranean tide is negligible: dawn/dusk and sea state decide.');
+  }
+  if (strait) {
+    notes.push('The Strait current dominates here: slack is brief.');
+  }
+  if (!best) {
+    notes.push(
+      windows.length
+        ? 'All daylight windows are rated Poor — stay ashore.'
+        : 'No workable daylight window today.',
+    );
+  }
+  if (rainMm >= 0.5) notes.push('Rain may stir the shallows.');
+  if (cloudPct != null && cloudPct >= 70) {
+    notes.push('Overcast: flat light, though the water is not necessarily clearer.');
+  }
+
+  return {
+    windows,
+    best,
+    tideType: tideClass,
+    swellTrend,
+    cloudPct,
+    rainMm,
+    notes: [...new Set(notes)],
+  };
+}
+
 export function buildConditions(
   raw: RawConditions,
   spot: SpotConfig,
@@ -109,8 +328,14 @@ export function buildConditions(
   const tide = raw.marine.minutely_15 ? buildTideSeries(raw.marine.minutely_15, spot) : [];
   const hours = buildHours(raw, spot, tide);
   const offsetMs = spot.displayOffsetMin * MINUTE_MS;
-  const dates = [...new Set(hours.map((h) => h.date))].sort();
+
+  // Marine past_days=2 is requested for the swell trend; the week starts today.
+  const today = fmtDate(Date.now(), spot.displayOffsetMin);
+  const dates = [...new Set(hours.map((h) => h.date))]
+    .filter((d) => d >= today)
+    .sort();
   const weekDates = dates.slice(0, 7);
+  const fallbackDate = dates[0] ?? today;
 
   const rangeOf = (date: string): number => {
     const from = Date.parse(`${date}T00:00:00Z`) + offsetMs;
@@ -118,26 +343,28 @@ export function buildConditions(
   };
   const ranges = new Map(weekDates.map((date) => [date, rangeOf(date)]));
 
-  // Fish activity: normalise tide flow against this port's spring tide, then
-  // pre-compute the moonrise/moonset instants used by the solunar term.
-  const flowRef = flowReference([...ranges.values()], spot.coefficientUnit);
-  const moonFrom = Date.parse(`${weekDates[0]}T00:00:00Z`) - offsetMs - DAY_MS;
-  const moonTo = Date.parse(`${weekDates[weekDates.length - 1]}T00:00:00Z`) - offsetMs + 2 * DAY_MS;
-  const { rise, set } = moonRiseSet(moonFrom, moonTo, spot.lat, spot.lon);
-  const setup: FishSetup = {
-    spot,
-    tide,
-    flowRef,
-    moonEvents: [...rise, ...set].sort((a, b) => a - b),
+  const eventsCache = new Map<string, TideEvent[]>();
+  const eventsFor = (date: string): TideEvent[] => {
+    let events = eventsCache.get(date);
+    if (!events) {
+      const from = Date.parse(`${date}T00:00:00Z`) + offsetMs;
+      const range = ranges.get(date) ?? rangeOf(date);
+      const prominence = Math.max(0.03, range * 0.08);
+      events = tideEvents(tide, from - DAY_MS, from + 2 * DAY_MS, prominence);
+      eventsCache.set(date, events);
+    }
+    return events;
   };
+
   const fishCache = new Map<string, FishDay>();
   const fishFor = (date: string): FishDay => {
     let fish = fishCache.get(date);
     if (!fish) {
-      fish = computeFishDay(
-        hours.filter((h) => h.date === date),
-        setup,
-      );
+      fish = computeFishDay(hours.filter((h) => h.date === date), {
+        spot,
+        tide,
+        events: eventsFor(date),
+      });
       fishCache.set(date, fish);
     }
     return fish;
@@ -151,7 +378,19 @@ export function buildConditions(
     const from = Date.parse(`${date}T00:00:00Z`) + offsetMs;
     const to = from + DAY_MS;
     const range = ranges.get(date) ?? rangeOf(date);
-    const eventProminence = Math.max(0.03, range * 0.08);
+    const coef = spot.coefficientUnit ? coefficient(range, spot.coefficientUnit) : null;
+    const astro = computeAstro(date, spot);
+    const events = eventsFor(date);
+    const dayEvents = events.filter((e) => e.t >= from && e.t < to);
+    const swellTrend = swellTrendFor(hours, date);
+    const hunt = buildHuntDay(
+      dayHours,
+      blocks,
+      fish,
+      tide,
+      { from, to, coef, events, astro, swellTrend },
+      spot,
+    );
     return {
       date,
       hours: dayHours,
@@ -160,15 +399,16 @@ export function buildConditions(
       swellMax: summary.swell,
       periodMax: summary.period,
       windMax: summary.wind,
-      tideEvents: tideEvents(tide, from, to, eventProminence),
+      tideEvents: dayEvents,
       tideRange: range,
-      coefficient: spot.coefficientUnit ? coefficient(range, spot.coefficientUnit) : null,
-      astro: computeAstro(date, spot),
+      coefficient: coef,
+      astro,
       fish,
+      hunt,
     };
   };
 
-  const todayDate = weekDates[0];
+  const todayDate = weekDates[0] ?? fallbackDate;
   const selectedDate = wantedDate && weekDates.includes(wantedDate) ? wantedDate : todayDate;
 
   const summaries = weekDates.map((date) => {

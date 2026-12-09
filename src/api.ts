@@ -29,6 +29,7 @@ export interface WeatherResponse {
     wind_direction_10m: (number | null)[];
     wind_gusts_10m: (number | null)[];
     precipitation: (number | null)[];
+    cloud_cover: (number | null)[];
   };
   daily?: {
     time: string[];
@@ -72,6 +73,7 @@ export function marineUrl(spot: SpotConfig, days = 8): string {
     minutely_15: 'sea_level_height_msl',
     timezone: 'UTC',
     forecast_days: days,
+    past_days: 2,
     cell_selection: 'sea',
     current_speed_unit: 'kmh',
   })}`;
@@ -81,7 +83,14 @@ export function weatherUrl(spot: SpotConfig, days = 8): string {
   return `${FORECAST_URL}?${qs({
     latitude: spot.lat.toFixed(2),
     longitude: spot.lon.toFixed(2),
-    hourly: ['temperature_2m', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'precipitation'].join(','),
+    hourly: [
+      'temperature_2m',
+      'wind_speed_10m',
+      'wind_direction_10m',
+      'wind_gusts_10m',
+      'precipitation',
+      'cloud_cover',
+    ].join(','),
     daily: 'temperature_2m_max,temperature_2m_min',
     timezone: 'UTC',
     forecast_days: days,

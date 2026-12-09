@@ -93,15 +93,34 @@ whereas the reference site and spearfishing guides say **slack water and the fir
 hardest part of the cycle. The model therefore disagrees with the domain guidance
 on the most actionable variable.
 
-## 4. Planned v2 (not yet shipped)
+## 4. Current model (v3, shipped 2026-12-09)
 
 ```
-half   = (nextTideEvent - previousTideEvent) / 2        // actual half-cycle
-u      = min(1, |t - nearestTideEvent| / half)          // 0 at slack, 1 at peak flow
-phase  = 1 - 0.60 * u^1.5                               // 1.00 at slack, 0.40 at peak flow
-raw    = 0.42*light + 0.30*phase + 0.18*temp + 0.10*solunar
-levels = recalibrated cuts (target: 5 ≈ 5–10 % of daylight hours, 4 ≈ 25–35 %,
-         3 ≈ 30–40 %, 2 ≈ 20–30 %, 1 < 10 %)
+// Light: normalised so the twilight peak is 1.00, full day ≈ 0.60–0.66,
+// night ≈ 0.17. day and twilight use solar altitude.
+day     = smoothstep(sunAlt / 10)
+twilight = exp(-0.5 * ((sunAlt + 2) / 4.5)^2)
+light    = clamp((0.14 + 0.35*day + 0.68*twilight) / 0.82, 0, 1)
+
+// Tide: 1 at slack, 0.40 at peak flow, actual adjacent events.
+half  = (nextTideEvent - previousTideEvent) / 2
+u     = min(1, |t - nearestTideEvent| / half)
+phase = 1 - 0.60 * u^1.5
+
+// Temperature: generic coastal curve.
+temp = 0                if sst <= 10
+     = (sst - 10) / 8   if 10 < sst < 18
+     = 1                if 18 <= sst <= 26
+     = 1 - 0.6*(sst-26)/4 if 26 < sst < 30
+     = 0.40             otherwise
+
+// Activity raw + daylight gate.
+raw  = 0.45*light + 0.35*phase + 0.20*temp
+gate = 0.25 + 0.75*smoothstep((sunAlt + 18) / 12)   // 0.25 deep night, 1 from -6°
+level = map(raw * gate) with cuts 0.63 / 0.75 / 0.80 / 0.83
+
+// Mediterranean: no tide term; renormalised weights.
+raw_med = 0.69*light + 0.31*temp
 ```
 
 A separate "hunt window" layer ranks daylight slack windows (high/low ±1 h) by
@@ -127,8 +146,8 @@ tide phase with the Gibraltar current.
   then fall; species-specific. Moroccan coastal SST is roughly 16–26 °C.
 - **Solunar:** traditional (Knight) major/minor periods. A 2023 study found popular
   solunar tables failed to predict trout CPUE; a 342k-muskie dataset found a ~5 %
-  lunar-phase effect, partly confounded by angler effort. Evidence is weak; v1
-  gives it 10 %. Should it be removed or kept at a lower weight?
+  lunar-phase effect, partly confounded by angler effort. v3 removed it entirely
+  rather than keeping a decorative weight. Is that the right call?
 - **Swell history:** the reference says visibility is decided by the previous days'
   swell more than by the tide. We can add marine `past_days=2` and a swell-trend
   sentence; should this enter the fish index or remain a separate visibility cue?
@@ -149,8 +168,8 @@ be too coarse; say so if you think it is.
 
 ## 7. Questions I need answered
 
-1. **Verdict on v1 and v2.** What is scientifically defensible, what is not, and
-   what would you remove first?
+1. **Verdict on v3.** What is scientifically defensible, what is not, and what
+   would you remove or change first?
 2. **The model.** Give a concrete replacement: variables, equations, weights or
    rules, thresholds, and units. If a single 1–5 index is the wrong abstraction,
    propose the right one (e.g. separate activity, diveability/catchability, and
@@ -161,23 +180,26 @@ be too coarse; say so if you think it is.
    the Mediterranean and the Strait of Gibraltar be handled?
 4. **Light and temperature.** Is the current light curve (solar altitude) the right
    shape? Is the 18–26 °C temperature plateau defensible for these species? What
-   about cloud cover, which we do not currently fetch?
+   about cloud cover, which we now fetch but use only in the clarity note, not in the activity term?
 5. **Interactions.** Which interactions matter most: tide × light, tide × swell,
    temperature × species, current × visibility? Give the terms and signs.
-6. **Better use of the data.** Which of the available variables are underused
+6. **The night gate and generic temperature curve.** Is a 0.25 night floor
+   defensible for a visual daytime index? Is one 18–26 °C curve acceptable across
+   reef, cold-bottom and warm-pelagic species, or do we need group curves?
+7. **Better use of the data.** Which of the available variables are underused
    (wave period, swell direction, current direction, gust factor, pressure trend,
    SST gradient)? What would you add first, with a free/keyless source and endpoint?
-7. **Calibration without catch data.** How would you fit/validate this? Literature
+8. **Calibration without catch data.** How would you fit/validate this? Literature
    meta-analysis, expert elicitation, proxy datasets (GBIF/OBIS/iNaturalist,
    Global Fishing Watch, trip reports), sensitivity analysis, leave-one-spot-out,
    Monte Carlo? Be concrete about sample sizes and what could actually be claimed.
-8. **Species and season.** One model for all species, or functional-group
+9. **Species and season.** One model for all species, or functional-group
    weightings driven by the month and spot? How should spawning closures receive
    no-take handling? What should the app do with protected species (dusky grouper,
    brown meagre)?
-9. **Uncertainty and UX.** How should a 1–5 index communicate confidence without
+10. **Uncertainty and UX.** How should a 1–5 index communicate confidence without
    overclaiming? Is a probability better? What is the minimum honest label?
-10. **Implementation.** Pseudocode (TypeScript-like) for the final model, with
+11. **Implementation.** Pseudocode (TypeScript-like) for the final model, with
     constants and a parameter table, plus the validation tests to run.
 
 ## 8. Constraints

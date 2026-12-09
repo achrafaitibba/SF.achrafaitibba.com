@@ -664,6 +664,13 @@ Estimated effort: M0–M2 one day, M3–M5 two days, M6–M8 one day.
 
 ## 11. Picking the hour — v2 hunt model (2026-12-09)
 
+**Status (2026-12-09, later): v3 shipped.** The final implementation differs from
+the v2 sketch below: solunar was removed entirely, the light curve was
+renormalised, a night gate was added, the Mediterranean tide term was removed and
+weights renormalised, hunt-window width is measured from slack duration, and
+cloud cover + past swell were added. See §11.11 for the shipped model; §11.3–11.4
+remain as the design trail.
+
 The reference site publishes a guide that answers exactly this:
 [Which tide for spearfishing?](https://spearfishing.ma/en/articles/best-tide-for-spearfishing).
 Its rules, plus the corroborating sources below, supersede the v1 tide term.
@@ -735,7 +742,7 @@ New weights (sum = 1):
 `raw = 0.42·light + 0.30·phase + 0.18·temp + 0.10·solunar`, mapped to 1–5 with
 recalibrated cuts. Target distribution over 51 spots × 7 days, **daylight
 hours only**: 5 ≈ 5–10 %, 4 ≈ 25–35 %, 3 ≈ 30–40 %, 2 ≈ 20–30 %, 1 < 10 %. Tune
-the cuts (starting point 0.26 / 0.44 / 0.62 / 0.80) until the targets hold; if
+the cuts (v2 starting point 0.26 / 0.44 / 0.62 / 0.80; the shipped v3 cuts are 0.63 / 0.75 / 0.80 / 0.83) until the targets hold; if
 they cannot all hold, document which one gives.
 
 **Mediterranean spots:** a 20 cm tide cannot drive feeding. Set the tide term to
@@ -863,6 +870,36 @@ weather class.
 - Night: dim and label "outside daylight" (recommended) or hide.
 - Week cards: add spring/neap tag or keep only fish avg.
 
+### 11.11 Shipped v3 (2026-12-09)
+
+The v2 sketch was implemented only after the expert report review. The shipped
+activity model changed as follows:
+
+| Item | v2 plan | v3 shipped |
+|---|---|---|
+| Solunar | 10 % | removed |
+| Weights | 42 / 30 / 18 / 10 (light/tide/temp/solunar) | 45 / 35 / 20 (light/tide/temp) |
+| Light | normalised v1 curve | normalised so twilight = 1.00, day ≈ 0.60–0.66, night ≈ 0.17 |
+| Night | not specified | daylight gate 0.25→1, deep night stays level 1–2 |
+| Mediterranean | neutral 0.5 | tide term removed, 69 % light / 31 % temp |
+| Tide phase | `1 − 0.60·u^1.5` | same, with actual adjacent events |
+| Hunt window | fixed ±1 h | `clamp(30 + slack/2, 40, 75)` min, measured slack |
+| Best window | 0.55 sea + 0.45 fish | 0.6 sea + 0.4 fish, Poor windows not recommended |
+| Data | — | cloud cover + marine `past_days=2` |
+| Feeds | — | swell trend, rain/cloud/ebb clarity notes |
+
+The expert report's formula was **not** adopted verbatim. The shipped model
+rejects: `L` never reaching 1, the `sunAlt < −6` zeroing of the twilight peak,
+`T = 1` in the Mediterranean (a permanent maximum, not “ignore”), the claim that
+the phase formula compresses slack at springs (it does not; slack duration is
+measured), a 0.5 cloud penalty on activity, a single temperature curve presented
+as universal, and species closures zeroing a generic index.
+
+Validation run: 24 hourly values in 1..5; deep-night values 1; dawn/dusk peaks;
+Mediterranean no tide term; hunt windows inside sunrise–sunset; Poor windows not
+recommended; six-spot calibration sample and browser tests. Expert elicitation remains
+the next calibration step, not a claim of measured accuracy.
+
 ---
 
 ## Appendix A — exact endpoints (copy-paste)
@@ -872,12 +909,12 @@ weather class.
 curl "https://marine-api.open-meteo.com/v1/marine?latitude=33.60&longitude=-7.70\
 &hourly=swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,\
 wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction\
-&minutely_15=sea_level_height_msl&timezone=UTC&forecast_days=7\
+&minutely_15=sea_level_height_msl&timezone=UTC&forecast_days=7&past_days=2\
 &cell_selection=sea&current_speed_unit=kmh"
 
 # weather (wind, air temp, rain, gusts)
 curl "https://api.open-meteo.com/v1/forecast?latitude=33.60&longitude=-7.70\
-&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation\
+&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,cloud_cover\
 &daily=temperature_2m_max,temperature_2m_min&timezone=UTC\
 &forecast_days=7&past_days=2&wind_speed_unit=kmh"
 ```

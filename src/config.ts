@@ -34,6 +34,10 @@ export interface SpotConfig {
   coefficientUnit: number | null;
   tideQuality: TideQuality;
   displayOffsetMin: number;
+  /** known river/lagoon influence for the ebb-turbidity note */
+  water?: 'open' | 'river' | 'lagoon';
+  /** tide regime: Atlantic shelf, Mediterranean (negligible), or the Strait */
+  tideRegime?: 'atlantic' | 'med' | 'strait';
 }
 
 export const COASTS = [
@@ -82,6 +86,7 @@ export const SPOTS: SpotConfig[] = [
     coefficientUnit: null,
     tideQuality: 'indicative',
     displayOffsetMin: 0,
+    water: 'lagoon',
   },
   {
     slug: 'trois-fourches',
@@ -212,6 +217,7 @@ export const SPOTS: SpotConfig[] = [
     coefficientUnit: 2.02,
     tideQuality: 'good',
     displayOffsetMin: 0,
+    tideRegime: 'strait',
   },
   {
     slug: 'cap-spartel',
@@ -251,6 +257,7 @@ export const SPOTS: SpotConfig[] = [
     coefficientUnit: 2.83,
     tideQuality: 'good',
     displayOffsetMin: 0,
+    water: 'river',
   },
   {
     slug: 'moulay-bousselham',
@@ -264,6 +271,7 @@ export const SPOTS: SpotConfig[] = [
     coefficientUnit: 2.85,
     tideQuality: 'good',
     displayOffsetMin: 0,
+    water: 'lagoon',
   },
   {
     slug: 'mehdia',
@@ -277,6 +285,7 @@ export const SPOTS: SpotConfig[] = [
     coefficientUnit: 2.86,
     tideQuality: 'good',
     displayOffsetMin: 0,
+    water: 'river',
   },
   {
     slug: 'rabat',
@@ -407,6 +416,7 @@ export const SPOTS: SpotConfig[] = [
     coefficientUnit: 2.62,
     tideQuality: 'good',
     displayOffsetMin: 0,
+    water: 'lagoon',
   },
   {
     slug: 'cap-beddouza',
@@ -680,6 +690,7 @@ export const SPOTS: SpotConfig[] = [
     coefficientUnit: 1.99,
     tideQuality: 'good',
     displayOffsetMin: 0,
+    water: 'river',
   },
   {
     slug: 'boujdour',

@@ -33,6 +33,10 @@ export interface HourPoint {
   currentDir: number;
   sst: number;
   air: number;
+  /** cloud cover, 0..1 */
+  cloud: number;
+  /** precipitation in the hour, mm */
+  rain: number;
   /** height above chart datum */
   tide: number;
 }
@@ -78,6 +82,47 @@ export interface FishDay {
   average: number;
 }
 
+export type TideType = 'spring' | 'mid' | 'neap';
+
+export interface HuntWindow {
+  /** display epoch ms */
+  start: number;
+  end: number;
+  /** high/low water time at the centre of the window */
+  event: number;
+  type: 'high' | 'low';
+  /** tide after the turn: high → ebb, low → flood */
+  direction: 'flood' | 'ebb';
+  /** 0..1 blend of sea state and activity */
+  score: number;
+  /** worst sea-state class inside the window */
+  seaRank: Rank;
+  /** mean fish activity inside the window, 1..5 */
+  fishMean: number;
+  /** measured slack duration around the event, minutes */
+  slackMinutes: number;
+  /** true when the day had no usable daylight slack and a plain block is used */
+  fallback?: boolean;
+}
+
+export interface SwellTrend {
+  direction: 'easing' | 'building' | 'steady';
+  todayMax: number;
+  previousMax: number;
+}
+
+export interface HuntDay {
+  windows: HuntWindow[];
+  /** best window of the day, or null when nothing usable exists */
+  best: HuntWindow | null;
+  tideType: TideType | null;
+  swellTrend: SwellTrend | null;
+  cloudPct: number | null;
+  rainMm: number;
+  /** short, human-readable visibility/clarity notes */
+  notes: string[];
+}
+
 export interface DaySummary {
   date: string;
   score: Rank;
@@ -102,6 +147,7 @@ export interface DayView {
   coefficient: number | null;
   astro: Astro;
   fish: FishDay;
+  hunt: HuntDay;
 }
 
 export interface Conditions {

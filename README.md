@@ -14,6 +14,8 @@ Live: <https://SF.achrafaitibba.com>
 - Seven-day outlook with a rating per day and a "best window".
 - The day in 2-hour blocks, an hour-by-hour table for all 24 hours, and a
   1–5 fish-activity index per hour with the day's mean.
+- A “when to get in” window around daylight slack water, with spring/neap,
+  flood/ebb and a short clarity note.
 - A fish guide at `/species.html`: 26 species and groups with photo, English,
   French, scientific and Darija names, legal minimum, depth, habitat, a
   12-month season and how to hunt each one.
@@ -27,10 +29,12 @@ Live: <https://SF.achrafaitibba.com>
 | Data | Source |
 |---|---|
 | Waves, swell, chop, current, SST, sea level | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) (Météo-France MFWAM + SMOC) |
-| Wind, gusts, air temperature | [Open-Meteo Forecast](https://open-meteo.com/en/docs) (DWD ICON) |
+| Wind, gusts, air temperature, cloud cover, rain | [Open-Meteo Forecast](https://open-meteo.com/en/docs) (DWD ICON) |
+| Past two days of swell | Open-Meteo Marine (`past_days=2`) |
 | Sunrise / sunset / twilight / moon | computed in the browser |
 | Visibility | computed in the browser (rule of thumb, not measured) |
 | Fish activity | computed in the browser (model, not measured) |
+| Hunt windows + clarity note | computed in the browser from tide phase, sea state and swell/cloud/rain |
 | Species sheets | reference species pages, FishBase/SeaLifeBase, IUCN, order 1154-88; photos from Wikimedia Commons (licence and author on every sheet) |
 
 Open-Meteo data is CC BY 4.0. Free, non-commercial, keyless.
@@ -62,53 +66,73 @@ different times.
 
 ### Fish activity
 
-There is no free, measured fish-activity forecast (the commercial fishing apps
-keep theirs private), so the hourly 1–5 index is computed in the browser from
-four drivers reported in the literature:
+There is no free, measured fish-activity forecast (the commercial apps keep
+theirs private), so the hourly 1–5 index is computed in the browser from three
+drivers:
 
 | Driver | Weight | Input |
 |---|---|---|
-| Light — dawn and dusk feeding peaks | 44 % | solar altitude |
-| Tide flow — moving water, flood-tide food | 28 % | 15-minute sea-level series |
-| Water temperature — appetite and metabolism | 18 % | sea-surface temperature |
-| Solunar — lunar transit, rise and set | 10 % | Meeus lunar position |
+| Light — dawn/dusk feeding peaks | 45 % | solar altitude, normalised so twilight = 1 |
+| Tide phase — slack water and the first ~2 h of the new tide | 35 % | 15-minute sea-level series and high/low events |
+| Water temperature — appetite and metabolism | 20 % | sea-surface temperature |
 
 ```
-raw = 0.44·light + 0.28·flow + 0.18·temp + 0.10·solunar
-1 = nothing moving … 5 = peak feeding, cuts at 0.26 / 0.44 / 0.62 / 0.80
+raw = 0.45·light + 0.35·tidePhase + 0.20·temp
+1 = nothing moving … 5 = peak feeding, cuts at 0.63 / 0.75 / 0.80 / 0.83
 ```
 
-Tide flow is normalised by the port's spring-tide flow (`0.253 × coefficient
-unit`), so a 20 cm Mediterranean tide is judged against its own regime rather
-than the Atlantic's.
+- `tidePhase = 1 − 0.60·u^1.5`, where `u` is the time to the nearest high/low
+  water divided by the real half-cycle. It is 1.0 at slack and 0.40 at mid-flow.
+- The Mediterranean drops the tide term and renormalises to 69 % light / 31 %
+  temperature, because a 20 cm tide does not drive feeding.
+- Deep night is not zeroed — several target species are nocturnal — but a
+  daylight gate keeps deep-night values at 1–2. Dawn and dusk can peak just
+  outside sunrise–sunset; those rows are labelled as outside the legal daylight
+  window.
+- The temperature curve is generic (full appetite 18–26 °C, easing to 0.40 in
+  very warm water). It is not species-specific; the species sheets carry the
+  individual notes.
 
-The evidence is mixed and the weights say so. Crepuscular peaks are well
-documented — telemetry of *Sarpa salpa* shows maximum mobility at the twilight
-transitions
-([Jadot et al.](https://www.sciencedirect.com/science/article/abs/pii/S0990744002011932)),
-as do groupers. Moving and flood tides carry plankton and trigger feeding
-([snapper](https://www.tandfonline.com/doi/full/10.1080/00288330.2024.2402088),
-[reef-fish aggregations](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0209234)),
-and temperature is the classic metabolic control. Solunar timing is the weakest
-part: solunar tables failed to predict trout CPUE in
-[Quigley et al. 2023](https://doi.org/10.1007/s42452-023-05379-8), while a
-342k-fish angler dataset found only a ~5 % lunar-phase effect
-([Vinson & Angradi 2014](https://doi.org/10.1371/journal.pone.0098046)) — hence
-its 10 % weight.
+Solunar timing is deliberately absent. The evidence does not support it: solunar
+tables failed to predict trout CPUE
+([Quigley et al. 2023](https://doi.org/10.1007/s42452-023-05379-8)), and a
+342k-fish angler dataset found only a ~5 % lunar-phase effect, partly confounded
+by angler effort
+([Vinson & Angradi 2014](https://doi.org/10.1371/journal.pone.0098046)). It was
+removed rather than kept at a decorative weight.
 
-The index is a comparison tool, not a count. The constants are in
+The index is a relative comparison tool, not a count. The constants are in
 [`src/lib/fish.ts`](src/lib/fish.ts). The hour-by-hour table covers all 24 hours;
 the day's sea rating still judges the 5 am–9 pm window, while the fish figure is
 the mean of the 24 hours.
 
-**Planned revision (v2).** The reference guide for this coast puts slack water
-at the centre — enter about an hour before the turn, leave an hour after — and
-treats peak flow as the hardest part of the cycle. The v1 tide term above
-(moving water = feeding) is therefore slated to be replaced by a slack-centred phase
-factor, with spring/neap and flood/ebb guidance. The design is in
-[`PLAN.md` §11](PLAN.md). Until it ships, the live numbers are the v1 model.
+### When to get in
 
-### Fish guide
+The app now separates **fish activity** (a biological index) from **huntability**
+(when to actually get in the water). The hunt window is computed in
+[`src/lib/conditions.ts`](src/lib/conditions.ts) from the tide utilities in
+[`src/lib/tide.ts`](src/lib/tide.ts):
+
+- Each daylight high/low water gets a window around the turn. Its half-width is
+  `clamp(30 + slack/2, 40, 75)` minutes, where `slack` is the measured contiguous
+  run with flow below 25 % of the day's maximum. Springs therefore give shorter
+  windows; neaps give longer ones.
+- The window score is `0.6 × sea-state + 0.4 × fish activity`, with a small
+  spring-current penalty and a neap bonus, a flood bonus on open coast and an ebb
+  penalty at flagged river/lagoon spots.
+- The best window is shown in **Planning the session**. If every daylight window
+  is rated Poor, the card says so instead of recommending one.
+- Mediterranean spots have no tide term, so the card falls back to the best
+  two-hour daylight block and says the tide is negligible.
+- Swell history, cloud cover and rain feed a short clarity note: the swell trend
+  comes from the last two days (`past_days=2`), and ebb at Oualidia, Moulay
+  Bousselham, Mehdia, Larache, Nador or Foum El Oued is flagged as potentially
+  turbid.
+
+The day rating itself is unchanged: still the worst sea-state class between 5 am
+and 9 pm, so parity with the reference site is preserved.
+
+### Fish guide### Fish guide
 
 `/species.html` is a separate page with 26 species and groups: common octopus,
 seabreams, sea basses, meagre, conger, moray, cuttlefish, mullets, turbot, sole,
