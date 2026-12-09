@@ -7,10 +7,12 @@
  * The constants are not fitted to any dataset; they are a documented starting
  * point (calibrate them against your own logged dives if you keep a logbook).
  */
+export type VisibilityLabel = 'clear' | 'good' | 'moderate' | 'poor' | 'veryPoor';
+
 export interface VisibilityEstimate {
   minM: number;
   maxM: number;
-  label: 'Clear' | 'Good' | 'Moderate' | 'Poor' | 'Very poor';
+  label: VisibilityLabel;
   /** 0 = perfectly clear potential, 1 = completely stirred up */
   stir: number;
 }
@@ -33,7 +35,7 @@ export function estimateVisibility(input: Inputs): VisibilityEstimate {
 
   const metres = base / (1 + stir);
   const label: VisibilityEstimate['label'] =
-    metres >= 8 ? 'Clear' : metres >= 5 ? 'Good' : metres >= 2.5 ? 'Moderate' : metres >= 1 ? 'Poor' : 'Very poor';
+    metres >= 8 ? 'clear' : metres >= 5 ? 'good' : metres >= 2.5 ? 'moderate' : metres >= 1 ? 'poor' : 'veryPoor';
 
   const round = (v: number) => Math.max(0.5, Math.round(v * 2) / 2);
   return {

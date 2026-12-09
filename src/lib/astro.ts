@@ -1,5 +1,5 @@
 import type { SpotConfig } from '../config';
-import type { Astro } from '../types';
+import type { Astro, MoonPhase } from '../types';
 import { DAY_MS } from './consts';
 import { dayStart, MINUTE_MS } from './time';
 
@@ -110,16 +110,16 @@ export function moonInfo(t: number): MoonInfo {
   return { illumination: (1 - Math.cos(age * 2 * Math.PI)) / 2, elongation };
 }
 
-export function moonPhaseName(elongation: number): string {
+export function moonPhaseName(elongation: number): MoonPhase {
   const e = ((elongation % 360) + 360) % 360;
-  if (e < 7 || e >= 353) return 'New moon';
-  if (e < 83) return 'Waxing crescent';
-  if (e < 97) return 'First quarter';
-  if (e < 173) return 'Waxing gibbous';
-  if (e < 187) return 'Full moon';
-  if (e < 263) return 'Waning gibbous';
-  if (e < 277) return 'Last quarter';
-  return 'Waning crescent';
+  if (e < 7 || e >= 353) return 'newMoon';
+  if (e < 83) return 'waxingCrescent';
+  if (e < 97) return 'firstQuarter';
+  if (e < 173) return 'waxingGibbous';
+  if (e < 187) return 'fullMoon';
+  if (e < 263) return 'waningGibbous';
+  if (e < 277) return 'lastQuarter';
+  return 'waningCrescent';
 }
 
 /** Sunrise, sunset, civil dawn, daylight and moon for one display day. */

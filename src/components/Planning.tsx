@@ -1,55 +1,61 @@
 import type { DayView, TideType } from '../types';
-import { m1, timeOf } from '../lib/format';
-import { RANK_LABEL } from '../types';
-import { fmtDaylight } from '../lib/time';
+import { RANK_KEY } from '../types';
+import { timeOf } from '../lib/format';
+import { useI18n, type TranslationKey } from '../i18n';
 
 interface Props {
   day: DayView;
 }
 
-const TIDE_LABEL: Record<TideType, string> = {
-  spring: 'Spring tides · strong currents',
-  mid: 'Mid tides · moderate range',
-  neap: 'Neap tides · longer slack',
+const TIDE_LABEL: Record<TideType, TranslationKey> = {
+  spring: 'tide.spring',
+  mid: 'tide.mid',
+  neap: 'tide.neap',
 };
 
 export function Planning({ day }: Props) {
+  const { t, n1, formatDuration } = useI18n();
   const temps = day.hours.map((h) => h.air);
   const airMin = Math.min(...temps);
   const airMax = Math.max(...temps);
   const { hunt } = day;
   const best = hunt.best;
-  const tideLabel = hunt.tideType ? TIDE_LABEL[hunt.tideType] : 'Tide negligible here';
+  const tideLabel = hunt.tideType ? t(TIDE_LABEL[hunt.tideType]) : t('tide.negligible');
 
   return (
     <section className="section" aria-labelledby="planning-title">
       <div className="section-head">
-        <h2 id="planning-title">Planning the session</h2>
-        <p className="muted">Tides, light and moon of the day, to pick the hour.</p>
+        <h2 id="planning-title">{t('planning.title')}</h2>
+        <p className="muted">{t('planning.desc')}</p>
       </div>
 
       <div className={`hunt-card ${best ? '' : 'is-empty'}`}>
         <div className="hunt-main">
-          <p className="eyebrow">When to get in</p>
+          <p className="eyebrow">{t('planning.when')}</p>
           <h3 className="hunt-time">
-            {best ? `${timeOf(best.start)} – ${timeOf(best.end)}` : 'No workable window today'}
+            {best
+              ? `${timeOf(best.start)} – ${timeOf(best.end)}`
+              : t('planning.noWindow')}
           </h3>
           {best ? (
             <p className="hunt-sub">
-              {best.fallback ? 'Best daylight block' : `Slack at ${timeOf(best.event)}`} ·{' '}
-              {RANK_LABEL[best.seaRank]} sea · fish {best.fishMean}/5
-              {best.fallback ? '' : ` · ${best.slackMinutes} min of slack`}
+              {best.fallback
+                ? t('planning.bestBlock')
+                : t('planning.slackAt', { time: timeOf(best.event) })}{' '}
+              ·{' '}
+              {t('planning.seaFish', {
+                rank: t(`rank.${RANK_KEY[best.seaRank]}` as TranslationKey),
+                fish: best.fishMean,
+              })}
+              {best.fallback ? '' : ` · ${t('planning.slackMinutes', { n: best.slackMinutes })}`}
             </p>
           ) : (
-            <p className="hunt-sub">
-              The sea is Poor through the daylight hours, or there is no usable daylight
-              slack. Stay ashore.
-            </p>
+            <p className="hunt-sub">{t('planning.noWindowNote')}</p>
           )}
           {hunt.notes.length > 0 && (
             <ul className="hunt-notes">
               {hunt.notes.map((note) => (
-                <li key={note}>{note}</li>
+                <li key={note}>{t(note as TranslationKey)}</li>
               ))}
             </ul>
           )}
@@ -58,78 +64,88 @@ export function Planning({ day }: Props) {
           <span className={`hunt-badge is-${hunt.tideType ?? 'na'}`}>{tideLabel}</span>
           {best && !best.fallback && (
             <span className="hunt-badge is-dir">
-              {best.direction === 'flood' ? 'Flood after the turn' : 'Ebb after the turn'}
+              {best.direction === 'flood' ? t('planning.flood') : t('planning.ebb')}
             </span>
           )}
           <span className="hunt-badge">
-            Coef. {day.coefficient != null ? day.coefficient : '—'}
+            {t('planning.coef', { value: day.coefficient != null ? day.coefficient : '—' })}
           </span>
           {hunt.cloudPct != null && (
-            <span className="hunt-badge is-muted">Cloud {hunt.cloudPct}%</span>
+            <span className="hunt-badge is-muted">
+              {t('planning.cloud', { pct: hunt.cloudPct })}
+            </span>
           )}
-          {hunt.rainMm > 0 && <span className="hunt-badge is-muted">Rain {hunt.rainMm} mm</span>}
+          {hunt.rainMm > 0 && (
+            <span className="hunt-badge is-muted">{t('planning.rain', { mm: hunt.rainMm })}</span>
+          )}
         </div>
       </div>
 
       <div className="plan-grid">
         <div className="plan-card">
           <h3>
-            Tides
-            {day.coefficient != null && <span className="coef">coef. {day.coefficient}</span>}
+            {t('planning.tides')}
+            {day.coefficient != null && (
+              <span className="coef">
+                {t('common.coef')} {day.coefficient}
+              </span>
+            )}
           </h3>
-          <p className="muted small">{tideLabel} · range {m1(day.tideRange)} m</p>
+          <p className="muted small">
+            {t('planning.tideMeta', { tide: tideLabel, range: n1(day.tideRange) })}
+          </p>
           <ul className="tide-list">
             {day.tideEvents.map((e, i) => (
               <li key={i}>
-                <span className={`tide-kind ${e.type}`}>{e.type === 'high' ? 'High water' : 'Low water'}</span>
+                <span className={`tide-kind ${e.type}`}>
+                  {e.type === 'high' ? t('tide.highWater') : t('tide.lowWater')}
+                </span>
                 <span className="tide-time">{timeOf(e.t)}</span>
-                <span className="tide-height">{m1(e.h)} m</span>
+                <span className="tide-height">{n1(e.h)} {t('unit.m')}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="plan-card">
-          <h3>Light</h3>
+          <h3>{t('planning.light')}</h3>
           <dl className="kv">
             <div>
-              <dt>First light</dt>
+              <dt>{t('planning.firstLight')}</dt>
               <dd>{timeOf(day.astro.firstLight)}</dd>
             </div>
             <div>
-              <dt>Sunrise</dt>
+              <dt>{t('planning.sunrise')}</dt>
               <dd>{timeOf(day.astro.sunrise)}</dd>
             </div>
             <div>
-              <dt>Sunset</dt>
+              <dt>{t('planning.sunset')}</dt>
               <dd>{timeOf(day.astro.sunset)}</dd>
             </div>
             <div>
-              <dt>Daylight</dt>
-              <dd>{fmtDaylight(day.astro.daylightMin)}</dd>
+              <dt>{t('planning.daylight')}</dt>
+              <dd>{formatDuration(day.astro.daylightMin)}</dd>
             </div>
           </dl>
         </div>
 
         <div className="plan-card">
-          <h3>Moon</h3>
+          <h3>{t('planning.moon')}</h3>
           <dl className="kv">
             <div>
-              <dt>Phase</dt>
-              <dd>{day.astro.moonPhase}</dd>
+              <dt>{t('planning.phase')}</dt>
+              <dd>{t(`moon.${day.astro.moonPhase}` as TranslationKey)}</dd>
             </div>
             <div>
-              <dt>Illumination</dt>
+              <dt>{t('planning.illumination')}</dt>
               <dd>{day.astro.moonIllumination} %</dd>
             </div>
           </dl>
-          <h3 className="mt">Air</h3>
+          <h3 className="mt">{t('planning.air')}</h3>
           <dl className="kv">
             <div>
-              <dt>Temperature</dt>
-              <dd>
-                {Math.round(airMin)} to {Math.round(airMax)} °C
-              </dd>
+              <dt>{t('planning.temperature')}</dt>
+              <dd>{t('planning.tempRange', { min: Math.round(airMin), max: Math.round(airMax) })}</dd>
             </div>
           </dl>
         </div>

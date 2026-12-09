@@ -1,6 +1,6 @@
 import type { Conditions } from '../types';
-import { m1, RANK_CLASS } from '../lib/format';
-import { fmtDayNum, fmtLongDate, fmtWeekdayShort } from '../lib/time';
+import { RANK_CLASS } from '../lib/format';
+import { useI18n } from '../i18n';
 
 interface Props {
   conditions: Conditions;
@@ -9,15 +9,19 @@ interface Props {
 }
 
 export function WeekCards({ conditions, selected, onSelect }: Props) {
+  const { t, n1, formatLongDate, formatWeekdayShort, formatDayNum } = useI18n();
   const best = conditions.bestDay;
+  const bestDay = conditions.days.find((d) => d.date === best);
   return (
     <section className="section" aria-labelledby="week-title">
       <div className="section-head">
-        <h2 id="week-title">The next seven days</h2>
+        <h2 id="week-title">{t('week.title')}</h2>
         <p className="muted">
-          Best window: <strong>{fmtLongDate(best)}</strong> —{' '}
-          {m1(conditions.days.find((d) => d.date === best)?.swell ?? 0)} m swell,{' '}
-          {Math.round(conditions.days.find((d) => d.date === best)?.wind ?? 0)} km/h wind.
+          {t('week.bestWindow', {
+            date: formatLongDate(best),
+            swell: n1(bestDay?.swell ?? 0),
+            wind: Math.round(bestDay?.wind ?? 0),
+          })}
         </p>
       </div>
 
@@ -31,29 +35,28 @@ export function WeekCards({ conditions, selected, onSelect }: Props) {
             className={`day-card ${d.date === selected ? 'is-selected' : ''}`}
           >
             <span className="day-top">
-              <span className="day-name">{fmtWeekdayShort(d.date)}</span>
-              <span className="day-num">{fmtDayNum(d.date)}</span>
+              <span className="day-name">{formatWeekdayShort(d.date)}</span>
+              <span className="day-num">{formatDayNum(d.date)}</span>
             </span>
             <span className="bar">
-              <span className={`bar-fill bg-${RANK_CLASS[d.score]}`} style={{ width: `${d.barPct}%` }} />
+              <span
+                className={`bar-fill bg-${RANK_CLASS[d.score]}`}
+                style={{ width: `${d.barPct}%` }}
+              />
             </span>
             <span className="day-values">
-              <span className="v">{m1(d.swell)} m</span>
+              <span className="v">{n1(d.swell)} {t('unit.m')}</span>
               <span className="v muted">
-                {Math.round(d.period)} s · {Math.round(d.wind)} km/h
+                {Math.round(d.period)} {t('unit.s')} · {Math.round(d.wind)} {t('unit.kmh')}
               </span>
-              <span className="v muted" title="Mean fish activity, 1 to 5">
-                fish {d.fishAvg.toFixed(1)}/5
+              <span className="v muted" title={t('week.fishTitle')}>
+                {t('week.fish', { value: d.fishAvg.toFixed(1) })}
               </span>
             </span>
           </button>
         ))}
       </div>
-      <p className="footnote">
-        Each day is judged on its worst moment between 5 am and 9 pm, not on its average.
-        Bars share one scale: 0 to 3.0 m. The fish figure is a separate activity index
-        (1–5), averaged over the 24 hours. Reliability drops sharply beyond three days.
-      </p>
+      <p className="footnote">{t('week.footnote')}</p>
     </section>
   );
 }

@@ -178,7 +178,7 @@ button {
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 
 .brand-link {
@@ -423,7 +423,7 @@ button {
 
 .coef {
   display: inline-block;
-  margin-left: 8px;
+  margin-inline-start: 8px;
   font-size: 11px;
   font-weight: 700;
   color: var(--accent);
@@ -550,7 +550,7 @@ button {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
-  text-align: left;
+  text-align: start;
   color: inherit;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
@@ -923,7 +923,7 @@ table.hourly {
 
 table.hourly thead th {
   background: var(--bg);
-  text-align: left;
+  text-align: start;
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -938,7 +938,7 @@ table.hourly tbody td {
   padding: 8px 10px;
   border-bottom: 1px solid var(--line-2);
   font-variant-numeric: tabular-nums;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 
@@ -1037,7 +1037,7 @@ table.hourly tbody th {
 .toggle-knob {
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 13px;
   height: 13px;
   border-radius: 50%;
@@ -1519,7 +1519,7 @@ table.hourly thead .unit {
 
 .tide-dir {
   font-weight: 700;
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 .tide-dir.is-flood {
   color: var(--exc);
@@ -1651,7 +1651,7 @@ table.hourly tbody tr.is-night > td {
 }
 
 .night-mark {
-  margin-left: 4px;
+  margin-inline-start: 4px;
   font-size: 10px;
   color: var(--muted);
 }
@@ -1678,4 +1678,91 @@ table.hourly tbody tr.is-night > td {
   flex: 1 1 auto;
   min-width: 0;
   padding: 0;
+}
+
+/* ---------- language picker ---------- */
+
+.lang-picker {
+  display: inline-flex;
+}
+
+.lang-select {
+  appearance: none;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%2378898f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 10px;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding-block: 5px;
+  padding-inline: 9px 25px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[dir='rtl'] .lang-select {
+  background-position: left 8px center;
+}
+
+.lang-select:hover,
+.lang-select:focus-visible {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* ---------- right-to-left and Arabic typography ---------- */
+
+html[lang='ar'] body {
+  font-family: 'Noto Sans Arabic', 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, system-ui,
+    sans-serif;
+  line-height: 1.65;
+}
+
+/* Arabic script must not be letter-spaced, and the uppercase labels make no sense. */
+html[lang='ar'] * {
+  letter-spacing: 0 !important;
+}
+
+html[lang='ar'] .eyebrow,
+html[lang='ar'] .brand-name,
+html[lang='ar'] .glance-label,
+html[lang='ar'] .hourly-daybar-label,
+html[lang='ar'] .spot-button-label,
+html[lang='ar'] .tide-kind,
+html[lang='ar'] table.hourly thead th,
+html[lang='ar'] .fact-label,
+html[lang='ar'] .info-grid dt,
+html[lang='ar'] .species-details h3 {
+  text-transform: none;
+}
+
+[dir='rtl'] .toggle.is-on .toggle-knob {
+  transform: translateX(-13px);
+}
+
+[dir='rtl'] .species-legal {
+  border-radius: 8px 0 0 8px;
+}
+
+/* Charts keep a left-to-right time axis in every language. */
+[dir='rtl'] .tide-curve svg {
+  direction: ltr;
+}
+
+[dir='rtl'] .glance-tag {
+  font-size: 8px;
+}
+
+code,
+.species-refs a {
+  unicode-bidi: isolate;
+}
+
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3 {
+  line-height: 1.45;
 }

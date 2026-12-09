@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { spotsByCoast, type SpotConfig } from '../config';
+import { useI18n } from '../i18n';
 
 interface Props {
   current: SpotConfig;
@@ -7,6 +8,7 @@ interface Props {
 }
 
 export function SpotPicker({ current, onSelect }: Props) {
+  const { t, coastName, spotName } = useI18n();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -29,15 +31,22 @@ export function SpotPicker({ current, onSelect }: Props) {
   const filtered = groups
     .map((g) => ({
       coast: g.coast,
-      spots: q ? g.spots.filter((s) => s.name.toLowerCase().includes(q) || s.slug.includes(q)) : g.spots,
+      spots: q
+        ? g.spots.filter(
+            (s) =>
+              s.name.toLowerCase().includes(q) ||
+              spotName(s.name, s.slug).toLowerCase().includes(q) ||
+              s.slug.includes(q),
+          )
+        : g.spots,
     }))
     .filter((g) => g.spots.length > 0);
 
   return (
     <>
       <button type="button" className="spot-button" onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <span className="spot-button-label">Location</span>
-        <span className="spot-button-name">{current.name}</span>
+        <span className="spot-button-label">{t('picker.location')}</span>
+        <span className="spot-button-name">{spotName(current.name, current.slug)}</span>
         <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
           <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
@@ -49,12 +58,17 @@ export function SpotPicker({ current, onSelect }: Props) {
             className="modal"
             role="dialog"
             aria-modal="true"
-            aria-label="Choose a location"
+            aria-label={t('picker.choose')}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-head">
-              <h2>Choose a location</h2>
-              <button type="button" className="modal-close" onClick={() => setOpen(false)} aria-label="Close">
+              <h2>{t('picker.choose')}</h2>
+              <button
+                type="button"
+                className="modal-close"
+                onClick={() => setOpen(false)}
+                aria-label={t('picker.close')}
+              >
                 ×
               </button>
             </div>
@@ -62,14 +76,14 @@ export function SpotPicker({ current, onSelect }: Props) {
               ref={inputRef}
               className="modal-search"
               type="search"
-              placeholder="Search for a location"
+              placeholder={t('picker.search')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
             <div className="modal-list">
               {filtered.map((g) => (
                 <div key={g.coast} className="modal-group">
-                  <p className="modal-coast">{g.coast}</p>
+                  <p className="modal-coast">{coastName(g.coast)}</p>
                   <div className="modal-spots">
                     {g.spots.map((s) => (
                       <button
@@ -82,13 +96,13 @@ export function SpotPicker({ current, onSelect }: Props) {
                           setQuery('');
                         }}
                       >
-                        {s.name}
+                        {spotName(s.name, s.slug)}
                       </button>
                     ))}
                   </div>
                 </div>
               ))}
-              {filtered.length === 0 && <p className="muted">No location matches.</p>}
+              {filtered.length === 0 && <p className="muted">{t('picker.noMatch')}</p>}
             </div>
           </div>
         </div>

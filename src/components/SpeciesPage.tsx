@@ -1,6 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SpeciesEntry } from '../types-species';
-import { COASTS, FAMILIES, MONTHS, MONTHS_LONG, SPECIES, statusClass } from '../data/species';
+import {
+  COASTS,
+  FAMILIES,
+  SPECIES,
+  familyLabel,
+  localizeSpecies,
+  statusClass,
+  statusKey,
+} from '../data/species';
+import { useI18n, type TranslationKey } from '../i18n';
+import { LanguagePicker } from './LanguagePicker';
 
 function readSpeciesParam(): string | null {
   if (typeof window === 'undefined') return null;
@@ -30,30 +40,32 @@ function normalize(s: string): string {
     .toLowerCase();
 }
 
-function monthLabel(month: number): string {
-  return MONTHS_LONG[month - 1];
-}
+const MONTH_INDEXES = Array.from({ length: 12 }, (_, i) => i + 1);
 
-function MonthStrip({
-  species,
-  full = false,
-}: {
-  species: SpeciesEntry;
-  full?: boolean;
-}) {
+function MonthStrip({ species, full = false }: { species: SpeciesEntry; full?: boolean }) {
+  const { t, formatMonthLong } = useI18n();
   const { bestMonths, spawnMonths, closedMonths } = species;
   const label = [
-    bestMonths.length ? `best ${bestMonths.map(monthLabel).join(', ')}` : '',
-    spawnMonths.length ? `spawning ${spawnMonths.map(monthLabel).join(', ')}` : '',
-    closedMonths.length ? `closed ${closedMonths.map(monthLabel).join(', ')}` : '',
+    bestMonths.length
+      ? `${t('species.monthBest')} ${bestMonths.map((m) => formatMonthLong(m - 1)).join(', ')}`
+      : '',
+    spawnMonths.length
+      ? `${t('species.monthSpawn')} ${spawnMonths.map((m) => formatMonthLong(m - 1)).join(', ')}`
+      : '',
+    closedMonths.length
+      ? `${t('species.monthClosed')} ${closedMonths.map((m) => formatMonthLong(m - 1)).join(', ')}`
+      : '',
   ]
     .filter(Boolean)
     .join('; ');
 
   return (
-    <span className={`months ${full ? 'is-full' : ''}`} role="img" aria-label={label || 'No season data'}>
-      {MONTHS.map((month, i) => {
-        const m = i + 1;
+    <span
+      className={`months ${full ? 'is-full' : ''}`}
+      role="img"
+      aria-label={label || t('species.noSeason')}
+    >
+      {MONTH_INDEXES.map((m) => {
         const state = closedMonths.includes(m)
           ? 'is-closed'
           : spawnMonths.includes(m)
@@ -62,15 +74,19 @@ function MonthStrip({
               ? 'is-best'
               : '';
         const stateLabel = closedMonths.includes(m)
-          ? 'closed'
+          ? t('species.monthClosed')
           : spawnMonths.includes(m)
-            ? 'spawning'
+            ? t('species.monthSpawn')
             : bestMonths.includes(m)
-              ? 'best'
-              : 'not a peak month';
+              ? t('species.monthBest')
+              : t('species.monthNotPeak');
         return (
-          <span key={month} className={`month ${state}`} title={`${monthLabel(m)} — ${stateLabel}`}>
-            {month}
+          <span
+            key={m}
+            className={`month ${state}`}
+            title={`${formatMonthLong(m - 1)} — ${stateLabel}`}
+          >
+            {m}
           </span>
         );
       })}
@@ -86,8 +102,16 @@ function hostOf(url: string): string {
   }
 }
 
-function SpeciesCard({ species, onOpen }: { species: SpeciesEntry; onOpen: (id: string) => void }) {
+function SpeciesCard({
+  species,
+  onOpen,
+}: {
+  species: SpeciesEntry;
+  onOpen: (id: string) => void;
+}) {
+  const { t, locale } = useI18n();
   const photo = species.photos[0];
+  const localNames = locale === 'ar' ? species.localNames.slice(1) : species.localNames;
   return (
     <button
       type="button"
@@ -99,46 +123,50 @@ function SpeciesCard({ species, onOpen }: { species: SpeciesEntry; onOpen: (id: 
         {photo ? (
           <img
             src={photo.photo}
-            alt={`${species.english} (${species.scientific})`}
+            alt={`${species.displayName} (${species.scientific})`}
             loading="lazy"
             width={960}
             height={720}
           />
         ) : (
           <span className="species-photo-empty" aria-hidden="true">
-            No photo
+            {t('species.noPhoto')}
           </span>
         )}
-        <span className={`species-status is-${statusClass(species.status)}`}>{species.status}</span>
+        <span className={`species-status is-${statusClass(species.status)}`}>
+          {t(statusKey(species.status))}
+        </span>
       </span>
 
       <span className="species-card-body">
         <span className="species-family">{species.family}</span>
-        <span className="species-name">{species.english}</span>
+        <span className="species-name">{species.displayName}</span>
         <span className="species-sci">
-          <i>{species.scientific}</i>
+          <i dir="ltr">{species.scientific}</i>
         </span>
         <span className="species-names">
-          <span className="species-french">{species.french}</span>
-          <span className="species-local" lang="ar" dir="rtl">
-            {species.localNames.join(' · ')}
-          </span>
+          <span className="species-french">{species.secondaryName}</span>
+          {localNames.length > 0 && (
+            <span className="species-local" lang="ar" dir="rtl">
+              {localNames.join(' · ')}
+            </span>
+          )}
         </span>
 
         <span className="species-facts">
           <span className="species-fact">
-            <span className="fact-label">Min.</span>
+            <span className="fact-label">{t('species.cardMin')}</span>
             <span className="fact-value">{species.minSize}</span>
           </span>
           <span className="species-fact">
-            <span className="fact-label">Depth</span>
+            <span className="fact-label">{t('species.cardDepth')}</span>
             <span className="fact-value">{species.depth}</span>
           </span>
         </span>
 
         <MonthStrip species={species} />
         <span className="species-card-season">{species.season}</span>
-        <span className="species-card-more">Full sheet →</span>
+        <span className="species-card-more">{t('species.cardMore')}</span>
       </span>
     </button>
   );
@@ -151,6 +179,7 @@ function SpeciesModal({
   species: SpeciesEntry;
   onClose: () => void;
 }) {
+  const { t, locale, coastName } = useI18n();
   const closeRef = useRef<HTMLButtonElement>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
 
@@ -174,6 +203,7 @@ function SpeciesModal({
 
   const photos = species.photos;
   const photo = photos[photoIndex] ?? photos[0] ?? null;
+  const localNames = locale === 'ar' ? species.localNames.slice(1) : species.localNames;
 
   return (
     <div className="species-modal-backdrop" onMouseDown={onClose}>
@@ -189,7 +219,7 @@ function SpeciesModal({
           type="button"
           className="species-modal-close"
           onClick={onClose}
-          aria-label="Close species sheet"
+          aria-label={t('species.closeSheet')}
         >
           ×
         </button>
@@ -199,21 +229,24 @@ function SpeciesModal({
             {photo ? (
               <img
                 src={photo.photo}
-                alt={`${species.english} (${species.scientific}) — photo ${photoIndex + 1} of ${photos.length}`}
+                alt={`${species.displayName} (${species.scientific}) — ${t('species.photoCredit', {
+                  i: photoIndex + 1,
+                  n: photos.length,
+                })}`}
               />
             ) : (
-              <span className="species-photo-empty">No photo</span>
+              <span className="species-photo-empty">{t('species.noPhoto')}</span>
             )}
 
             {photos.length > 1 && (
-              <div className="species-thumbs" role="group" aria-label="Photos of this species">
+              <div className="species-thumbs" role="group" aria-label={t('species.photosGroup')}>
                 {photos.map((p, i) => (
                   <button
                     key={p.photo}
                     type="button"
                     className={`species-thumb ${i === photoIndex ? 'is-active' : ''}`}
                     onClick={() => setPhotoIndex(i)}
-                    aria-label={`Show photo ${i + 1} of ${photos.length}`}
+                    aria-label={t('species.showPhoto', { i: i + 1, n: photos.length })}
                     aria-pressed={i === photoIndex}
                   >
                     <img src={p.photo} alt="" loading="lazy" />
@@ -224,7 +257,7 @@ function SpeciesModal({
 
             {photo && (
               <p className="photo-credit">
-                Photo {photoIndex + 1} of {photos.length}:{' '}
+                {t('species.photoCredit', { i: photoIndex + 1, n: photos.length })}{' '}
                 <a href={photo.sourceUrl} target="_blank" rel="noreferrer noopener">
                   {photo.author}
                 </a>{' '}
@@ -242,31 +275,36 @@ function SpeciesModal({
 
           <div className="species-modal-intro">
             <p className="eyebrow">{species.family}</p>
-            <h2 id="species-modal-title">{species.english}</h2>
+            <h2 id="species-modal-title">{species.displayName}</h2>
             <p className="species-sci">
-              <i>{species.scientific}</i>
+              <i dir="ltr">{species.scientific}</i>
             </p>
             <p className="species-modal-names">
-              <span>{species.french}</span>
-              <span lang="ar" dir="rtl">
-                {species.localNames.join(' · ')}
-              </span>
+              <span>{species.secondaryName}</span>
+              {localNames.length > 0 && (
+                <span lang="ar" dir="rtl">
+                  {localNames.join(' · ')}
+                </span>
+              )}
             </p>
 
             <div className="species-badges">
-              <span className={`species-status is-${statusClass(species.status)}`}>{species.status}</span>
-              <span className="species-badge">
-                <span className="fact-label">Minimum</span> {species.minSize}
+              <span className={`species-status is-${statusClass(species.status)}`}>
+                {t(statusKey(species.status))}
               </span>
               <span className="species-badge">
-                <span className="fact-label">Depth</span> {species.depth}
+                <span className="fact-label">{t('species.minimum')}</span> {species.minSize}
               </span>
               <span className="species-badge">
-                <span className="fact-label">Coast</span> {species.coasts.join(' · ')}
+                <span className="fact-label">{t('species.depthBadge')}</span> {species.depth}
+              </span>
+              <span className="species-badge">
+                <span className="fact-label">{t('species.coastBadge')}</span>{' '}
+                {species.coasts.map((c) => coastName(c)).join(' · ')}
               </span>
               {species.iucn && (
                 <span className="species-badge is-muted">
-                  <span className="fact-label">IUCN</span> {species.iucn}
+                  <span className="fact-label">{t('species.iucn')}</span> {species.iucn}
                 </span>
               )}
             </div>
@@ -277,11 +315,11 @@ function SpeciesModal({
 
         <div className="species-season">
           <div className="species-season-head">
-            <h3>The year</h3>
+            <h3>{t('species.year')}</h3>
             <p className="season-legend">
-              <span className="legend-key is-best" /> Best months
-              <span className="legend-key is-spawn" /> Spawning — handle with care
-              <span className="legend-key is-closed" /> Closed or protected
+              <span className="legend-key is-best" /> {t('species.legendBest')}
+              <span className="legend-key is-spawn" /> {t('species.legendSpawn')}
+              <span className="legend-key is-closed" /> {t('species.legendClosed')}
             </p>
           </div>
           <MonthStrip species={species} full />
@@ -290,38 +328,41 @@ function SpeciesModal({
 
         <div className="species-details">
           <section>
-            <h3>Where they hold</h3>
+            <h3>{t('species.where')}</h3>
             <p>{species.habitat}</p>
           </section>
           <section>
-            <h3>Best conditions</h3>
+            <h3>{t('species.bestConditions')}</h3>
             <p>{species.conditions}</p>
           </section>
           <section>
-            <h3>How to approach</h3>
+            <h3>{t('species.approach')}</h3>
             <p>{species.approach}</p>
           </section>
           <section>
-            <h3>Telling it apart</h3>
+            <h3>{t('species.identification')}</h3>
             <p>{species.identification}</p>
           </section>
           <section>
-            <h3>Before you shoot</h3>
+            <h3>{t('species.beforeShoot')}</h3>
             <p>{species.notes}</p>
           </section>
           <section>
-            <h3>Names</h3>
+            <h3>{t('species.names')}</h3>
             <p>
-              English: {species.english} · French: {species.french} · Darija:{' '}
-              <span lang="ar" dir="rtl">
-                {species.localNames.join(' · ')}
-              </span>
+              {t('species.english')}: {species.english} · {t('species.french')}: {species.french}{' '}
+              · {t('species.darija')}:{' '}
+              {localNames.length > 0 && (
+                <span lang="ar" dir="rtl">
+                  {localNames.join(' · ')}
+                </span>
+              )}
             </p>
           </section>
         </div>
 
         <p className="species-refs">
-          Sources:{' '}
+          {t('species.sources')}:{' '}
           {species.refs.map((ref, i) => (
             <span key={ref}>
               {i > 0 && ' · '}
@@ -338,92 +379,120 @@ function SpeciesModal({
 
 const NAME_GUIDE: {
   names: string;
-  target: string;
+  targetKey: TranslationKey;
+  noteKey: TranslationKey;
   slug?: string;
-  note?: string;
 }[] = [
   {
     names: 'الديب · الذيب',
-    target: 'Grey triggerfish',
+    targetKey: 'species.guide1Target',
+    noteKey: 'species.guide1Note',
     slug: 'grey-triggerfish',
-    note: 'The “wolf” name belongs to the triggerfish, not the seabass or the bluefish.',
   },
   {
     names: 'باديخو · باديشة · لاباديش',
-    target: 'Goldblotch grouper',
+    targetKey: 'species.guide2Target',
+    noteKey: 'species.guide2Note',
     slug: 'goldblotch-grouper',
-    note: 'Badiho is the Darija name; badèche is the French name used by divers.',
   },
   {
     names: 'اولاح · اولح · اولاغ',
-    target: 'Leerfish',
+    targetKey: 'species.guide3Target',
+    noteKey: 'species.guide3Note',
     slug: 'leerfish',
-    note: 'Also liche and balomette; the fast silver runner of the surf.',
   },
   {
     names: 'بولبرادع · بوبرادع · العسكري',
-    target: 'Zebra seabream',
+    targetKey: 'species.guide4Target',
+    noteKey: 'species.guide4Note',
     slug: 'zebra-seabream',
-    note: 'The broad-striped sar of deep walls, not the white seabream.',
   },
   {
     names: 'باجو · باجو أحمر',
-    target: 'Common pandora',
+    targetKey: 'species.guide5Target',
+    noteKey: 'species.guide5Note',
     slug: 'common-pandora',
-    note: 'The slim red pageot of sand and seagrass edges.',
   },
   {
     names: 'باجو روايال · شامة · الفريدي',
-    target: 'Red porgy',
+    targetKey: 'species.guide6Target',
+    noteKey: 'species.guide6Note',
     slug: 'red-porgy',
-    note: 'Regional usage varies: some ports use chama for the pandora and some for the porgy.',
   },
   {
     names: 'المعزة · معزة',
-    target: 'Shi drum (and the other drums)',
+    targetKey: 'species.guide7Target',
+    noteKey: 'species.guide7Note',
     slug: 'shi-drum',
-    note: 'المعزة covers several drums: shi drum, Canary drum and brown meagre (the book also lists fusca drum). This opens the shi drum; the other two have their own sheets.',
   },
   {
     names: 'القرب · القرب الأسود',
-    target: 'Brown meagre',
+    targetKey: 'species.guide8Target',
+    noteKey: 'species.guide8Note',
     slug: 'brown-meagre',
-    note: 'The 2010 official table uses القرب for meagre (Argyrosomus regius); on the coast it often means brown meagre (Sciaena umbra). Check the fish.',
   },
   {
     names: 'الحميل · تاقا',
-    target: 'Striped seabream',
+    targetKey: 'species.guide9Target',
+    noteKey: 'species.guide9Note',
     slug: 'striped-seabream',
-    note: 'The striped sand seabream; 20 cm minimum under the 2010 table.',
   },
   {
     names: 'زريقة',
-    target: 'Several seabreams (gilthead, red porgy, black seabream)',
-    note: 'The 2010 table uses زريقة ملكية for gilthead, زريقة for red porgy and زريقة رمادية for black seabream; the bare name is ambiguous.',
+    targetKey: 'species.guide10Target',
+    noteKey: 'species.guide10Note',
   },
   {
     names: 'راية',
-    target: 'Rays (Mobula, Myliobatis and others)',
-    note: 'Not a spearfishing target; several species are protected. Identify and release.',
+    targetKey: 'species.guide11Target',
+    noteKey: 'species.guide11Note',
   },
   {
     names: 'تريسينتي',
-    target: 'Electric ray (Torpedo spp.)',
-    note: 'Not a target, and it can give a serious shock. Leave it alone.',
+    targetKey: 'species.guide12Target',
+    noteKey: 'species.guide12Note',
   },
 ];
 
 export function SpeciesPage() {
+  const { locale, t, formatMonthLong, coastName } = useI18n();
   const [query, setQuery] = useState('');
   const [coast, setCoast] = useState<'All' | 'Atlantic' | 'Mediterranean'>('All');
   const [family, setFamily] = useState('All');
   const [month, setMonth] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(() => readSpeciesParam());
 
-  const selected = useMemo(
-    () => SPECIES.find((s) => s.id === selectedId) ?? null,
-    [selectedId],
+  const collator = useMemo(
+    () => new Intl.Collator(locale === 'ar' ? 'ar' : locale === 'fr' ? 'fr' : 'en', { sensitivity: 'base' }),
+    [locale],
   );
+
+  const localized = useMemo(
+    () =>
+      SPECIES.map((s) => localizeSpecies(s, locale)).sort((a, b) =>
+        collator.compare(a.displayName, b.displayName),
+      ),
+    [locale, collator],
+  );
+
+  const familyOptions = useMemo(
+    () =>
+      FAMILIES.map((f) => ({ value: f, label: familyLabel(f, locale) })).sort((a, b) =>
+        collator.compare(a.label, b.label),
+      ),
+    [locale, collator],
+  );
+
+  const selected = useMemo(
+    () => localized.find((s) => s.id === selectedId) ?? null,
+    [localized, selectedId],
+  );
+
+  useEffect(() => {
+    document.title = t('meta.speciesTitle');
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', t('meta.speciesDescription'));
+  }, [t]);
 
   const open = (id: string) => {
     setSelectedId(id);
@@ -437,13 +506,15 @@ export function SpeciesPage() {
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim());
-    return SPECIES.filter((s) => {
+    return localized.filter((s) => {
       if (coast !== 'All' && !s.coasts.includes(coast)) return false;
-      if (family !== 'All' && s.family !== family) return false;
+      if (family !== 'All' && s.familyKey !== family) return false;
       if (month && !s.bestMonths.includes(month) && !s.spawnMonths.includes(month)) return false;
       if (!q) return true;
       const haystack = normalize(
         [
+          s.displayName,
+          s.secondaryName,
           s.english,
           s.french,
           s.scientific,
@@ -453,13 +524,18 @@ export function SpeciesPage() {
       );
       return haystack.includes(q);
     });
-  }, [query, coast, family, month]);
+  }, [query, coast, family, month, localized]);
+
+  const familyValueLabel =
+    family === 'All'
+      ? t('species.allFamilies')
+      : familyOptions.find((o) => o.value === family)?.label ?? family;
 
   return (
     <div className="app species-app">
       <header className="site-head">
         <div className="wrap head-inner">
-          <a className="brand brand-link" href="/" aria-label="Back to sea conditions">
+          <a className="brand brand-link" href="/" aria-label={t('header.backToSea')}>
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28">
                 <path
@@ -473,55 +549,49 @@ export function SpeciesPage() {
               </svg>
             </span>
             <span>
-              <span className="brand-name">Sea conditions</span>
-              <span className="brand-page">Fish of Morocco</span>
+              <span className="brand-name">{t('header.brand')}</span>
+              <span className="brand-page">{t('species.brandPage')}</span>
             </span>
           </a>
-          <nav className="head-meta" aria-label="Sections">
+          <nav className="head-meta" aria-label={t('header.sections')}>
             <a className="head-link" href="/">
-              Forecast
+              {t('header.forecast')}
             </a>
             <a className="head-link is-active" href="/species.html" aria-current="page">
-              Fish guide
+              {t('header.fishGuide')}
             </a>
+            <LanguagePicker />
           </nav>
         </div>
       </header>
 
       <main className="wrap species-main">
         <section className="species-hero">
-          <p className="eyebrow">Morocco · {SPECIES.length} species and groups</p>
-          <h1>The fish of the Moroccan coast</h1>
-          <p className="species-lede">
-            What you may meet between the Strait and Dakhla: the names used on the quay and in
-            Darija, the legal minimum, the depth and ground each fish holds, the months worth
-            hunting and how to approach it.
-          </p>
+          <p className="eyebrow">{t('species.heroEyebrow', { n: SPECIES.length })}</p>
+          <h1>{t('species.title')}</h1>
+          <p className="species-lede">{t('species.lede')}</p>
           <div className="species-stats">
             <div>
               <strong>{SPECIES.length}</strong>
-              <span>species and groups</span>
+              <span>{t('species.statSpecies')}</span>
             </div>
             <div>
               <strong>2</strong>
-              <span>seas — Atlantic and Mediterranean</span>
+              <span>{t('species.statSeas')}</span>
             </div>
             <div>
               <strong>12</strong>
-              <span>months of season in every sheet</span>
+              <span>{t('species.statMonths')}</span>
             </div>
           </div>
           <p className="species-warning">
-            The legal sizes are the 2010 official minima of decision 3083.09 of 29 December
-            2009 (BO 5822, 18 March 2010), which replaced the 1988 size table — not sensible
-            sizes to shoot. Protected and regulated species are marked. This is not legal
-            advice: the maritime fisheries delegation has the last word.{' '}
+            {t('species.warning')}{' '}
             <a
               href="https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
               target="_blank"
               rel="noreferrer noopener"
             >
-              Official 2010 table
+              {t('species.warningLink')}
             </a>
             .
           </p>
@@ -529,21 +599,21 @@ export function SpeciesPage() {
 
         <section className="species-explorer" aria-labelledby="explorer-title">
           <h2 id="explorer-title" className="sr-only">
-            Browse the species
+            {t('species.explorerTitle')}
           </h2>
 
           <div className="species-controls">
             <label className="species-search">
-              <span className="sr-only">Search by name, Latin name or family</span>
+              <span className="sr-only">{t('species.searchSr')}</span>
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search a name, Latin name or family…"
+                placeholder={t('species.searchPlaceholder')}
               />
             </label>
 
-            <div className="filter-chips" role="group" aria-label="Coast">
+            <div className="filter-chips" role="group" aria-label={t('species.coastGroup')}>
               {(['All', ...COASTS] as const).map((c) => (
                 <button
                   key={c}
@@ -552,30 +622,30 @@ export function SpeciesPage() {
                   aria-pressed={coast === c}
                   onClick={() => setCoast(c)}
                 >
-                  {c === 'All' ? 'Both coasts' : c}
+                  {c === 'All' ? t('species.bothCoasts') : coastName(c)}
                 </button>
               ))}
             </div>
 
             <label className="species-select">
-              <span>Family</span>
+              <span>{t('species.family')}</span>
               <select value={family} onChange={(e) => setFamily(e.target.value)}>
-                <option value="All">All families</option>
-                {FAMILIES.map((f) => (
-                  <option key={f} value={f}>
-                    {f}
+                <option value="All">{t('species.allFamilies')}</option>
+                {familyOptions.map((f) => (
+                  <option key={f.value} value={f.value}>
+                    {f.label}
                   </option>
                 ))}
               </select>
             </label>
 
             <label className="species-select">
-              <span>Month</span>
+              <span>{t('species.month')}</span>
               <select value={month} onChange={(e) => setMonth(Number(e.target.value))}>
-                <option value={0}>All months</option>
-                {MONTHS.map((m, i) => (
-                  <option key={m} value={i + 1}>
-                    {MONTHS_LONG[i]}
+                <option value={0}>{t('species.allMonths')}</option>
+                {MONTH_INDEXES.map((m) => (
+                  <option key={m} value={m}>
+                    {formatMonthLong(m - 1)}
                   </option>
                 ))}
               </select>
@@ -583,15 +653,13 @@ export function SpeciesPage() {
           </div>
 
           <p className="species-count" aria-live="polite">
-            Showing <strong>{filtered.length}</strong> of {SPECIES.length} species
-            {month > 0 && ` · ${MONTHS_LONG[month - 1]}`}
-            {family !== 'All' && ` · ${family}`}
+            {t('species.showing', { shown: filtered.length, total: SPECIES.length })}
+            {month > 0 && ` · ${formatMonthLong(month - 1)}`}
+            {family !== 'All' && ` · ${familyValueLabel}`}
           </p>
 
           {filtered.length === 0 ? (
-            <p className="species-empty">
-              Nothing matches that. Try a shorter search, or clear the filters.
-            </p>
+            <p className="species-empty">{t('species.empty')}</p>
           ) : (
             <div className="species-grid">
               {filtered.map((s) => (
@@ -602,44 +670,23 @@ export function SpeciesPage() {
         </section>
 
         <section className="species-notes">
-          <h2>How to read a sheet</h2>
+          <h2>{t('species.readTitle')}</h2>
           <div className="species-notes-grid">
             <div>
-              <h3>Legal size</h3>
-              <p>
-                From decision 3083.09 of 29 December 2009 (BO 5822, 18 March 2010), which
-                amended order no. 1154-88 and replaced its size table. It is a marketable
-                size, set for the trade, and often still below the size at which the fish
-                first spawns. The older 1988 figures (14 cm seabream, 15 cm gilthead, 12 cm
-                dentex) still circulate in older guides and are lower. “No minimum listed”
-                means the species is absent from the current table — a gap in the text, not
-                permission.
-              </p>
+              <h3>{t('species.legalTitle')}</h3>
+              <p>{t('species.legalText')}</p>
             </div>
             <div>
-              <h3>Season</h3>
-              <p>
-                The green months are when the species is worth targeting on the Moroccan
-                coast; amber is its spawning period, when the fish is most vulnerable; red is
-                a closure or a protected species. Spawning months differ between the
-                Mediterranean, the Atlantic and the Sahara, so treat them as indications.
-              </p>
+              <h3>{t('species.seasonTitle')}</h3>
+              <p>{t('species.seasonText')}</p>
             </div>
             <div>
-              <h3>Depth and ground</h3>
-              <p>
-                Depths are the working range for a spearo, not the species' absolute limit.
-                “Surge zone” means the white water where the swell breaks; “blue water” means
-                open sea off the drop-off, where a boat and a float line are needed.
-              </p>
+              <h3>{t('species.depthTitle')}</h3>
+              <p>{t('species.depthText')}</p>
             </div>
             <div>
-              <h3>What this page is not</h3>
-              <p>
-                Not a stock assessment and not a promise. The biology comes from published
-                studies, mostly outside Morocco; the local seasons are practice, not
-                measurements. Log your own water — it is the only data that knows your spot.
-              </p>
+              <h3>{t('species.notTitle')}</h3>
+              <p>{t('species.notText')}</p>
             </div>
           </div>
         </section>
@@ -647,12 +694,8 @@ export function SpeciesPage() {
         <section className="species-names-guide" aria-labelledby="names-title">
           <div className="section-head">
             <div>
-              <h2 id="names-title">Darija names, and where they belong</h2>
-              <p className="muted">
-                The names that cause the most confusion, with the species they actually
-                describe. Usage changes from port to port — if your coast says it
-                differently, that belongs in the sheet.
-              </p>
+              <h2 id="names-title">{t('species.namesTitle')}</h2>
+              <p className="muted">{t('species.namesIntro')}</p>
             </div>
           </div>
           <div className="name-grid">
@@ -664,43 +707,42 @@ export function SpeciesPage() {
                 <p className="name-target">
                   {row.slug ? (
                     <button type="button" onClick={() => open(row.slug!)}>
-                      {row.target}
+                      {t(row.targetKey)}
                     </button>
                   ) : (
-                    <span>{row.target}</span>
+                    <span>{t(row.targetKey)}</span>
                   )}
-                  {row.note && <span className="name-note">{row.note}</span>}
+                  <span className="name-note">{t(row.noteKey)}</span>
                 </p>
               </div>
             ))}
           </div>
           <p className="species-sources">
-            Names and sizes were checked against the{' '}
+            {t('species.sourcesBefore')}
             <a
               href="https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
               target="_blank"
               rel="noreferrer noopener"
             >
-              official 2010 size table (BO 5822)
-            </a>{' '}
-            and the{' '}
+              {t('species.sourcesTable')}
+            </a>
+            {t('species.sourcesMiddle')}
             <a
               href="https://pecheurs.ma/livre_peche_Abdennasser_Elmounjid_01.pdf#page=260"
               target="_blank"
               rel="noreferrer noopener"
             >
-              El Mounjid fisheries book (p. 260)
+              {t('species.sourcesBook')}
             </a>
-            ; the{' '}
+            {t('species.sourcesAfterBook')}
             <a
               href="https://medpan.org/sites/default/files/media/downloads/multifaceted_analysis_of_the_artisanal_fishery_within_the_future_mpa_jabal_moussa.pdf#page=64"
               target="_blank"
               rel="noreferrer noopener"
             >
-              Jabal Moussa artisanal-fishery thesis
-            </a>{' '}
-            is included for regional context. Where sources disagree, the 2010 table wins
-            for size and the local name is kept with a note.
+              {t('species.sourcesThesis')}
+            </a>
+            {t('species.sourcesAfter')}
           </p>
         </section>
       </main>
@@ -708,18 +750,12 @@ export function SpeciesPage() {
       <footer className="footer">
         <div className="wrap footer-inner">
           <p>
-            <strong>Fish guide for the Moroccan coast.</strong> Legal sizes from decision
-            3083.09 (2010), which amended order no. 1154-88. Biology and seasons are
-            indications, not measurements.
+            <strong>{t('species.footerTitle')}</strong> {t('species.footerText')}
           </p>
-          <p className="small">
-            Photographs come from Wikimedia Commons and iNaturalist under the licence
-            stated on each sheet, with the author credited. Fish data sources are linked on
-            every sheet.
-          </p>
+          <p className="small">{t('species.footerPhotos')}</p>
           <p className="small muted">
-            <a href="/">Sea conditions and the spearfishing forecast</a> · Never dive alone ·
-            Check the regulations with your delegation before you get in.
+            <a href="/">{t('species.footerLink')}</a> ·{' '}
+            {t('species.footerDisclaimer')}
           </p>
         </div>
       </footer>

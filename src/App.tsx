@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CACHE_TTL_MS, fetchRaw, readCache, writeCache, type RawConditions } from './api';
 import { resolveSpot } from './config';
 import { buildConditions } from './lib/conditions';
+import { timeOf } from './lib/format';
 import { NowCard } from './components/NowCard';
 import { WeekCards } from './components/WeekCards';
 import { AtAGlance } from './components/AtAGlance';
@@ -10,7 +11,9 @@ import { TideCurve } from './components/TideCurve';
 import { HourlyTable } from './components/HourlyTable';
 import { DayTabs } from './components/DayTabs';
 import { SpotPicker } from './components/SpotPicker';
+import { LanguagePicker } from './components/LanguagePicker';
 import { AboutData, Footer, HowToRead } from './components/Info';
+import { useI18n } from './i18n';
 
 type Status = 'loading' | 'ready' | 'error';
 
@@ -33,15 +36,11 @@ function writeParam(name: string, value: string | null) {
   }
 }
 
-function coordsLabel(lat: number, lon: number): string {
-  const la = `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'}`;
-  const lo = `${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'E' : 'W'}`;
-  return `${la} ${lo}`;
-}
-
 export default function App() {
+  const { t, spotName, coastName, coordsLabel } = useI18n();
   const [spotSlug, setSpotSlug] = useState<string>(() => readParam('spot') ?? 'casablanca');
   const spot = useMemo(() => resolveSpot(spotSlug), [spotSlug]);
+  const localSpot = spotName(spot.name, spot.slug);
   const [raw, setRaw] = useState<RawConditions | null>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [stale, setStale] = useState(false);
@@ -113,9 +112,10 @@ export default function App() {
   );
 
   useEffect(() => {
-    if (!conditions) return;
-    document.title = `${spot.name} — sea conditions and tides`;
-  }, [conditions, spot.name]);
+    document.title = t('meta.homeTitle', { spot: localSpot });
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', t('meta.homeDescription', { spot: localSpot }));
+  }, [t, localSpot]);
 
   const selectDay = (next: string) => {
     setDate(next);
@@ -150,26 +150,25 @@ export default function App() {
               </svg>
             </span>
             <div>
-              <p className="brand-name">Sea conditions</p>
+              <p className="brand-name">{t('header.brand')}</p>
               <h1>
-                {spot.name} <span className="coords">{spot.coast} · {coordsLabel(spot.lat, spot.lon)}</span>
+                {localSpot}{' '}
+                <span className="coords">
+                  {coastName(spot.coast)} · {coordsLabel(spot.lat, spot.lon)}
+                </span>
               </h1>
             </div>
           </div>
           <div className="head-meta">
             <a className="head-link" href="/species.html">
-              Fish guide
+              {t('header.fishGuide')}
             </a>
             {conditions && (
               <span className={`status ${stale ? 'is-stale' : ''}`}>
-                {stale ? 'Offline copy' : 'Live'} ·{' '}
-                {new Date(conditions.fetchedAt).toLocaleTimeString('en-GB', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  hour12: false,
-                })}
+                {stale ? t('header.offline') : t('header.live')} · {timeOf(conditions.fetchedAt)}
               </span>
             )}
+            <LanguagePicker />
             <SpotPicker current={spot} onSelect={selectSpot} />
           </div>
         </div>
@@ -179,16 +178,16 @@ export default function App() {
         {status === 'loading' && (
           <div className="loading">
             <span className="spinner" aria-hidden="true" />
-            <p>Loading the forecast…</p>
+            <p>{t('status.loading')}</p>
           </div>
         )}
 
         {status === 'error' && (
           <div className="error">
-            <h2>Could not load the forecast</h2>
+            <h2>{t('status.errorTitle')}</h2>
             <p>{error}</p>
             <button type="button" onClick={() => load(false)}>
-              Try again
+              {t('status.retry')}
             </button>
           </div>
         )}
@@ -215,7 +214,7 @@ export default function App() {
             <section className="section" aria-labelledby="curve-title">
               <div className="section-head">
                 <h2 id="curve-title" className="sr-only">
-                  Tide curve
+                  {t('common.tideCurve')}
                 </h2>
               </div>
               <TideCurve day={conditions.selected} />

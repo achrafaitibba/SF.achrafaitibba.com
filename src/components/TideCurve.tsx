@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DayView } from '../types';
-import { m1, timeOf } from '../lib/format';
+import { timeOf } from '../lib/format';
 import { DAY_MS, MINUTE_MS } from '../lib/consts';
+import { useI18n } from '../i18n';
 
 interface Props {
   day: DayView;
@@ -31,6 +32,7 @@ function samples(day: DayView, dayStart: number): { t: number; h: number }[] {
 }
 
 export function TideCurve({ day }: Props) {
+  const { t, n1, formatLongDate } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
 
@@ -71,7 +73,7 @@ export function TideCurve({ day }: Props) {
     const tickCount = width < 420 ? 3 : 4;
     const ticks = Array.from({ length: tickCount + 1 }, (_, i) => {
       const h = min + (span * i) / tickCount;
-      return { y: y(h), label: m1(h) };
+      return { y: y(h), label: n1(h) };
     });
 
     const band = { x1: x(day.astro.sunrise), x2: x(day.astro.sunset) };
@@ -82,13 +84,16 @@ export function TideCurve({ day }: Props) {
     return { path, ticks, band, points, huntBand };
   }, [day, width, height]);
 
+  const rangeText =
+    day.coefficient != null
+      ? t('curve.rangeCoef', { range: n1(day.tideRange), coef: day.coefficient })
+      : t('curve.range', { range: n1(day.tideRange) });
+
   return (
     <div className="tide-curve" ref={ref}>
       <div className="curve-head">
-        <span className="eyebrow">Tide curve</span>
-        <span className="muted">
-          Range {m1(day.tideRange)} m{day.coefficient != null ? ` · coef. ${day.coefficient}` : ''}
-        </span>
+        <span className="eyebrow">{t('common.tideCurve')}</span>
+        <span className="muted">{rangeText}</span>
       </div>
 
       <svg
@@ -96,7 +101,7 @@ export function TideCurve({ day }: Props) {
         width={width}
         height={height}
         role="img"
-        aria-label={`Tide curve for ${day.date}`}
+        aria-label={t('curve.aria', { date: formatLongDate(day.date) })}
         style={{ maxWidth: '100%', display: 'block' }}
       >
         <rect
@@ -115,18 +120,20 @@ export function TideCurve({ day }: Props) {
             className="curve-window"
           />
         )}
-        {ticks.map((t, i) => (
+        {ticks.map((tick, i) => (
           <g key={i}>
-            <line x1={PAD_L} y1={t.y} x2={width - PAD_R} y2={t.y} className="curve-grid" />
-            <text x={PAD_L - 6} y={t.y + 3.5} textAnchor="end" className="curve-axis-label">
-              {t.label}
+            <line x1={PAD_L} y1={tick.y} x2={width - PAD_R} y2={tick.y} className="curve-grid" />
+            <text x={PAD_L - 6} y={tick.y + 3.5} textAnchor="end" className="curve-axis-label">
+              {tick.label}
             </text>
           </g>
         ))}
         <path d={path} className="curve-line" vectorEffect="non-scaling-stroke" />
         {points.map((p, i) => {
           const isHigh = p.e.type === 'high';
-          const labelY = isHigh ? Math.max(PAD_T + 10, p.y - 8) : Math.min(height - PAD_B - 2, p.y + 16);
+          const labelY = isHigh
+            ? Math.max(PAD_T + 10, p.y - 8)
+            : Math.min(height - PAD_B - 2, p.y + 16);
           const labelX = Math.min(Math.max(p.x, PAD_L + 18), width - PAD_R - 18);
           return (
             <g key={i}>

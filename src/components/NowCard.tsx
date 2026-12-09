@@ -1,10 +1,15 @@
 import type { Conditions } from '../types';
 import type { SpotConfig } from '../config';
-import { compass, m1, timeOf, RANK_CLASS } from '../lib/format';
-import { RANK_LABEL } from '../types';
-import { scoreConditions, verdictAnswer, verdictNote } from '../lib/score';
+import { timeOf, RANK_CLASS } from '../lib/format';
+import { RANK_KEY } from '../types';
+import {
+  limitingNoteKey,
+  scoreConditions,
+  verdictAnswerKey,
+  verdictNoteKey,
+} from '../lib/score';
 import { estimateVisibility } from '../lib/visibility';
-import { fmtLongDate } from '../lib/time';
+import { useI18n, type TranslationKey } from '../i18n';
 
 interface Props {
   conditions: Conditions;
@@ -12,6 +17,7 @@ interface Props {
 }
 
 export function NowCard({ conditions, spot }: Props) {
+  const { t, n1, formatLongDate, compass, spotName } = useI18n();
   const { now, today, tomorrow, readAt } = conditions;
   const block = today.blocks.find((b) => b.startHour === Math.floor(now.hour / 2) * 2);
   const { score, limiting } = block
@@ -20,90 +26,118 @@ export function NowCard({ conditions, spot }: Props) {
 
   const visibility = estimateVisibility({ ...now, coast: spot.coast });
   const tidePreview = today.tideEvents.slice(0, 4);
+  const localSpot = spotName(spot.name, spot.slug);
+  const visKey = visibility.label.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+  const tideTypeLabel =
+    today.hunt.tideType === 'spring'
+      ? t('tide.springLong')
+      : today.hunt.tideType === 'neap'
+        ? t('tide.neapLong')
+        : today.hunt.tideType === 'mid'
+          ? t('tide.midLong')
+          : null;
 
   return (
     <section className="now-card" aria-labelledby="now-title">
       <div className="now-head">
         <div>
-          <p className="eyebrow">Right now · {fmtLongDate(today.date)}</p>
+          <p className="eyebrow">
+            {t('now.rightNow')} · {formatLongDate(today.date)}
+          </p>
           <h2 id="now-title" className="now-verdict">
             <span className={`dot dot-${RANK_CLASS[score]}`} aria-hidden="true" />
-            {RANK_LABEL[score]}
+            {t(`rank.${RANK_KEY[score]}` as TranslationKey)}
           </h2>
-          <p className="now-note">{verdictNote(score, limiting)}</p>
+          <p className="now-note">
+            {t(verdictNoteKey(score))}
+            {limiting ? ` ${t(limitingNoteKey(limiting))}` : ''}
+          </p>
           <p className="visibility">
-            <span className="vis-label">Visibility</span>
+            <span className="vis-label">{t('now.visibility')}</span>
             <span className="vis-value">
-              ≈ {visibility.minM}–{visibility.maxM} m
+              {t('now.visibilityRange', { min: n1(visibility.minM), max: n1(visibility.maxM) })}
             </span>
-            <span className={`vis-tag vis-${visibility.label.toLowerCase().replace(' ', '-')}`}>
-              {visibility.label}
+            <span className={`vis-tag vis-${visKey}`}>
+              {t(`vis.${visibility.label}` as TranslationKey)}
             </span>
-            <span className="vis-note">estimated from chop and swell — never measured</span>
+            <span className="vis-note">{t('now.visibilityNote')}</span>
           </p>
         </div>
         <div className="now-metrics" role="list">
-          <Metric label="Swell" value={`${m1(now.swell)} m`} sub={`${Math.round(now.period)} s · ${compass(now.swellDir)}`} />
-          <Metric label="Chop" value={`${m1(now.chop)} m`} sub="wind waves" />
-          <Metric label="Wind" value={`${Math.round(now.wind)} km/h`} sub={compass(now.windDir)} />
-          <Metric label="Current" value={`${m1(now.current)} km/h`} sub={now.current < 0.1 ? 'none' : 'flow'} />
-          <Metric label="Water" value={`${m1(now.sst)} °C`} sub="surface" />
-          <Metric label="Tide" value={`${m1(conditions.nowTide)} m`} sub={`at ${timeOf(readAt)}`} />
+          <Metric
+            label={t('metric.swell')}
+            value={`${n1(now.swell)} ${t('unit.m')}`}
+            sub={`${Math.round(now.period)} ${t('unit.s')} · ${compass(now.swellDir)}`}
+          />
+          <Metric label={t('metric.chop')} value={`${n1(now.chop)} ${t('unit.m')}`} sub={t('metric.windWaves')} />
+          <Metric
+            label={t('metric.wind')}
+            value={`${Math.round(now.wind)} ${t('unit.kmh')}`}
+            sub={compass(now.windDir)}
+          />
+          <Metric
+            label={t('metric.current')}
+            value={`${n1(now.current)} ${t('unit.kmh')}`}
+            sub={now.current < 0.1 ? t('metric.none') : t('metric.flow')}
+          />
+          <Metric label={t('metric.water')} value={`${n1(now.sst)} ${t('unit.c')}`} sub={t('metric.surface')} />
+          <Metric
+            label={t('metric.tide')}
+            value={`${n1(conditions.nowTide)} ${t('unit.m')}`}
+            sub={t('metric.atTime', { time: timeOf(readAt) })}
+          />
         </div>
       </div>
 
       <div className="now-body">
         <div className="qa">
-          <h3>Is the sea good for fishing at {spot.name} today?</h3>
-          <p>{verdictAnswer(score, now.swell, now.wind)}</p>
+          <h3>{t('now.question', { spot: localSpot })}</h3>
+          <p>
+            {t(verdictAnswerKey(score), {
+              swell: `${n1(now.swell)} ${t('unit.m')}`,
+              wind: `${Math.round(now.wind)} ${t('unit.kmh')}`,
+            })}
+          </p>
           <p className="qa-best">
-            Best day this week: <strong>{fmtLongDate(conditions.bestDay)}</strong>.
+            {t('now.bestDay', { date: formatLongDate(conditions.bestDay) })}
           </p>
         </div>
 
         <div className="today-tides">
           <h3>
-            Tides at {spot.name} today
+            {t('now.tidesTitle', { spot: localSpot })}
             {today.coefficient != null && (
               <span className={`coef ${today.hunt.tideType ? `is-${today.hunt.tideType}` : ''}`}>
-                coef. {today.coefficient}
+                {t('common.coef')} {today.coefficient}
               </span>
             )}
           </h3>
-          {today.hunt.tideType && (
-            <p className="tide-class">
-              {today.hunt.tideType === 'spring'
-                ? 'Spring tides — big range, strong currents'
-                : today.hunt.tideType === 'neap'
-                  ? 'Neap tides — smaller range, longer slack'
-                  : 'Mid tides — moderate range'}
-            </p>
-          )}
+          {tideTypeLabel && <p className="tide-class">{tideTypeLabel}</p>}
           <div className="tide-events">
             {tidePreview.map((e, i) => (
               <div key={i} className={`tide-event tide-${e.type}`}>
-                <span className="tide-kind">{e.type === 'high' ? 'High water' : 'Low water'}</span>
+                <span className="tide-kind">
+                  {e.type === 'high' ? t('tide.highWater') : t('tide.lowWater')}
+                </span>
                 <span className="tide-time">{timeOf(e.t)}</span>
-                <span className="tide-height">{m1(e.h)} m</span>
+                <span className="tide-height">{n1(e.h)} {t('unit.m')}</span>
               </div>
             ))}
           </div>
           {tomorrow && tomorrow.tideEvents.length > 0 && (
             <p className="tomorrow-line">
-              Tomorrow:{' '}
+              {t('common.tomorrow')}{' '}
               {tomorrow.tideEvents.slice(0, 3).map((e, i) => (
                 <span key={i}>
                   {i > 0 && ' · '}
-                  {e.type === 'high' ? 'High' : 'Low'} {timeOf(e.t)}
+                  {e.type === 'high' ? t('common.high') : t('common.low')} {timeOf(e.t)}
                 </span>
               ))}
             </p>
           )}
           <p className="tide-note">
-            Heights above chart datum. Times and heights computed from an open numerical model,
-            calibrated against the official tables for the port.
-            {spot.tideQuality === 'indicative' &&
-              ' On this coast the tide is only a few tens of centimetres — treat the times as indicative.'}
+            {t('now.tideNote')}
+            {spot.tideQuality === 'indicative' && ` ${t('now.tideIndicative')}`}
           </p>
         </div>
       </div>

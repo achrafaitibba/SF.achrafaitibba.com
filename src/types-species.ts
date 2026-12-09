@@ -45,4 +45,10 @@ export interface SpeciesPhoto {
 export interface SpeciesEntry extends Species {
   familyGroup: string;
   photos: SpeciesPhoto[];
+  /** canonical English family label, used as the filter value */
+  familyKey: string;
+  /** localised primary name (English, French or the first Darija name) */
+  displayName: string;
+  /** localised secondary name (the other European name) */
+  secondaryName: string;
 }

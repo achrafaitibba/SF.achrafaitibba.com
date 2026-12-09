@@ -1,4 +1,5 @@
 import type { Rank } from '../types';
+import type { TranslationKey } from '../i18n/en';
 
 export type Limiting = 'chop' | 'current' | undefined;
 
@@ -57,33 +58,28 @@ export function scoreConditions(input: ScoreInput): ScoreResult {
   return { score, limiting };
 }
 
-const BASE_NOTE: Record<Rank, string> = {
-  3: 'Calm sea, almost no chop — the water should be clear.',
-  2: 'Workable. Prefer the spots that are sheltered from the wind.',
-  1: 'The sea is building or the wind is steady — visibility is uncertain.',
-  0: 'Not a day for the water. Stay ashore.',
+const NOTE_KEY: Record<Rank, TranslationKey> = {
+  3: 'note.exc',
+  2: 'note.good',
+  1: 'note.fair',
+  0: 'note.poor',
 };
 
-const EXTRA_NOTE: Record<'chop' | 'current', string> = {
-  chop: ' Wind chop is digging up the bottom.',
-  current: ' Strong current — expect a serious drift.',
+const VERDICT_KEY: Record<Rank, TranslationKey> = {
+  3: 'verdict.exc',
+  2: 'verdict.good',
+  1: 'verdict.fair',
+  0: 'verdict.poor',
 };
 
-export function verdictNote(score: Rank, limiting: Limiting): string {
-  return BASE_NOTE[score] + (limiting ? EXTRA_NOTE[limiting] : '');
+export function verdictNoteKey(score: Rank): TranslationKey {
+  return NOTE_KEY[score];
 }
 
-export function verdictAnswer(score: Rank, swell: number, wind: number): string {
-  const s = `${swell.toFixed(1)} m`;
-  const w = `${Math.round(wind)} km/h`;
-  switch (score) {
-    case 3:
-      return `Yes — the sea is excellent: swell ${s}, wind ${w}.`;
-    case 2:
-      return `Yes — the sea is good: swell ${s}, wind ${w}.`;
-    case 1:
-      return `Fair: you can go out carefully — swell ${s}, wind ${w}.`;
-    default:
-      return `No — stay ashore: swell ${s}, wind ${w}.`;
-  }
+export function limitingNoteKey(limiting: 'chop' | 'current'): TranslationKey {
+  return limiting === 'chop' ? 'note.extra.chop' : 'note.extra.current';
+}
+
+export function verdictAnswerKey(score: Rank): TranslationKey {
+  return VERDICT_KEY[score];
 }

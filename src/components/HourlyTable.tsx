@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import type { DaySummary, DayView, HourPoint, Rank, TideSample } from '../types';
-import { compass, m1, RANK_CLASS } from '../lib/format';
+import { RANK_KEY } from '../types';
+import { RANK_CLASS } from '../lib/format';
 import { hourScore } from '../lib/conditions';
 import { tideDirection } from '../lib/tide';
-import { RANK_LABEL } from '../types';
 import { pad2 } from '../lib/time';
 import { DayTabs } from './DayTabs';
+import { useI18n, type TranslationKey } from '../i18n';
 
 interface Props {
   day: DayView;
@@ -32,6 +33,7 @@ function rowClass(
 }
 
 export function HourlyTable({ day, days, today, onSelectDay }: Props) {
+  const { t, n1, compass } = useI18n();
   const [highlight, setHighlight] = useState(false);
   const rows = day.hours.map((h) => ({
     h,
@@ -52,19 +54,16 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
     <section className="section" aria-labelledby="hourly-title">
       <div className="section-head">
         <div>
-          <h2 id="hourly-title">Hour by hour</h2>
-          <p className="muted">
-            All 24 hours — sea state, tide direction and fish activity. Night rows are
-            outside the legal daylight window.
-          </p>
+          <h2 id="hourly-title">{t('hourly.title')}</h2>
+          <p className="muted">{t('hourly.desc')}</p>
         </div>
 
         <div className="hourly-tools">
-          <p className="fish-avg" title="Mean fish activity over the 24 hours">
-            <span className="fish-avg-label">Fish activity</span>
+          <p className="fish-avg" title={t('hourly.meanTitle')}>
+            <span className="fish-avg-label">{t('hourly.fishActivity')}</span>
             <span className="fish-avg-value">
               {fishAvg}
-              <span className="muted"> / 5 · 24 h mean</span>
+              <span className="muted"> {t('hourly.mean')}</span>
             </span>
           </p>
           {highlight &&
@@ -72,15 +71,15 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
               <p className="hourly-legend">
                 <span className="legend-item">
                   <span className="legend-dot is-go" aria-hidden="true" />
-                  {windowCount} {windowCount === 1 ? 'hour' : 'hours'} in the window
+                  {t('hourly.hoursInWindow', { n: windowCount })}
                 </span>
                 <span className="legend-item">
                   <span className="legend-dot is-no" aria-hidden="true" />
-                  {noCount} poor
+                  {t('hourly.poorCount', { n: noCount })}
                 </span>
               </p>
             ) : (
-              <p className="hourly-legend">No workable daylight window today</p>
+              <p className="hourly-legend">{t('hourly.noWindow')}</p>
             ))}
           <button
             type="button"
@@ -93,20 +92,20 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
             <span className="toggle-track" aria-hidden="true">
               <span className="toggle-knob" />
             </span>
-            <span>Highlight hunt window</span>
+            <span>{t('hourly.highlight')}</span>
           </button>
         </div>
       </div>
 
       <div className="hourly-daybar">
-        <span className="hourly-daybar-label">Day</span>
+        <span className="hourly-daybar-label">{t('common.day')}</span>
         <DayTabs
           days={days}
           selected={day.date}
           today={today}
           onSelect={onSelectDay}
           className="hourly-days"
-          label="Choose a day for the hourly table"
+          label={t('common.chooseDayHourly')}
         />
       </div>
 
@@ -114,18 +113,18 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
         <table id="hourly-table" className={`hourly ${highlight ? 'is-highlighted' : ''}`}>
           <thead>
             <tr>
-              <th scope="col">Hour</th>
-              <th scope="col">State</th>
-              <th scope="col" title="Fish activity: 1 = nothing moving, 5 = peak">
-                Fish <span className="unit">1–5</span>
+              <th scope="col">{t('hourly.hour')}</th>
+              <th scope="col">{t('hourly.state')}</th>
+              <th scope="col" title={t('hourly.fishTitle')}>
+                {t('hourly.fish')} <span className="unit">{t('hourly.fishRange')}</span>
               </th>
-              <th scope="col">Swell</th>
-              <th scope="col">Period</th>
-              <th scope="col">Chop</th>
-              <th scope="col">Wind</th>
-              <th scope="col">Current</th>
-              <th scope="col">Tide</th>
-              <th scope="col">Water</th>
+              <th scope="col">{t('hourly.swell')}</th>
+              <th scope="col">{t('hourly.period')}</th>
+              <th scope="col">{t('hourly.chop')}</th>
+              <th scope="col">{t('hourly.wind')}</th>
+              <th scope="col">{t('hourly.current')}</th>
+              <th scope="col">{t('hourly.tide')}</th>
+              <th scope="col">{t('hourly.water')}</th>
             </tr>
           </thead>
           <tbody>
@@ -134,50 +133,57 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
               const inWindow = best ? h.t >= best.start && h.t < best.end : false;
               const tideTitle =
                 direction === 'flood'
-                  ? 'Flooding tide'
+                  ? t('hourly.floodTitle')
                   : direction === 'ebb'
-                    ? 'Ebbing tide'
-                    : 'Slack water';
+                    ? t('hourly.ebbTitle')
+                    : t('hourly.slackTitle');
               return (
                 <tr
                   key={h.t}
                   className={rowClass(h, score, night, inWindow, highlight)}
-                  title={night ? 'Outside legal daylight (sunrise–sunset)' : undefined}
+                  title={night ? t('hourly.nightTitle') : undefined}
                 >
                   <th scope="row">
                     {pad2(h.hour)}:00
                     {night && (
-                      <span className="night-mark" title="Outside legal daylight" aria-hidden="true">
+                      <span
+                        className="night-mark"
+                        title={t('hourly.nightTitle')}
+                        aria-hidden="true"
+                      >
                         ☾
                       </span>
                     )}
                   </th>
                   <td>
-                    <span className={`chip rank-${RANK_CLASS[score]}`}>{RANK_LABEL[score]}</span>
+                    <span className={`chip rank-${RANK_CLASS[score]}`}>
+                      {t(`rank.${RANK_KEY[score]}` as TranslationKey)}
+                    </span>
                   </td>
                   <td>
-                    <span className={`act act-${fish}`} title={`Fish activity ${fish} of 5`}>
+                    <span className={`act act-${fish}`} title={t('hourly.fishActivity')}>
                       {fish}
                       <span className="act-den">/5</span>
                     </span>
                   </td>
-                  <td>{m1(h.swell)} m</td>
+                  <td>{n1(h.swell)} {t('unit.m')}</td>
                   <td>
-                    {Math.round(h.period)} s <span className="muted">· {compass(h.swellDir)}</span>
+                    {Math.round(h.period)} {t('unit.s')}{' '}
+                    <span className="muted">· {compass(h.swellDir)}</span>
                   </td>
-                  <td>{m1(h.chop)} m</td>
+                  <td>{n1(h.chop)} {t('unit.m')}</td>
                   <td>
-                    {Math.round(h.wind)} km/h{' '}
+                    {Math.round(h.wind)} {t('unit.kmh')}{' '}
                     <span className="muted">· {compass(h.windDir)}</span>
                   </td>
-                  <td>{m1(h.current)} km/h</td>
+                  <td>{n1(h.current)} {t('unit.kmh')}</td>
                   <td title={tideTitle}>
-                    {m1(h.tide)} m{' '}
+                    {n1(h.tide)} {t('unit.m')}{' '}
                     <span className={`tide-dir is-${direction}`} aria-hidden="true">
                       {direction === 'flood' ? '↑' : direction === 'ebb' ? '↓' : '·'}
                     </span>
                   </td>
-                  <td>{m1(h.sst)} °C</td>
+                  <td>{n1(h.sst)} {t('unit.c')}</td>
                 </tr>
               );
             })}
@@ -185,20 +191,8 @@ export function HourlyTable({ day, days, today, onSelectDay }: Props) {
         </table>
       </div>
 
-      {highlight && (
-        <p className="footnote hourly-note">
-          Green rows are inside the day's best daylight slack window. Red rows are rated
-          Poor. Night rows are outside the legal daylight window; they stay in the table
-          for the full 24-hour picture.
-        </p>
-      )}
-      <p className="footnote">
-        Fish activity is a computed 1–5 index, not a count: light 45 %, slack-centred tide
-        phase 35 %, water temperature 20 %. The Mediterranean spots drop the tide term.
-        The day figure is the mean of the 24 hours. Dawn and dusk can peak just
-        outside sunrise–sunset; those rows are marked night and are not a legal hunt
-        window. Not a fish count and not a guarantee.
-      </p>
+      {highlight && <p className="footnote hourly-note">{t('hourly.highlightNote')}</p>}
+      <p className="footnote">{t('hourly.footnote')}</p>
     </section>
   );
 }

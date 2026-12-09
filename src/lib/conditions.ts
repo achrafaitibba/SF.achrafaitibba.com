@@ -276,37 +276,33 @@ function buildHuntDay(
   const rainMm = Math.round(Math.max(0, ...dayHours.map((h) => h.rain)) * 10) / 10;
 
   const notes: string[] = [];
-  if (swellTrend?.direction === 'easing') notes.push('Swell easing — the water should clear.');
-  if (swellTrend?.direction === 'building') notes.push('Swell building — expect more turbidity.');
+  if (swellTrend?.direction === 'easing') notes.push('hunt.note.swellEasing');
+  if (swellTrend?.direction === 'building') notes.push('hunt.note.swellBuilding');
   if (best) {
-    if (tideClass === 'spring') notes.push('Spring tides: shorter slack, stronger current.');
-    if (tideClass === 'neap') notes.push('Neap tides: longer slack, easier water.');
+    if (tideClass === 'spring') notes.push('hunt.note.spring');
+    if (tideClass === 'neap') notes.push('hunt.note.neap');
     if (best.direction === 'ebb' && spot.water && spot.water !== 'open') {
-      notes.push('The ebb at this river/lagoon mouth can be turbid.');
+      notes.push('hunt.note.ebbTurbid');
     }
     if (best.direction === 'flood' && spot.water && spot.water !== 'open') {
-      notes.push('The flood pushes clearer ocean water in.');
+      notes.push('hunt.note.floodClear');
     }
     if (best.fallback && !mediterranean) {
-      notes.push('No daylight slack window: the best daylight block is shown.');
+      notes.push('hunt.note.fallback');
     }
   }
   if (mediterranean) {
-    notes.push('Mediterranean tide is negligible: dawn/dusk and sea state decide.');
+    notes.push('hunt.note.mediterranean');
   }
   if (strait) {
-    notes.push('The Strait current dominates here: slack is brief.');
+    notes.push('hunt.note.strait');
   }
   if (!best) {
-    notes.push(
-      windows.length
-        ? 'All daylight windows are rated Poor — stay ashore.'
-        : 'No workable daylight window today.',
-    );
+    notes.push(windows.length ? 'hunt.note.allPoor' : 'hunt.note.noWindow');
   }
-  if (rainMm >= 0.5) notes.push('Rain may stir the shallows.');
+  if (rainMm >= 0.5) notes.push('hunt.note.rain');
   if (cloudPct != null && cloudPct >= 70) {
-    notes.push('Overcast: flat light, though the water is not necessarily clearer.');
+    notes.push('hunt.note.overcast');
   }
 
   return {

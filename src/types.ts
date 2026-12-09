@@ -1,18 +1,22 @@
 export type Rank = 0 | 1 | 2 | 3;
 
-export const RANK_LABEL: Record<Rank, string> = {
-  3: 'Excellent',
-  2: 'Good',
-  1: 'Fair',
-  0: 'Poor',
-};
-
 export const RANK_KEY: Record<Rank, string> = {
   3: 'exc',
   2: 'good',
   1: 'fair',
   0: 'poor',
 };
+
+export type MoonPhase =
+  | 'newMoon'
+  | 'waxingCrescent'
+  | 'firstQuarter'
+  | 'waxingGibbous'
+  | 'fullMoon'
+  | 'waningGibbous'
+  | 'lastQuarter'
+  | 'waningCrescent';
+
 
 export interface HourPoint {
   /** epoch ms, UTC */
@@ -71,7 +75,7 @@ export interface Astro {
   sunrise: number;
   sunset: number;
   daylightMin: number;
-  moonPhase: string;
+  moonPhase: MoonPhase;
   moonIllumination: number;
 }
 
@@ -119,7 +123,7 @@ export interface HuntDay {
   swellTrend: SwellTrend | null;
   cloudPct: number | null;
   rainMm: number;
-  /** short, human-readable visibility/clarity notes */
+  /** short, human-readable visibility/clarity notes (i18n keys) */
   notes: string[];
 }
 

@@ -167,6 +167,26 @@ the [Jabal Moussa artisanal-fishery thesis](https://medpan.org/sites/default/fil
 is included for regional context. The 2010 decision wins where sources disagree on
 size.
 
+## Languages
+
+The whole site — forecast, guidance notes, species sheets, legal text, season
+and Darija place/name notes — is available in **English, French and Arabic**.
+Arabic runs right-to-left, with Arabic UI strings, Moroccan month names and
+localised units (م, كم/س, °م).
+
+Pick the language from the dropdown in the header. The choice is saved in
+`localStorage` and applied on every page; the URL is not changed and carries no
+language parameter. On a first visit, before any choice is saved, the browser
+language is used (French or Arabic), otherwise English.
+
+UI strings live in [`src/i18n/en.ts`](src/i18n/en.ts),
+[`src/i18n/fr.ts`](src/i18n/fr.ts) and [`src/i18n/ar.ts`](src/i18n/ar.ts);
+French and Arabic are typed against the English keys, so a missing key fails
+the typecheck. Species-sheet text is in
+[`src/data/species-i18n-fr.json`](src/data/species-i18n-fr.json) and
+[`src/data/species-i18n-ar.json`](src/data/species-i18n-ar.json), keyed by
+species id.
+
 ## Development
 
 ```bash
