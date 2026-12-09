@@ -4,6 +4,7 @@ import speciesB from './species-b.json';
 import speciesC from './species-c.json';
 import speciesD from './species-d.json';
 import speciesE from './species-e.json';
+import speciesF from './species-f.json';
 import photoData from './species-photos.json';
 
 const RAW = [
@@ -12,6 +13,7 @@ const RAW = [
   ...(speciesC as Species[]),
   ...(speciesD as Species[]),
   ...(speciesE as Species[]),
+  ...(speciesF as Species[]),
 ];
 
 const PHOTOS = photoData as Record<string, SpeciesPhoto[]>;

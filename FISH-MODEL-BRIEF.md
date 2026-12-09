@@ -15,7 +15,8 @@ pelagic hunting, visibility and current), not on recreational rod-and-line angli
   and is already calibrated against the reference site. The fish index is separate
   and is supposed to answer: *when are fish most likely to be active and huntable?*
 - Spearfishing in Morocco is a **daylight activity** (sunrise–sunset). There are
-  minimum legal sizes (order 1154-88 as amended), protected species (e.g. dusky
+  minimum legal sizes (decision 3083.09 of 2009, BO 5822 of 2010, amending order
+  1154-88), protected species (e.g. dusky
   grouper, brown meagre), and reported closures (grouper July–August; octopus
   biological rest periods; berried lobsters never taken). The model must not
   encourage illegal or unsafe behaviour.
@@ -155,10 +156,11 @@ tide phase with the Gibraltar current.
 ## 6. Target species (functional groups)
 
 - **Reef/struct:** white seabream, gilthead, black seabream, zebra seabream,
-  common pandora, red porgy, common dentex, dusky and goldblotch groupers, grey
-  triggerfish, common octopus, spiny lobster, moray, conger.
+  two-banded seabream, striped seabream, common pandora, red porgy, common dentex,
+  dusky and goldblotch groupers, grey triggerfish, scorpionfish, common octopus,
+  spiny lobster, moray, conger.
 - **Surf/ambush:** European seabass, spotted seabass, meagre, brown meagre,
-  shi drum, bluefish, leerfish, barracuda.
+  shi drum, Canary drum, bluefish, leerfish, barracuda.
 - **Pelagic:** greater amberjack, Atlantic bonito, tuna (bluefin/yellowfin/bigeye).
 - **Flatfish:** turbot, common sole.
 - **Cephalopods:** common cuttlefish, common octopus.
@@ -245,5 +247,5 @@ measurements; flag assumptions.
 - Flood-tide feeding/aggregation literature (snapper, reef fish, plankton on flood
   tides).
 - FishBase and SeaLifeBase species summaries; IUCN Red List assessments.
-- Moroccan order no. 1154-88 (as amended) for legal sizes; reference site
+- Moroccan decision 3083.09 (2010), amending order 1154-88, for legal sizes; reference site
   [spearfishing.ma](https://spearfishing.ma/en/) for local practice.

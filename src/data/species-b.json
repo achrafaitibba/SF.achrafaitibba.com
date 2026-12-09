@@ -10,10 +10,10 @@
       "مرينة",
       "لمرن"
     ],
-    "minSize": "No minimum in order 1154-88",
-    "minSizeCm": null,
-    "legalNote": "Not in the marketable-size table of order no. 1154-88 as amended, so no Moroccan minimum applies. It is a minor local catch with no size protection, so restraint is the only limit.",
-    "status": "No minimum listed",
+    "minSize": "50 cm total length",
+    "minSizeCm": 50,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 50 cm total length; the 1988 order did not list it.",
+    "status": "Legal",
     "depth": "3–40 m, mostly 5–25 m in rock crevices",
     "coasts": [
       "Atlantic",
@@ -43,7 +43,8 @@
     "refs": [
       "https://www.fishbase.se/summary/Muraena-helena.html",
       "https://www.iucnredlist.org/species/194974/2370347",
-      "https://en.wikipedia.org/wiki/Mediterranean_moray"
+      "https://en.wikipedia.org/wiki/Mediterranean_moray",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -55,11 +56,12 @@
     "localNames": [
       "سيبيا",
       "شبيطة",
-      "سيبي"
+      "سيبي",
+      "حبار"
     ],
-    "minSize": "100 g (by weight)",
+    "minSize": "400 g (by weight)",
     "minSizeCm": null,
-    "legalNote": "Order no. 1154-88 as amended sets a 100 g whole-weight minimum; below it, catching, transport, sale and purchase are prohibited. It is a commercial market size, well below a spawning adult.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 400 g; the 1988 order said 100 g. Biological rest periods still apply.",
     "status": "Legal",
     "depth": "2–30 m, mostly 3–15 m over sand, seagrass and rock",
     "coasts": [
@@ -92,7 +94,8 @@
     "refs": [
       "https://en.wikipedia.org/wiki/Common_cuttlefish",
       "https://www.iucnredlist.org/species/162664/939991",
-      "https://www.fao.org/fishery/aqspecies/2711/en"
+      "https://www.fao.org/fishery/aqspecies/2711/en",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -105,9 +108,9 @@
       "بوري",
       "بورة"
     ],
-    "minSize": "14 cm total length",
-    "minSizeCm": 14,
-    "legalNote": "Order no. 1154-88 as amended sets 14 cm total length, a market size written for commercial nets. Atlantic thicklip mature at roughly 30–35 cm, so a legal 14 cm fish has never spawned — release it.",
+    "minSize": "20 cm total length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm total length; the 1988 order said 14 cm.",
     "status": "Legal",
     "depth": "Surface to 10 m, mostly the top 3 m",
     "coasts": [
@@ -142,7 +145,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/mulet",
       "https://www.fishbase.se/summary/Chelon-labrosus.html",
-      "https://www.fishbase.se/summary/Mugil-cephalus.html"
+      "https://www.fishbase.se/summary/Mugil-cephalus.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -153,11 +157,12 @@
     "family": "Scophthalmidae — turbots",
     "localNames": [
       "التيربو",
-      "تيربو"
+      "تيربو",
+      "سمك الغرتم"
     ],
-    "minSize": "23 cm total length",
-    "minSizeCm": 23,
-    "legalNote": "Order no. 1154-88 as amended lists turbot at 23 cm total length; below it, catching, transport, sale and purchase are prohibited. Turbot mature near 40 cm, so a legal 23 cm fish is immature — leave it.",
+    "minSize": "25 cm total length",
+    "minSizeCm": 25,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 25 cm total length; the 1988 order said 23 cm.",
     "status": "Legal",
     "depth": "5–40 m, mostly 10–30 m on sand and gravel",
     "coasts": [
@@ -189,7 +194,8 @@
     "iucn": "Least Concern (LC, 2020)",
     "refs": [
       "https://www.fishbase.se/summary/Scophthalmus-maximus.html",
-      "https://www.iucnredlist.org/species/198731/144939322"
+      "https://www.iucnredlist.org/species/198731/144939322",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -202,9 +208,9 @@
       "الصول",
       "سمك موسى"
     ],
-    "minSize": "14 cm total length",
-    "minSizeCm": 14,
-    "legalNote": "Order no. 1154-88 as amended lists sole at 14 cm total length; below it, catching, transport, sale and purchase are prohibited. Common sole mature at 25–30 cm, so the legal minimum is about half the spawning size.",
+    "minSize": "20 cm total length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm total length; the 1988 order said 14 cm.",
     "status": "Legal",
     "depth": "3–25 m, mostly 5–15 m on sand and mud",
     "coasts": [
@@ -237,7 +243,8 @@
     "iucn": "Data Deficient (DD, 2014)",
     "refs": [
       "https://www.fishbase.se/summary/Solea-solea.html",
-      "https://www.iucnredlist.org/species/198739/15595369"
+      "https://www.iucnredlist.org/species/198739/15595369",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -251,9 +258,9 @@
       "ساركالة",
       "شرغو الماء"
     ],
-    "minSize": "No minimum in order 1154-88",
+    "minSize": "No minimum in decision 3083.09 (2010)",
     "minSizeCm": null,
-    "legalNote": "Bluefish is not in the marketable-size table of order no. 1154-88 as amended, so Morocco sets no legal minimum. That gap is not permission: the species is assessed as Vulnerable worldwide, so your own size limit is the only brake.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) does not list it; no minimum found — a gap, not permission.",
     "status": "No minimum listed",
     "depth": "Surface to 30 m, mostly the top 15 m",
     "coasts": [
@@ -284,7 +291,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/tassergal",
       "https://www.fishbase.se/summary/Pomatomus-saltatrix.html",
-      "https://www.iucnredlist.org/species/190279/115314064"
+      "https://www.iucnredlist.org/species/190279/115314064",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -300,9 +308,9 @@
       "اولح",
       "اولاغ"
     ],
-    "minSize": "No minimum in order 1154-88",
+    "minSize": "No minimum in decision 3083.09 (2010)",
     "minSizeCm": null,
-    "legalNote": "Leerfish is absent from the marketable-size table of order no. 1154-88 as amended, so there is no Moroccan legal minimum; that is a gap in the text, not a licence to take anything. It matures near 60 cm, so release smaller fish.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) does not list it; no minimum found — a gap, not permission.",
     "status": "No minimum listed",
     "depth": "Surface to 40 m, mostly the first 15 m",
     "coasts": [
@@ -333,7 +341,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/liche",
       "https://www.fishbase.se/summary/Lichia-amia.html",
-      "https://www.iucnredlist.org/species/198642/43159295"
+      "https://www.iucnredlist.org/species/198642/43159295",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   }
 ]

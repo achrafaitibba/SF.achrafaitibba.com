@@ -674,5 +674,77 @@
       "sourceUrl": "https://www.inaturalist.org/observations/180908840",
       "width": 500
     }
+  ],
+  "two-banded-seabream": [
+    {
+      "photo": "/fish/two-banded-seabream-3.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mojarra_(Diplodus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-31,_DD_20.jpg",
+      "width": 900
+    },
+    {
+      "photo": "/fish/two-banded-seabream-2.jpg",
+      "author": "Emanuele Santarelli",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/",
+      "sourceUrl": "https://www.inaturalist.org/observations/30948734",
+      "width": 500
+    }
+  ],
+  "striped-seabream": [
+    {
+      "photo": "/fish/striped-seabream-2.jpg",
+      "author": "Elena Obradović",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/308379194",
+      "width": 500
+    },
+    {
+      "photo": "/fish/striped-seabream.jpg",
+      "author": "Noeleen du Toit",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/",
+      "sourceUrl": "https://www.inaturalist.org/observations/210884477",
+      "width": 500
+    }
+  ],
+  "scorpionfish": [
+    {
+      "photo": "/fish/scorpionfish.jpg",
+      "author": "Donald Davesne",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/154402892",
+      "width": 500
+    },
+    {
+      "photo": "/fish/scorpionfish-2.jpg",
+      "author": "Bart",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/261868529",
+      "width": 500
+    }
+  ],
+  "canary-drum": [
+    {
+      "photo": "/fish/canary-drum.jpg",
+      "author": "Julien Renoult",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/180908836",
+      "width": 500
+    },
+    {
+      "photo": "/fish/canary-drum-2.jpg",
+      "author": "Tony Gilbert",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/",
+      "sourceUrl": "https://www.inaturalist.org/observations/324889550",
+      "width": 500
+    }
   ]
 }

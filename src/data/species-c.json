@@ -9,9 +9,9 @@
       "السريولة",
       "سيريا"
     ],
-    "minSize": "No minimum in order 1154-88",
+    "minSize": "No minimum in decision 3083.09 (2010)",
     "minSizeCm": null,
-    "legalNote": "Absent from order 1154-88, so no minimum size was found; a gap in the text, not permission. Confirm local rules and keep only what you will eat.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) does not list it; no minimum found — a gap, not permission.",
     "status": "No minimum listed",
     "depth": "Blue water, 0–40 m over pinnacles and walls; big fish deeper",
     "coasts": [
@@ -40,7 +40,8 @@
     "iucn": "Least Concern (global)",
     "refs": [
       "https://spearfishing.ma/en/species/seriole",
-      "https://www.fishbase.se/summary/Seriola-dumerili.html"
+      "https://www.fishbase.se/summary/Seriola-dumerili.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -53,9 +54,9 @@
       "بركودة",
       "باراكودا"
     ],
-    "minSize": "No minimum in order 1154-88",
+    "minSize": "No minimum in decision 3083.09 (2010)",
     "minSizeCm": null,
-    "legalNote": "Not in order 1154-88, so no legal minimum was found; records rarely separate them. Verify locally.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) does not list it; no minimum found — a gap, not permission.",
     "status": "No minimum listed",
     "depth": "Surface to 100 m, mostly the top 30 m",
     "coasts": [
@@ -85,7 +86,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/barracuda",
       "https://www.fishbase.se/summary/Sphyraena-viridensis.html",
-      "https://www.fishbase.se/summary/Sphyraena-sphyraena.html"
+      "https://www.fishbase.se/summary/Sphyraena-sphyraena.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -99,9 +101,9 @@
       "طون صغير",
       "بونيت"
     ],
-    "minSize": "No minimum in order 1154-88",
+    "minSize": "No minimum in decision 3083.09 (2010)",
     "minSizeCm": null,
-    "legalNote": "No minimum in order 1154-88; the reported bag limit of five fish a day still applies. Verify locally.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) does not list it; no minimum found — a gap, not permission.",
     "status": "No minimum listed",
     "depth": "Surface to about 30 m, occasionally far deeper",
     "coasts": [
@@ -130,7 +132,8 @@
     "iucn": "Least Concern (global)",
     "refs": [
       "https://spearfishing.ma/en/species/bonite",
-      "https://www.fishbase.se/summary/Sarda-sarda.html"
+      "https://www.fishbase.se/summary/Sarda-sarda.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -142,11 +145,12 @@
     "localNames": [
       "طون",
       "التونة",
-      "التون"
+      "التون",
+      "التون الأحمر"
     ],
-    "minSize": "Bluefin 6.5 kg; yellowfin 3.2 kg; bigeye 3.2 kg",
+    "minSize": "Bluefin 30 kg; yellowfin 3.2 kg; bigeye 3.2 kg",
     "minSizeCm": null,
-    "legalNote": "Managed by weight, not length: reference minima are bluefin 6.5 kg, yellowfin 3.2 kg and bigeye 3.2 kg, though ICCAT bluefin limits are larger. Bluefin is quota-regulated and must never be spearfished; verify current rules with the delegation.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets bluefin 30 kg, yellowfin and bigeye 3.2 kg. Bluefin is quota-regulated and must never be a spearfishing target.",
     "status": "Regulated",
     "depth": "Blue water, 0–40 m and beyond; open ocean",
     "coasts": [
@@ -176,7 +180,8 @@
     "refs": [
       "https://www.fishbase.se/summary/Thunnus-thynnus.html",
       "https://www.iccat.int/Documents/Recs/compendiopdf-e/2022-08-e.pdf",
-      "http://www.sgg.gov.ma/BO/FR/2873/2022/BO_7058_Fr.pdf"
+      "http://www.sgg.gov.ma/BO/FR/2873/2022/BO_7058_Fr.pdf",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -188,11 +193,12 @@
     "localNames": [
       "ميرو",
       "الهامور",
-      "ميرو كحل"
+      "ميرو كحل",
+      "الميرو"
     ],
-    "minSize": "Protected — do not take",
-    "minSizeCm": null,
-    "legalNote": "Order 1154-88 sets no minimum size, and the reported July–August closure could not be confirmed in a text. IUCN Vulnerable: do not take one.",
+    "minSize": "50 cm (Epinephelus sp.) — but do not take",
+    "minSizeCm": 50,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 50 cm for Epinephelus sp., but the reference recommends no take at all; the reported July–August grouper closure applies. IUCN Vulnerable.",
     "status": "Protected",
     "depth": "Caves, ledges and boulder ground, 5–40 m",
     "coasts": [
@@ -221,7 +227,8 @@
     "iucn": "Vulnerable (global)",
     "refs": [
       "https://spearfishing.ma/en/species/merou-brun",
-      "https://www.fishbase.se/summary/Epinephelus-marginatus.html"
+      "https://www.fishbase.se/summary/Epinephelus-marginatus.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -233,12 +240,13 @@
     "localNames": [
       "لاباديش",
       "باديشة",
-      "باديخو"
+      "باديخو",
+      "الميرو"
     ],
-    "minSize": "No minimum in order 1154-88",
-    "minSizeCm": null,
-    "legalNote": "No minimum size in order 1154-88, and Data Deficient is not safe. Take only a middling fish, never the largest; confirm local rules.",
-    "status": "No minimum listed",
+    "minSize": "50 cm total length",
+    "minSizeCm": 50,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 50 cm for Epinephelus sp.; the reported July–August grouper closure applies. Confirm with the delegation.",
+    "status": "Legal",
     "depth": "Walls, boulder slopes and reef edges, mostly 15–50 m",
     "coasts": [
       "Atlantic",
@@ -256,7 +264,10 @@
       7,
       8
     ],
-    "closedMonths": [],
+    "closedMonths": [
+      7,
+      8
+    ],
     "conditions": "Clear water on a deep wall or boulder slope with current along the rock. A still diver gets approached; a moving one does not.",
     "approach": "Wait motionless at the edge of a wall and let it circle, taking the shot on the second or third pass. Aim for head or shoulder, away from holes.",
     "identification": "Elongated grey-brown grouper with faint oblique lines and a pale belly; young fish carry a golden blotch behind the pectoral. It hangs off the rock, unlike the dusky.",
@@ -264,7 +275,8 @@
     "iucn": "Data Deficient (global)",
     "refs": [
       "https://spearfishing.ma/en/species/badeche",
-      "https://www.fishbase.se/summary/Epinephelus-costae.html"
+      "https://www.fishbase.se/summary/Epinephelus-costae.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   }
 ]

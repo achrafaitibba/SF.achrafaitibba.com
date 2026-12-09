@@ -7,11 +7,12 @@
     "family": "Sparidae — seabreams",
     "localNames": [
       "دوراد",
-      "دورادة"
+      "دورادة",
+      "زريقة ملكية"
     ],
-    "minSize": "15 cm fork length",
-    "minSizeCm": 15,
-    "legalNote": "Order no. 1154-88 as amended lists 15 cm fork length; below it, fishing, transport and sale are prohibited.",
+    "minSize": "25 cm fork length",
+    "minSizeCm": 25,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 25 cm fork length; the 1988 order said 15 cm. First maturity is around 28–36 cm.",
     "status": "Legal",
     "depth": "0–30 m (to about 150 m)",
     "coasts": [
@@ -37,12 +38,13 @@
     "conditions": "Bright midday sun over white sand is worst: it sees the diver first. Fish dawn, dusk or the calm after a blow, and slack water rather than a running tide.",
     "approach": "Hunt the sign first: fresh sand craters, cropped seagrass, crushed shell. Stay flat and still at the edge and let it come along its own line; kicking towards a gilthead ends the encounter.",
     "identification": "A deep, heavy-shouldered silver seabream with a sloping forehead and blunt snout. A gold bar between the eyes and a dark gill-cover blotch are decisive.",
-    "notes": "The 15 cm minimum is far below the 28–36 cm female maturity size, and big fish are the egg-producers after sex change. Take one and leave the large ones.",
+    "notes": "The 25 cm minimum is still below the 28–36 cm female maturity size, and big fish are the egg-producers after sex change. Take one and leave the large ones.",
     "iucn": "Least Concern (global, 2009)",
     "refs": [
       "https://spearfishing.ma/en/species/daurade-royale",
       "https://www.fishbase.se/summary/Sparus-aurata.html",
-      "https://www.iucnredlist.org/species/170253/1302459"
+      "https://www.iucnredlist.org/species/170253/1302459",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -52,12 +54,13 @@
     "scientific": "Spondyliosoma cantharus",
     "family": "Sparidae — seabreams",
     "localNames": [
-      "أناناز"
+      "أناناز",
+      "زريقة رمادية"
     ],
-    "minSize": "No minimum listed",
-    "minSizeCm": null,
-    "legalNote": "Not listed in order no. 1154-88 or its amendments: Morocco sets no minimum size.",
-    "status": "No minimum listed",
+    "minSize": "25 cm fork length",
+    "minSizeCm": 25,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 25 cm fork length; the 1988 order did not list it. Maturity is around 20 cm.",
+    "status": "Legal",
     "depth": "5–40 m (to about 300 m)",
     "coasts": [
       "Atlantic",
@@ -80,12 +83,13 @@
     "conditions": "Work sand-and-rock transitions on slack water or a gentle flood, early or late when fish are less boat-shy. A quiet drop at the edge of a school beats diving into the middle.",
     "approach": "Look for the school over weed and sand margins; it is curious enough to hold if you stay low and still. Pick an outer fish and never chase a spooked school.",
     "identification": "A slimmer, darker grey-blue seabream with faint gold lengthwise lines, a deeply forked tail and no gill-cover blotch. The snout is about as long as the eye is wide.",
-    "notes": "It has no Moroccan minimum, and published maturity is around 19.7 cm, so small fish are juveniles. Bigger fish are usually females after sex change, so leave the largest.",
+    "notes": "The 2010 minimum is 25 cm and maturity is around 19.7 cm, so a legal fish has spawned. Bigger fish are usually females, so leave the largest.",
     "iucn": "Least Concern (global, 2009)",
     "refs": [
       "https://www.fishbase.se/summary/Spondyliosoma-cantharus.html",
       "https://www.iucnredlist.org/species/170258/1303321",
-      "https://spearfishing.ma/en/sizes"
+      "https://spearfishing.ma/en/sizes",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -96,11 +100,13 @@
     "family": "Sparidae — seabreams",
     "localNames": [
       "دنتي",
-      "كوكروج"
+      "كوكروج",
+      "العضاض",
+      "بركة"
     ],
-    "minSize": "12 cm fork length",
-    "minSizeCm": 12,
-    "legalNote": "Order no. 1154-88 lists \"Dentex sp.\" at 12 cm fork length, a genus-level minimum covering smaller relatives.",
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length for Dentex sp.; the 1988 order said 12 cm. Maturity is around 34–35 cm.",
     "status": "Legal",
     "depth": "10–50 m (to about 200 m)",
     "coasts": [
@@ -127,12 +133,13 @@
     "conditions": "Dawn and dusk suit an active predator, and clear water with a little current over structure brings fish within range. Heavy surge pushes it off shallow ground.",
     "approach": "Set up just off the structure and be ready before it arrives: the pass is one flat arc, holds a moment, and never repeats. Stay low against rock; hanging in midwater ends the chance.",
     "identification": "A flat-sided silver seabream with a steep forehead, heavy tail wrist and four to six developed canines. At distance, silver flash and dark-edged tail show.",
-    "notes": "The 12 cm genus minimum protects smaller relatives, not this fish, which matures near 34–35 cm and never changes sex. Mediterranean stocks are Vulnerable; take one and let the mark rest.",
+    "notes": "The 20 cm minimum is still below the 34–35 cm maturity size, and Mediterranean stocks are Vulnerable; take one and let the mark rest.",
     "iucn": "Vulnerable (global, 2009)",
     "refs": [
       "https://spearfishing.ma/en/species/dente",
       "https://www.fishbase.se/summary/Dentex-dentex.html",
-      "https://www.iucnredlist.org/species/170245/1300534"
+      "https://www.iucnredlist.org/species/170245/1300534",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -147,9 +154,9 @@
       "الذيب",
       "الديب"
     ],
-    "minSize": "No minimum listed",
+    "minSize": "No minimum in decision 3083.09 (2010)",
     "minSizeCm": null,
-    "legalNote": "Not listed in order no. 1154-88 or its amendments, so Morocco sets no minimum size.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) does not list it; no minimum found — a gap, not permission.",
     "status": "No minimum listed",
     "depth": "5–30 m",
     "coasts": [
@@ -178,7 +185,8 @@
     "refs": [
       "https://www.fishbase.se/summary/Balistes-capriscus.html",
       "https://www.iucnredlist.org/species/193736/97662794",
-      "https://en.wikipedia.org/wiki/Grey_triggerfish"
+      "https://en.wikipedia.org/wiki/Grey_triggerfish",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -189,11 +197,12 @@
     "family": "Merlucciidae — hakes",
     "localNames": [
       "ميرلا",
-      "نازلي"
+      "نازلي",
+      "ميرلة"
     ],
-    "minSize": "20 cm total length",
-    "minSizeCm": 20,
-    "legalNote": "Order no. 1154-88 lists 20 cm total length; it is a commercial size, far below maturity.",
+    "minSize": "25 cm total length",
+    "minSizeCm": 25,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 25 cm total length; the 1988 order said 20 cm. Maturity is around 42 cm.",
     "status": "Legal",
     "depth": "50–300 m (mostly 70–400 m)",
     "coasts": [
@@ -218,12 +227,13 @@
     "conditions": "Deep, cold, often murky water with little surge: plan for current, poor light and a long ascent. Winter weather and deep-water safety decide if a dive is sensible.",
     "approach": "Treat a hake as a bonus on a deep drop, not a target; shoot only if you can land and surface it safely. Adults rise at night, so first light over sand at the base of a slope is the realistic chance.",
     "identification": "An elongated silver-grey cod-like fish with a black mouth and notched second dorsal and anal. The tail is unforked.",
-    "notes": "The 20 cm minimum is far below the 42 cm maturity size, and Mediterranean stocks are overfished. Deep hunting carries decompression and entanglement risk, so it is not worth pushing limits.",
+    "notes": "The 25 cm minimum is far below the 42 cm maturity size, and Mediterranean stocks are overfished. Deep hunting carries decompression and entanglement risk, so it is not worth pushing limits.",
     "iucn": "Least Concern (global, 2015)",
     "refs": [
       "https://www.fishbase.se/summary/Merluccius-merluccius.html",
       "https://www.iucnredlist.org/species/198562/84946555",
-      "https://spearfishing.ma/en/sizes"
+      "https://spearfishing.ma/en/sizes",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -238,7 +248,7 @@
     ],
     "minSize": "17 cm (eye to base of tail)",
     "minSizeCm": 17,
-    "legalNote": "Order no. 1154-88 lists 17 cm from eye to base of tail; berried females are never taken and taking is by hand only.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) confirms 17 cm from eye to base of tail; berried females are never taken.",
     "status": "Regulated",
     "depth": "5–40 m (to about 70 m)",
     "coasts": [
@@ -268,7 +278,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/langouste-rouge",
       "https://www.sealifebase.se/summary/Palinurus-elephas.html",
-      "https://www.iucnredlist.org/species/169975/1281221"
+      "https://www.iucnredlist.org/species/169975/1281221",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   }
 ]

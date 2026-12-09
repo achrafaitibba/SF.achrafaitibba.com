@@ -1,0 +1,190 @@
+[
+  {
+    "id": "two-banded-seabream",
+    "english": "Two-banded Seabream",
+    "french": "Sar à tête noire",
+    "scientific": "Diplodus vulgaris",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "الشرغو ذو الشريطين",
+      "شرغو ذو رأس أسود"
+    ],
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length; the 1988 order said 14 cm. Maturity is around 17–19 cm, so the 2010 minimum is close to first spawning.",
+    "status": "Legal",
+    "depth": "0–30 m (to 50 m)",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Rock, sand and seagrass edges from the surge zone to about 30 m, often with white seabream. It is less wary than the white seabream and usually in small groups.",
+    "season": "Worth hunting all year; best in autumn and winter on the Atlantic rock, and in spring on the Mediterranean side. Summer fish sit deeper.",
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+    ],
+    "spawnMonths": [
+      12,
+      1,
+      2,
+      3
+    ],
+    "closedMonths": [],
+    "conditions": "White water and rock/sand edges at dawn or dusk, gentle swell, 0–20 m. A 75–90 cm gun; the ranges are short.",
+    "approach": "Work the surge line and boulder edges in short, quiet moves. Let the group settle, then pick one fish; a group that has spooked keeps moving.",
+    "identification": "Two broad dark bands — one across the nape, one at the tail base — on a plain silver flank, with no narrow bars between them.",
+    "notes": "The 2010 minimum is 20 cm; it used to be 14. Take a middle-sized fish and leave the largest, as with the other sars.",
+    "iucn": "Least Concern",
+    "refs": [
+      "https://spearfishing.ma/en/species/sargue",
+      "https://www.fishbase.se/summary/Diplodus-vulgaris.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
+    ]
+  },
+  {
+    "id": "striped-seabream",
+    "english": "Striped Seabream",
+    "french": "Marbré",
+    "scientific": "Lithognathus mormyrus",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "الحميل",
+      "تاقا"
+    ],
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length; the 1988 order did not list this species.",
+    "status": "Legal",
+    "depth": "0–50 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Open sand, seagrass beds and surf beaches, often in loose groups that move along the bottom grubbing for invertebrates. Juveniles are very shallow.",
+    "season": "Spring to autumn, best in late spring and early autumn on sand; the fish move deeper in winter.",
+    "bestMonths": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "closedMonths": [],
+    "conditions": "Open sand and seagrass edges at dawn or dusk, gentle surf or slack water, 2–20 m. A 75–90 cm gun; the fish keeps moving.",
+    "approach": "Spot the group on the sand, approach low and slowly, and lead the shot — they rarely stop for long. Broken water helps the approach.",
+    "identification": "Silvery with 8–12 narrow dark vertical bars, a pointed snout and a small mouth; the bars run the whole flank.",
+    "notes": "A 20 cm minimum now applies; it is a common sand fish and not a big-fish target. Take one from the group and let the rest settle.",
+    "iucn": "Least Concern",
+    "refs": [
+      "https://www.fishbase.se/summary/Lithognathus-mormyrus.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
+    ]
+  },
+  {
+    "id": "scorpionfish",
+    "english": "Red Scorpionfish",
+    "french": "Rascasse rouge",
+    "scientific": "Scorpaena scrofa",
+    "family": "Scorpaenidae — scorpionfishes",
+    "localNames": [
+      "راسكالس"
+    ],
+    "minSize": "20 cm total length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm total length for Scorpaena sp.",
+    "status": "Legal",
+    "depth": "5–100 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Rock, caves, wrecks and shaded ledges, where it sits motionless in ambush. Solitary and territorial; it does not flee like a bream.",
+    "season": "Worth hunting all year, best in autumn and winter on rock; spawning is in summer.",
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+    ],
+    "spawnMonths": [
+      6,
+      7,
+      8
+    ],
+    "closedMonths": [],
+    "conditions": "Caves and rock at dawn or dusk, slack or gentle current, 5–30 m. A short 60–75 cm gun for holes, and thick gloves for handling.",
+    "approach": "Look into holes, under ledges and in shadow before moving. Identify it, shoot from close, and cut the dorsal and pectoral spines before stringing it.",
+    "identification": "Mottled red-brown with a huge head, spiny ridges and a large mouth; it has no swim bladder and sits on the bottom rather than hovering.",
+    "notes": "The dorsal and pectoral spines are venomous and still hurt after death. The 2010 minimum is 20 cm; handle with gloves and cut the spines.",
+    "iucn": "Least Concern",
+    "refs": [
+      "https://www.fishbase.se/summary/Scorpaena-scrofa.html",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
+    ]
+  },
+  {
+    "id": "canary-drum",
+    "english": "Canary Drum",
+    "french": "Ombrine bronze",
+    "scientific": "Umbrina canariensis",
+    "family": "Sciaenidae — drums",
+    "localNames": [
+      "المعزة",
+      "الأمبرينة",
+      "الشفيرية",
+      "كوربينة",
+      "كوريغة"
+    ],
+    "minSize": "25 cm total length",
+    "minSizeCm": 25,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 25 cm total length.",
+    "status": "Legal",
+    "depth": "10–100 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Sand, mud and rock edges in coastal water, often in small groups; smaller and darker than the shi drum and common in the south Atlantic.",
+    "season": "Spring to autumn, best on the southern Atlantic sand; spawning runs from spring into summer.",
+    "bestMonths": [
+      4,
+      5,
+      6,
+      9,
+      10,
+      11
+    ],
+    "spawnMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "closedMonths": [],
+    "conditions": "Sand and mud edges at dawn or dusk, slack or gentle current, 10–40 m. A 90 cm gun; the group drifts rather than bolts.",
+    "approach": "Work the sand edge and look for the chin barbel and the black gill membrane. Let the group drift close, then take one fish.",
+    "identification": "25–35 cm, high-backed and dark grey with golden reflections, a small barbel under the chin and a black opercular membrane; smaller and darker than the shi drum.",
+    "notes": "One of the المعزة drums: not the shi drum (larger, silver-gold) and not the brown meagre (cave, no barbel). The 2010 minimum is 25 cm.",
+    "iucn": "Least Concern",
+    "refs": [
+      "https://www.fishbase.se/summary/Umbrina-canariensis.html",
+      "https://pecheurs.ma/livre_peche_Abdennasser_Elmounjid_01.pdf#page=260",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
+    ]
+  }
+]

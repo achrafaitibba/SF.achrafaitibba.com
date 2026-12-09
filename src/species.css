@@ -829,3 +829,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.species-sources {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}

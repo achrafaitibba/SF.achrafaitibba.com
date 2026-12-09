@@ -11,9 +11,9 @@
       "روطال",
       "روطالة"
     ],
-    "minSize": "400 g (by weight)",
+    "minSize": "500 g (by weight)",
     "minSizeCm": null,
-    "legalNote": "Order 1154-88 as amended sets 400 g by weight; below it, catching, keeping or selling is prohibited. Biological rest periods come from separate orders with changing dates, so confirm them with the delegation. Atlantic studies put female maturity near 1 kg, well above the legal weight.",
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 500 g without viscera, with a 400–570 g tolerance; the 1988 order set 400 g. Biological rest periods still apply.",
     "status": "Regulated",
     "depth": "0–15 m (to 40 m)",
     "coasts": [
@@ -46,7 +46,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/poulpe",
       "https://www.sealifebase.se/summary/Octopus-vulgaris.html",
-      "https://www.iucnredlist.org/search?query=Octopus%20vulgaris"
+      "https://www.iucnredlist.org/search?query=Octopus%20vulgaris",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -60,9 +61,9 @@
       "شروكي",
       "زريقة"
     ],
-    "minSize": "14 cm fork length",
-    "minSizeCm": 14,
-    "legalNote": "Order 1154-88 as amended sets 14 cm fork length; catching, keeping or selling shorter fish is prohibited. Mediterranean studies put first maturity at 17–22 cm, and the species is protandrous, so a legal fish is usually an immature male.",
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length; the 1988 order said 14 cm. First maturity is around 17–22 cm, so the 2010 minimum is closer to spawning than the old one.",
     "status": "Legal",
     "depth": "0–15 m (to 50 m)",
     "coasts": [
@@ -96,7 +97,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/sar-commun",
       "https://www.fishbase.se/summary/Diplodus-sargus.html",
-      "https://www.iucnredlist.org/search?query=Diplodus%20sargus"
+      "https://www.iucnredlist.org/search?query=Diplodus%20sargus",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -110,9 +112,9 @@
       "بوشوك",
       "قاروص"
     ],
-    "minSize": "17 cm fork length",
-    "minSizeCm": 17,
-    "legalNote": "Order 1154-88 as amended sets 17 cm fork length; catching, keeping or selling smaller fish is prohibited. Atlantic females first spawn around 41 cm, far above the legal size, so a minimum-size bass has probably never bred.",
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length; the 1988 order said 17 cm. Atlantic females mature around 41 cm, so even 20 cm is far below first spawning.",
     "status": "Legal",
     "depth": "0–25 m (to 30 m)",
     "coasts": [
@@ -146,7 +148,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/loup",
       "https://www.fishbase.se/summary/Dicentrarchus-labrax.html",
-      "https://www.iucnredlist.org/search?query=Dicentrarchus%20labrax"
+      "https://www.iucnredlist.org/search?query=Dicentrarchus%20labrax",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -156,11 +159,12 @@
     "scientific": "Dicentrarchus punctatus",
     "family": "Moronidae — temperate basses",
     "localNames": [
-      "أبلاغ"
+      "أبلاغ",
+      "درعي مبقع"
     ],
-    "minSize": "15 cm fork length",
-    "minSizeCm": 15,
-    "legalNote": "Order 1154-88 as amended sets 15 cm fork length, two centimetres below the European seabass. First maturity is roughly 25–30 cm in Atlantic studies, so the legal minimum is far below breeding size.",
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length; the 1988 order said 15 cm.",
     "status": "Legal",
     "depth": "0–10 m (to 30 m)",
     "coasts": [
@@ -193,7 +197,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/bar-tachete",
       "https://www.fishbase.se/summary/Dicentrarchus-punctatus.html",
-      "https://www.iucnredlist.org/search?query=Dicentrarchus%20punctatus"
+      "https://www.iucnredlist.org/search?query=Dicentrarchus%20punctatus",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -206,12 +211,13 @@
       "كوربين",
       "كوربينة",
       "دبدوبة",
-      "أزلمزا"
+      "أزلمزا",
+      "القرب"
     ],
-    "minSize": "No minimum in order 1154-88",
-    "minSizeCm": null,
-    "legalNote": "The species is absent from order 1154-88, so no Moroccan minimum or closed season covers it. That is a gap in the text, not permission; with first maturity near 80 cm, having no minimum risks taking immature fish.",
-    "status": "No minimum listed",
+    "minSize": "70 cm total length",
+    "minSizeCm": 70,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 70 cm total length; the 1988 order did not list it. The official local name is القرب, which also means brown meagre on parts of the coast — check the fish.",
+    "status": "Legal",
     "depth": "5–30 m (to 50 m)",
     "coasts": [
       "Atlantic",
@@ -237,12 +243,13 @@
     "conditions": "Hunt murky, moving water at the edge of sand and rock, low and silent; in season the drumming reveals a group. Deep sandy drop-offs hold big singles.",
     "approach": "Lie flat and still on sand in poor visibility and let the group drift to you; noise sends it off. A long gun and a strong float line suit a metre-plus fish.",
     "identification": "Long silver fish with a brassy sheen, a big oblique mouth, a long dorsal and an almost straight tail edge. The mouth lining is yellow-orange and there are no bars.",
-    "notes": "No minimum is not permission: it is long-lived, matures near 80 cm and gathers in the same spawning estuaries each year, with no closed season protecting it.",
+    "notes": "The 70 cm minimum protects the biggest fish, but the spawning aggregations are still unprotected: take one and leave the breeders.",
     "iucn": "Least Concern",
     "refs": [
       "https://spearfishing.ma/en/species/maigre",
       "https://www.fishbase.se/summary/Argyrosomus-regius.html",
-      "https://www.iucnredlist.org/search?query=Argyrosomus%20regius"
+      "https://www.iucnredlist.org/search?query=Argyrosomus%20regius",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -254,11 +261,13 @@
     "localNames": [
       "القرب",
       "كحيلة",
-      "حوتة كحلة"
+      "حوتة كحلة",
+      "القرب الأسود",
+      "المعزة"
     ],
     "minSize": "Protected — do not take",
     "minSizeCm": null,
-    "legalNote": "Absent from order 1154-88, but not unrestricted: it is fully protected in several Mediterranean countries and we advise against taking it. Treat it as protected until its Moroccan status is confirmed with the fisheries authority.",
+    "legalNote": "Not in the 2010 table; fully protected in several Mediterranean countries and recommended no-take here. Local names include القرب الأسود and المعزة.",
     "status": "Protected",
     "depth": "5–25 m (to 40 m)",
     "coasts": [
@@ -296,7 +305,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/corb",
       "https://www.fishbase.se/summary/Sciaena-umbra.html",
-      "https://www.iucnredlist.org/search?query=Sciaena%20umbra"
+      "https://www.iucnredlist.org/search?query=Sciaena%20umbra",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -310,11 +320,12 @@
       "فرخ",
       "فرخ الصنور",
       "اسيغاغ",
-      "سغاغ"
+      "سغاغ",
+      "شبان البحر"
     ],
-    "minSize": "55 cm total length",
-    "minSizeCm": 55,
-    "legalNote": "Order 1154-88 as amended sets 55 cm total length; catching, keeping or selling smaller congers is prohibited. Females spawn once at around 2 m after 5–15 years, so any legal conger is far from breeding.",
+    "minSize": "70 cm total length",
+    "minSizeCm": 70,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 70 cm total length; the 1988 order said 55 cm.",
     "status": "Legal",
     "depth": "0–30 m (to 100 m)",
     "coasts": [
@@ -346,7 +357,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/congre",
       "https://www.fishbase.se/summary/Conger-conger.html",
-      "https://www.iucnredlist.org/search?query=Conger%20conger"
+      "https://www.iucnredlist.org/search?query=Conger%20conger",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   }
 ]

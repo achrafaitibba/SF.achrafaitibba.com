@@ -9,11 +9,12 @@
       "بولبرادع",
       "بوبرادع",
       "العسكري",
-      "الشرغو المخطط"
+      "الشرغو المخطط",
+      "شرغو ذو شفاه كبيرة"
     ],
-    "minSize": "14 cm fork length",
-    "minSizeCm": 14,
-    "legalNote": "Order 1154-88 as amended sets 14 cm fork length; females mature around 30 cm at five to six years, so a legal fish is immature.",
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length; the 1988 order said 14 cm. Females mature around 30 cm.",
     "status": "Legal",
     "depth": "10–40 m, to 80 m",
     "coasts": [
@@ -47,7 +48,8 @@
     "refs": [
       "https://spearfishing.ma/en/species/sar-tambour",
       "https://www.fishbase.se/summary/Diplodus-cervinus.html",
-      "https://www.iucnredlist.org/search?query=Diplodus%20cervinus"
+      "https://www.iucnredlist.org/search?query=Diplodus%20cervinus",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -59,11 +61,12 @@
     "localNames": [
       "الفريدي",
       "باجو روايال",
-      "شامة"
+      "شامة",
+      "زريقة"
     ],
-    "minSize": "14 cm fork length",
-    "minSizeCm": 14,
-    "legalNote": "Order 1154-88 as amended sets 14 cm fork length; first maturity is around 24–30 cm, so a legal fish is immature. The big fish are males.",
+    "minSize": "25 cm fork length",
+    "minSizeCm": 25,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 25 cm fork length; the 1988 order said 14 cm. First maturity is around 24–30 cm.",
     "status": "Legal",
     "depth": "15–80 m, occasionally 250 m",
     "coasts": [
@@ -91,12 +94,13 @@
     "conditions": "A deep ambush at the sand edge, at slack or gentle current, 15–40 m. Use a 90–100 cm gun; the fish circles wide before it commits.",
     "approach": "Lie flat against rock at the sand fringe and stay still through two passes; take the third. Work the transition, not the reef.",
     "identification": "Deep-bodied pink to red-silver seabream with a rounded forehead, small pale blue spots on the upper flank and white tips on the forked tail. No gold brow and no gill-cover blotch.",
-    "notes": "Female first, male later: the big fish are the males. Leave the largest and take a middle one; the legal minimum is far below maturity.",
+    "notes": "Female first, male later: the big fish are the males. The 25 cm minimum is around first maturity (24–30 cm); leave the largest and take a middle one.",
     "iucn": "Least Concern",
     "refs": [
       "https://spearfishing.ma/en/species/pagre",
       "https://www.fishbase.se/summary/Pagrus-pagrus.html",
-      "https://www.iucnredlist.org/search?query=Pagrus%20pagrus"
+      "https://www.iucnredlist.org/search?query=Pagrus%20pagrus",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -109,9 +113,9 @@
       "باجو",
       "باجو أحمر"
     ],
-    "minSize": "14 cm fork length",
-    "minSizeCm": 14,
-    "legalNote": "Order 1154-88 sets 14 cm fork length. Maturity is around 15–18 cm in Mediterranean studies, so the legal minimum is close to first spawning.",
+    "minSize": "20 cm fork length",
+    "minSizeCm": 20,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 20 cm fork length; the 1988 order said 14 cm.",
     "status": "Legal",
     "depth": "5–50 m, to 100 m",
     "coasts": [
@@ -137,12 +141,13 @@
     "conditions": "Sandy or mixed ground at dawn and dusk, on slack or gentle current, 5–30 m. A small fish: 75–90 cm gun, a quiet approach and a quick shot.",
     "approach": "Work the sand edge and seagrass fringe in short, quiet moves; let the group settle, then pick a single fish. Broken or slightly murky water makes the approach easier.",
     "identification": "Slim red-pink seabream with a pointed snout, a straighter forehead than the red porgy and a small dark spot at the upper pectoral base. Usually in loose groups.",
-    "notes": "A legal 14 cm fish may only just have spawned; take a middle-sized fish. Common in markets, but not a big-fish target.",
+    "notes": "A legal 20 cm fish may only just have spawned; take a middle-sized fish. Common in markets, but not a big-fish target.",
     "iucn": "Least Concern",
     "refs": [
       "https://www.fishbase.se/summary/Pagellus-erythrinus.html",
       "https://spearfishing.ma/en/sizes",
-      "https://www.iucnredlist.org/search?query=Pagellus%20erythrinus"
+      "https://www.iucnredlist.org/search?query=Pagellus%20erythrinus",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   },
   {
@@ -153,12 +158,13 @@
     "family": "Sciaenidae — drums",
     "localNames": [
       "المعزة",
-      "معزة"
+      "معزة",
+      "الكوربينة"
     ],
-    "minSize": "No minimum in order 1154-88",
-    "minSizeCm": null,
-    "legalNote": "Not in order 1154-88; first maturity is around 35 cm total length. IUCN Vulnerable (A2b): the gap in the table is not permission.",
-    "status": "No minimum listed",
+    "minSize": "25 cm total length",
+    "minSizeCm": 25,
+    "legalNote": "Decision 3083.09 of 29 Dec 2009 (BO 5822, 18 Mar 2010) sets 25 cm total length; the 1988 order did not list it. IUCN Vulnerable; first maturity around 35 cm.",
+    "status": "Legal",
     "depth": "0–50 m, to 100 m",
     "coasts": [
       "Atlantic",
@@ -188,7 +194,8 @@
     "refs": [
       "https://www.fishbase.se/summary/Umbrina-cirrosa.html",
       "http://moroccanseafood.mpm.gov.ma/en/diversity/white-fish",
-      "https://www.iucnredlist.org/search?query=Umbrina%20cirrosa"
+      "https://www.iucnredlist.org/search?query=Umbrina%20cirrosa",
+      "https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
     ]
   }
 ]

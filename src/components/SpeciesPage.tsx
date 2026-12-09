@@ -380,9 +380,26 @@ const NAME_GUIDE: {
   },
   {
     names: 'المعزة · معزة',
-    target: 'Shi drum',
+    target: 'Shi drum (and the other drums)',
     slug: 'shi-drum',
-    note: 'Chevrette in French. Not the brown meagre (القرب) and not the meagre (كوربين): it has a small barbel under the chin.',
+    note: 'المعزة covers several drums: shi drum, Canary drum and brown meagre (the book also lists fusca drum). This opens the shi drum; the other two have their own sheets.',
+  },
+  {
+    names: 'القرب · القرب الأسود',
+    target: 'Brown meagre',
+    slug: 'brown-meagre',
+    note: 'The 2010 official table uses القرب for meagre (Argyrosomus regius); on the coast it often means brown meagre (Sciaena umbra). Check the fish.',
+  },
+  {
+    names: 'الحميل · تاقا',
+    target: 'Striped seabream',
+    slug: 'striped-seabream',
+    note: 'The striped sand seabream; 20 cm minimum under the 2010 table.',
+  },
+  {
+    names: 'زريقة',
+    target: 'Several seabreams (gilthead, red porgy, black seabream)',
+    note: 'The 2010 table uses زريقة ملكية for gilthead, زريقة for red porgy and زريقة رمادية for black seabream; the bare name is ambiguous.',
   },
   {
     names: 'راية',
@@ -495,9 +512,18 @@ export function SpeciesPage() {
             </div>
           </div>
           <p className="species-warning">
-            The legal sizes are the marketable minima of order no. 1154-88 as amended — not
-            sensible sizes to shoot. Protected and regulated species are marked. This is not
-            legal advice: the maritime fisheries delegation has the last word.
+            The legal sizes are the 2010 official minima of decision 3083.09 of 29 December
+            2009 (BO 5822, 18 March 2010), which replaced the 1988 size table — not sensible
+            sizes to shoot. Protected and regulated species are marked. This is not legal
+            advice: the maritime fisheries delegation has the last word.{' '}
+            <a
+              href="https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Official 2010 table
+            </a>
+            .
           </p>
         </section>
 
@@ -581,10 +607,13 @@ export function SpeciesPage() {
             <div>
               <h3>Legal size</h3>
               <p>
-                From order no. 1154-88 as amended in 1989 and 1993. It is a marketable size,
-                set for the trade, and usually far below the size at which the fish first
-                spawns. “No minimum listed” means the species is absent from the order — a
-                gap in the text, not permission.
+                From decision 3083.09 of 29 December 2009 (BO 5822, 18 March 2010), which
+                amended order no. 1154-88 and replaced its size table. It is a marketable
+                size, set for the trade, and often still below the size at which the fish
+                first spawns. The older 1988 figures (14 cm seabream, 15 cm gilthead, 12 cm
+                dentex) still circulate in older guides and are lower. “No minimum listed”
+                means the species is absent from the current table — a gap in the text, not
+                permission.
               </p>
             </div>
             <div>
@@ -645,18 +674,48 @@ export function SpeciesPage() {
               </div>
             ))}
           </div>
+          <p className="species-sources">
+            Names and sizes were checked against the{' '}
+            <a
+              href="https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              official 2010 size table (BO 5822)
+            </a>{' '}
+            and the{' '}
+            <a
+              href="https://pecheurs.ma/livre_peche_Abdennasser_Elmounjid_01.pdf#page=260"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              El Mounjid fisheries book (p. 260)
+            </a>
+            ; the{' '}
+            <a
+              href="https://medpan.org/sites/default/files/media/downloads/multifaceted_analysis_of_the_artisanal_fishery_within_the_future_mpa_jabal_moussa.pdf#page=64"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Jabal Moussa artisanal-fishery thesis
+            </a>{' '}
+            is included for regional context. Where sources disagree, the 2010 table wins
+            for size and the local name is kept with a note.
+          </p>
         </section>
       </main>
 
       <footer className="footer">
         <div className="wrap footer-inner">
           <p>
-            <strong>Fish guide for the Moroccan coast.</strong> Legal sizes from order no.
-            1154-88 as amended. Biology and seasons are indications, not measurements.
+            <strong>Fish guide for the Moroccan coast.</strong> Legal sizes from decision
+            3083.09 (2010), which amended order no. 1154-88. Biology and seasons are
+            indications, not measurements.
           </p>
           <p className="small">
-            Photographs come from Wikimedia Commons under the licence stated on each sheet,
-            with the author credited. Fish data sources are linked on every sheet.
+            Photographs come from Wikimedia Commons and iNaturalist under the licence
+            stated on each sheet, with the author credited. Fish data sources are linked on
+            every sheet.
           </p>
           <p className="small muted">
             <a href="/">Sea conditions and the spearfishing forecast</a> · Never dive alone ·

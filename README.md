@@ -16,7 +16,7 @@ Live: <https://SF.achrafaitibba.com>
   1–5 fish-activity index per hour with the day's mean.
 - A “when to get in” window around daylight slack water, with spring/neap,
   flood/ebb and a short clarity note.
-- A fish guide at `/species.html`: 30 species and groups with 2–3 photos each,
+- A fish guide at `/species.html`: 34 species and groups with 2–3 photos each,
   English, French, scientific and Darija names, legal minimum, depth, habitat,
   a 12-month season and how to hunt each one.
 - Sunrise, first light, sunset, daylight, moon phase and air temperature.
@@ -35,7 +35,7 @@ Live: <https://SF.achrafaitibba.com>
 | Visibility | computed in the browser (rule of thumb, not measured) |
 | Fish activity | computed in the browser (model, not measured) |
 | Hunt windows + clarity note | computed in the browser from tide phase, sea state and swell/cloud/rain |
-| Species sheets | reference species pages, FishBase/SeaLifeBase, IUCN, order 1154-88; photos from Wikimedia Commons (licence and author on every sheet) |
+| Species sheets | reference species pages, FishBase/SeaLifeBase, IUCN, decision 3083.09/BO 5822 (2010); photos from Wikimedia Commons and iNaturalist (licence and author on every sheet) |
 
 Open-Meteo data is CC BY 4.0. Free, non-commercial, keyless.
 
@@ -134,22 +134,25 @@ and 9 pm, so parity with the reference site is preserved.
 
 ### Fish guide
 
-`/species.html` is a separate page with 30 species and groups: common octopus,
-seabreams (white, gilthead, black, zebra, pandora, red porgy), sea basses,
-meagre and shi drum, conger, moray, cuttlefish, mullets, turbot, sole, bluefish,
-leerfish, amberjack, barracuda, bonito, tuna, groupers, dentex, triggerfish,
-hake and spiny lobster. Each sheet gives:
+`/species.html` is a separate page with 34 species and groups: common octopus,
+seabreams (white, gilthead, black, zebra, two-banded, striped, pandora, red
+porgy), sea basses, meagre, shi drum and Canary drum, conger, moray, cuttlefish,
+mullets, turbot, sole, scorpionfish, bluefish, leerfish, amberjack, barracuda,
+bonito, tuna, groupers, dentex, triggerfish, hake and spiny lobster. Each sheet gives:
 
 - the English, French, scientific and Darija names;
-- the minimum legal size (order no. 1154-88 as amended), protected/regulated
-  status, and the cautions that go with it;
+- the minimum legal size (decision 3083.09 of 2009, BO 5822 of 2010), protected
+  or regulated status, and the cautions that go with it;
 - a 12-month strip: best months, approximate spawning months, closures;
 - depth, coast, habitat, best conditions and how to approach the species;
 - 2–3 freely licensed photographs where available, with author, licence and
   source link, so the colours can be checked against a fresh fish as well as an
   underwater one.
 
-The legal sizes come from the order; the biology is from the reference site,
+The legal sizes come from decision 3083.09 (2010), which replaced the 1988
+table and is newer than the figures still shown by the reference site; where
+they differ, this guide follows the 2010 decision. The biology is from the
+reference site,
 FishBase/SeaLifeBase and IUCN, not from measurements taken on the Moroccan coast.
 Spawning months vary between the Mediterranean, the Atlantic and the Sahara and
 are shown as indications. Photos are not hotlinked: they are downloaded under
@@ -157,6 +160,12 @@ their CC/PD licences and attributed on each sheet. A Darija-name glossary at the
 bottom maps regional names — including the wolf name (الديب), badiho, aoulah,
 boulbrad3, bajo, chama, المعزة and the rays — to the right species or explains
 why they are not targets.
+
+Names and sizes were reviewed against the [2010 official table (BO 5822)](https://www.sgg.gov.ma/BO/bo_ar/2010/BO_5822_Ar.pdf)
+and the [El Mounjid fisheries book](https://pecheurs.ma/livre_peche_Abdennasser_Elmounjid_01.pdf);
+the [Jabal Moussa artisanal-fishery thesis](https://medpan.org/sites/default/files/media/downloads/multifaceted_analysis_of_the_artisanal_fishery_within_the_future_mpa_jabal_moussa.pdf)
+is included for regional context. The 2010 decision wins where sources disagree on
+size.
 
 ## Development
 
