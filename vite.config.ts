@@ -8,5 +8,11 @@ export default defineConfig({
     outDir: 'dist',
     target: 'es2020',
     sourcemap: false,
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        species: 'species.html',
+      },
+    },
   },
 });

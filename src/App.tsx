@@ -162,6 +162,9 @@ export default function App() {
             </div>
           </div>
           <div className="head-meta">
+            <a className="head-link" href="/species.html">
+              Fish guide
+            </a>
             {conditions && (
               <span className={`status ${stale ? 'is-stale' : ''}`}>
                 {stale ? 'Offline copy' : 'Live'} ·{' '}

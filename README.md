@@ -14,6 +14,9 @@ Live: <https://SF.achrafaitibba.com>
 - Seven-day outlook with a rating per day and a "best window".
 - The day in 2-hour blocks, an hour-by-hour table for all 24 hours, and a
   1–5 fish-activity index per hour with the day's mean.
+- A fish guide at `/species.html`: 26 species and groups with photo, English,
+  French, scientific and Darija names, legal minimum, depth, habitat, a
+  12-month season and how to hunt each one.
 - Sunrise, first light, sunset, daylight, moon phase and air temperature.
 - An estimated visibility range (clearly marked as an estimate).
 - A location picker grouped by coast (Mediterranean, North Atlantic, Central
@@ -28,6 +31,7 @@ Live: <https://SF.achrafaitibba.com>
 | Sunrise / sunset / twilight / moon | computed in the browser |
 | Visibility | computed in the browser (rule of thumb, not measured) |
 | Fish activity | computed in the browser (model, not measured) |
+| Species sheets | reference species pages, FishBase/SeaLifeBase, IUCN, order 1154-88; photos from Wikimedia Commons (licence and author on every sheet) |
 
 Open-Meteo data is CC BY 4.0. Free, non-commercial, keyless.
 
@@ -103,6 +107,26 @@ treats peak flow as the hardest part of the cycle. The v1 tide term above
 (moving water = feeding) is therefore slated to be replaced by a slack-centred phase
 factor, with spring/neap and flood/ebb guidance. The design is in
 [`PLAN.md` §11](PLAN.md). Until it ships, the live numbers are the v1 model.
+
+### Fish guide
+
+`/species.html` is a separate page with 26 species and groups: common octopus,
+seabreams, sea basses, meagre, conger, moray, cuttlefish, mullets, turbot, sole,
+bluefish, leerfish, amberjack, barracuda, bonito, tuna, groupers, dentex,
+triggerfish, hake and spiny lobster. Each sheet gives:
+
+- the English, French, scientific and Darija names;
+- the minimum legal size (order no. 1154-88 as amended), protected/regulated
+  status, and the cautions that go with it;
+- a 12-month strip: best months, approximate spawning months, closures;
+- depth, coast, habitat, best conditions and how to approach the species;
+- a freely licensed photograph with author, licence and Commons link.
+
+The legal sizes come from the order; the biology is from the reference site,
+FishBase/SeaLifeBase and IUCN, not from measurements taken on the Moroccan coast.
+Spawning months vary between the Mediterranean, the Atlantic and the Sahara and
+are shown as indications. Photos are not hotlinked: they are downloaded under
+their CC/PD licences and attributed on each sheet.
 
 ## Development
 

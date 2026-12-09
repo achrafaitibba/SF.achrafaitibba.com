@@ -181,6 +181,44 @@ button {
   margin-left: 6px;
 }
 
+.brand-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-page {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.head-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.head-link:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.head-link.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
 .status {
   font-size: 12px;
   color: var(--muted);
@@ -1437,4 +1475,23 @@ table.hourly thead .unit {
 .kv.compact dt,
 .kv.compact dd {
   font-size: 12.5px;
+}
+
+/* ---------- narrow screens: keep the header and now-card inside the page ---------- */
+
+@media (max-width: 760px) {
+  .app:not(.species-app) .head-inner {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 8px;
+  }
+
+  .app:not(.species-app) .head-meta {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .now-body {
+    grid-template-columns: 1fr;
+  }
 }

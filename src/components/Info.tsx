@@ -152,8 +152,9 @@ export function Footer({ spot }: { spot: SpotConfig }) {
           is a computed index, not a measurement. Never dive alone.
         </p>
         <p className="small muted">
-          Updated {new Date().toLocaleString('en-GB', { hour12: false })} · forecasts refresh
-          roughly every 30 minutes.
+          <a href="/species.html">Fish guide — species, legal sizes and seasons</a> · Updated{' '}
+          {new Date().toLocaleString('en-GB', { hour12: false })} · forecasts refresh roughly
+          every 30 minutes.
         </p>
       </div>
     </footer>

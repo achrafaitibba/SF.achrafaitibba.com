@@ -1,0 +1,273 @@
+[
+  {
+    "id": "gilthead-seabream",
+    "english": "Gilthead Seabream",
+    "french": "Daurade royale",
+    "scientific": "Sparus aurata",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "دوراد",
+      "دورادة"
+    ],
+    "minSize": "15 cm fork length",
+    "minSizeCm": 15,
+    "legalNote": "Order no. 1154-88 as amended lists 15 cm fork length; below it, fishing, transport and sale are prohibited.",
+    "status": "Legal",
+    "depth": "0–30 m (to about 150 m)",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Sandy and muddy bottoms, seagrass beds and the surf zone, mostly above 30 m, often on the sand-weed edge. It also enters brackish lagoons.",
+    "season": "The warm months bring it inshore, but the reliable open-coast window is autumn and winter. Spawning runs October to December on passes and open shoreline.",
+    "bestMonths": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2
+    ],
+    "spawnMonths": [
+      10,
+      11,
+      12
+    ],
+    "closedMonths": [],
+    "conditions": "Bright midday sun over white sand is worst: it sees the diver first. Fish dawn, dusk or the calm after a blow, and slack water rather than a running tide.",
+    "approach": "Hunt the sign first: fresh sand craters, cropped seagrass, crushed shell. Stay flat and still at the edge and let it come along its own line; kicking towards a gilthead ends the encounter.",
+    "identification": "A deep, heavy-shouldered silver seabream with a sloping forehead and blunt snout. A gold bar between the eyes and a dark gill-cover blotch are decisive.",
+    "notes": "The 15 cm minimum is far below the 28–36 cm female maturity size, and big fish are the egg-producers after sex change. Take one and leave the large ones.",
+    "iucn": "Least Concern (global, 2009)",
+    "refs": [
+      "https://spearfishing.ma/en/species/daurade-royale",
+      "https://www.fishbase.se/summary/Sparus-aurata.html",
+      "https://www.iucnredlist.org/species/170253/1302459"
+    ]
+  },
+  {
+    "id": "black-seabream",
+    "english": "Black Seabream",
+    "french": "Dorade grise / Canthare",
+    "scientific": "Spondyliosoma cantharus",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "أناناز"
+    ],
+    "minSize": "No minimum listed",
+    "minSizeCm": null,
+    "legalNote": "Not listed in order no. 1154-88 or its amendments: Morocco sets no minimum size.",
+    "status": "No minimum listed",
+    "depth": "5–40 m (to about 300 m)",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Seagrass beds, rocky and sandy ground, mostly 5–40 m and deeper offshore, where it gathers in schools. It is gregarious, so a group is normal.",
+    "season": "Spring is the season: spawning fish come shallower and males guard egg patches on sand. Outside that window the schools scatter out of breath-hold range.",
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "spawnMonths": [
+      4,
+      5,
+      6
+    ],
+    "closedMonths": [],
+    "conditions": "Work sand-and-rock transitions on slack water or a gentle flood, early or late when fish are less boat-shy. A quiet drop at the edge of a school beats diving into the middle.",
+    "approach": "Look for the school over weed and sand margins; it is curious enough to hold if you stay low and still. Pick an outer fish and never chase a spooked school.",
+    "identification": "A slimmer, darker grey-blue seabream with faint gold lengthwise lines, a deeply forked tail and no gill-cover blotch. The snout is about as long as the eye is wide.",
+    "notes": "It has no Moroccan minimum, and published maturity is around 19.7 cm, so small fish are juveniles. Bigger fish are usually females after sex change, so leave the largest.",
+    "iucn": "Least Concern (global, 2009)",
+    "refs": [
+      "https://www.fishbase.se/summary/Spondyliosoma-cantharus.html",
+      "https://www.iucnredlist.org/species/170258/1303321",
+      "https://spearfishing.ma/en/sizes"
+    ]
+  },
+  {
+    "id": "common-dentex",
+    "english": "Common Dentex",
+    "french": "Denté commun",
+    "scientific": "Dentex dentex",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "دنتي",
+      "كوكروج"
+    ],
+    "minSize": "12 cm fork length",
+    "minSizeCm": 12,
+    "legalNote": "Order no. 1154-88 lists \"Dentex sp.\" at 12 cm fork length, a genus-level minimum covering smaller relatives.",
+    "status": "Legal",
+    "depth": "10–50 m (to about 200 m)",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Rock, boulder fields, rubble and reef edge, mostly 15–50 m. It patrols transitions where reef drops into sand or current pushes bait against rock.",
+    "season": "Spring to autumn it is most regular on coastal rock; Mediterranean fish spawn March to May, inshore. Winter fish are deeper and less predictable.",
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      3,
+      4,
+      5
+    ],
+    "closedMonths": [],
+    "conditions": "Dawn and dusk suit an active predator, and clear water with a little current over structure brings fish within range. Heavy surge pushes it off shallow ground.",
+    "approach": "Set up just off the structure and be ready before it arrives: the pass is one flat arc, holds a moment, and never repeats. Stay low against rock; hanging in midwater ends the chance.",
+    "identification": "A flat-sided silver seabream with a steep forehead, heavy tail wrist and four to six developed canines. At distance, silver flash and dark-edged tail show.",
+    "notes": "The 12 cm genus minimum protects smaller relatives, not this fish, which matures near 34–35 cm and never changes sex. Mediterranean stocks are Vulnerable; take one and let the mark rest.",
+    "iucn": "Vulnerable (global, 2009)",
+    "refs": [
+      "https://spearfishing.ma/en/species/dente",
+      "https://www.fishbase.se/summary/Dentex-dentex.html",
+      "https://www.iucnredlist.org/species/170245/1300534"
+    ]
+  },
+  {
+    "id": "grey-triggerfish",
+    "english": "Grey Triggerfish",
+    "french": "Baliste commun",
+    "scientific": "Balistes capriscus",
+    "family": "Balistidae — triggerfishes",
+    "localNames": [
+      "الفار",
+      "باليست",
+      "الذيب"
+    ],
+    "minSize": "No minimum listed",
+    "minSizeCm": null,
+    "legalNote": "Not listed in order no. 1154-88 or its amendments, so Morocco sets no minimum size.",
+    "status": "No minimum listed",
+    "depth": "5–30 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Bays, harbours, lagoon mouths and seaward reef, usually 5–30 m over mixed rock, weed and sand. Adults are mostly solitary, grazing on hard-shelled invertebrates.",
+    "season": "A warm-water fish: summer and early autumn are when it is commonest inshore; winter sightings thin out. It nests in summer on sand the male guards.",
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "spawnMonths": [
+      6,
+      7,
+      8
+    ],
+    "closedMonths": [],
+    "conditions": "Hunt warm shallow ground on a rising tide or slack, when they work weed and rubble margins. Calm, clear water and a slow bottom approach work best; a running tide makes them skittish.",
+    "approach": "Follow the sand-rock margin and look for the blunt head and the fin flick that warns it will bolt. It can hold ground and bite, so shoot from above and control the head.",
+    "identification": "A deep, compressed fish with a small mouth, plate-like scales, three faint dark bars and small blue spots above. Its first dorsal carries two locking spines.",
+    "notes": "With no Moroccan minimum, the only brake is maturity at about 17 cm. It has strong jaws and a tough hide, and ciguatera has been reported, so handle it with care.",
+    "iucn": "Vulnerable (global, 2011)",
+    "refs": [
+      "https://www.fishbase.se/summary/Balistes-capriscus.html",
+      "https://www.iucnredlist.org/species/193736/97662794",
+      "https://en.wikipedia.org/wiki/Grey_triggerfish"
+    ]
+  },
+  {
+    "id": "european-hake",
+    "english": "European Hake",
+    "french": "Merlu commun",
+    "scientific": "Merluccius merluccius",
+    "family": "Merlucciidae — hakes",
+    "localNames": [
+      "ميرلا",
+      "نازلي"
+    ],
+    "minSize": "20 cm total length",
+    "minSizeCm": 20,
+    "legalNote": "Order no. 1154-88 lists 20 cm total length; it is a commercial size, far below maturity.",
+    "status": "Legal",
+    "depth": "50–300 m (mostly 70–400 m)",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "A deep, soft-bottom fish of the shelf slope, mostly 50–300 m, close to mud by day and higher at night. Not a typical target: only deep drops reach it.",
+    "season": "Winter and early spring are the best chance, when spawning fish move shallower on the outer slope. Otherwise it stays deep and out of reach.",
+    "bestMonths": [
+      1,
+      2,
+      3,
+      11,
+      12
+    ],
+    "spawnMonths": [
+      1,
+      2,
+      3
+    ],
+    "closedMonths": [],
+    "conditions": "Deep, cold, often murky water with little surge: plan for current, poor light and a long ascent. Winter weather and deep-water safety decide if a dive is sensible.",
+    "approach": "Treat a hake as a bonus on a deep drop, not a target; shoot only if you can land and surface it safely. Adults rise at night, so first light over sand at the base of a slope is the realistic chance.",
+    "identification": "An elongated silver-grey cod-like fish with a black mouth and notched second dorsal and anal. The tail is unforked.",
+    "notes": "The 20 cm minimum is far below the 42 cm maturity size, and Mediterranean stocks are overfished. Deep hunting carries decompression and entanglement risk, so it is not worth pushing limits.",
+    "iucn": "Least Concern (global, 2015)",
+    "refs": [
+      "https://www.fishbase.se/summary/Merluccius-merluccius.html",
+      "https://www.iucnredlist.org/species/198562/84946555",
+      "https://spearfishing.ma/en/sizes"
+    ]
+  },
+  {
+    "id": "european-spiny-lobster",
+    "english": "European Spiny Lobster",
+    "french": "Langouste rouge",
+    "scientific": "Palinurus elephas",
+    "family": "Palinuridae — spiny lobsters",
+    "localNames": [
+      "لانكوست",
+      "جراد البحر"
+    ],
+    "minSize": "17 cm (eye to base of tail)",
+    "minSizeCm": 17,
+    "legalNote": "Order no. 1154-88 lists 17 cm from eye to base of tail; berried females are never taken and taking is by hand only.",
+    "status": "Regulated",
+    "depth": "5–40 m (to about 70 m)",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Cracks, overhangs and deep holes in exposed rock, usually 5–40 m, often with several animals together. It hides by day and feeds at night on molluscs, urchins and carrion.",
+    "season": "Autumn and winter are the classic months, but many females then carry eggs, so check every one. Egg-bearers are protected at any size and season.",
+    "bestMonths": [
+      9,
+      10,
+      11,
+      12,
+      1
+    ],
+    "spawnMonths": [
+      8,
+      9,
+      10
+    ],
+    "closedMonths": [],
+    "conditions": "Work deep rock on slack water or a gentle current, when antennae show and you can hover without surge. A torch helps you see into the crack; go by day, with a buddy and a firm plan.",
+    "approach": "Find it by the antennae, never the body: the animal stays at the back of the crack. Gloved hand only, grip across the carapace and pull straight out; turn every one over and put berried females back.",
+    "identification": "A reddish-brown clawless lobster with a spiny carapace, two long thick antennae and pale tail spots. The legs are banded.",
+    "notes": "The 17 cm minimum is measured to the base of the tail, not the tip, and sits below the 23–25 cm female maturity length. Moroccan closures are unpublished, so confirm locally.",
+    "iucn": "Vulnerable (global, 2013)",
+    "refs": [
+      "https://spearfishing.ma/en/species/langouste-rouge",
+      "https://www.sealifebase.se/summary/Palinurus-elephas.html",
+      "https://www.iucnredlist.org/species/169975/1281221"
+    ]
+  }
+]
