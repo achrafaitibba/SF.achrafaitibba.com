@@ -120,11 +120,6 @@ export default function App() {
   const selectDay = (next: string) => {
     setDate(next);
     writeParam('day', next);
-    try {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch {
-      /* ignore */
-    }
   };
 
   const selectSpot = (slug: string) => {
@@ -200,6 +195,8 @@ export default function App() {
 
         {status === 'ready' && conditions && (
           <>
+            <NowCard conditions={conditions} spot={spot} />
+
             <div className="day-nav" role="tablist" aria-label="Choose a day">
               {conditions.days.map((d) => (
                 <button
@@ -214,8 +211,6 @@ export default function App() {
                 </button>
               ))}
             </div>
-
-            <NowCard conditions={conditions} spot={spot} />
 
             <WeekCards
               conditions={conditions}
