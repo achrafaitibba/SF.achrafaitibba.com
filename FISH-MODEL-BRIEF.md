@@ -158,7 +158,7 @@ tide phase with the Gibraltar current.
   common pandora, red porgy, common dentex, dusky and goldblotch groupers, grey
   triggerfish, common octopus, spiny lobster, moray, conger.
 - **Surf/ambush:** European seabass, spotted seabass, meagre, brown meagre,
-  bluefish, leerfish, barracuda.
+  shi drum, bluefish, leerfish, barracuda.
 - **Pelagic:** greater amberjack, Atlantic bonito, tuna (bluefin/yellowfin/bigeye).
 - **Flatfish:** turbot, common sole.
 - **Cephalopods:** common cuttlefish, common octopus.

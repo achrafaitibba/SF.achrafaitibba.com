@@ -648,5 +648,31 @@
       "sourceUrl": "https://www.inaturalist.org/observations/294541504",
       "width": 500
     }
+  ],
+  "shi-drum": [
+    {
+      "photo": "/fish/shi-drum.jpg",
+      "author": "Yakup Erdem",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Umbrina_cirrosa.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/shi-drum-2.jpg",
+      "author": "Etrusko25",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Umbrina_cirrosa_Italy_02.jpg",
+      "width": 640
+    },
+    {
+      "photo": "/fish/shi-drum-3.jpg",
+      "author": "Julien Renoult",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/180908840",
+      "width": 500
+    }
   ]
 }

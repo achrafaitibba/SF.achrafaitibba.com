@@ -379,6 +379,12 @@ const NAME_GUIDE: {
     note: 'Regional usage varies: some ports use chama for the pandora and some for the porgy.',
   },
   {
+    names: 'المعزة · معزة',
+    target: 'Shi drum',
+    slug: 'shi-drum',
+    note: 'Chevrette in French. Not the brown meagre (القرب) and not the meagre (كوربين): it has a small barbel under the chin.',
+  },
+  {
     names: 'راية',
     target: 'Rays (Mobula, Myliobatis and others)',
     note: 'Not a spearfishing target; several species are protected. Identify and release.',

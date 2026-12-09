@@ -144,5 +144,51 @@
       "https://spearfishing.ma/en/sizes",
       "https://www.iucnredlist.org/search?query=Pagellus%20erythrinus"
     ]
+  },
+  {
+    "id": "shi-drum",
+    "english": "Shi Drum",
+    "french": "Ombrine côtière (chevrette)",
+    "scientific": "Umbrina cirrosa",
+    "family": "Sciaenidae — drums",
+    "localNames": [
+      "المعزة",
+      "معزة"
+    ],
+    "minSize": "No minimum in order 1154-88",
+    "minSizeCm": null,
+    "legalNote": "Not in order 1154-88; first maturity is around 35 cm total length. IUCN Vulnerable (A2b): the gap in the table is not permission.",
+    "status": "No minimum listed",
+    "depth": "0–50 m, to 100 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Sand, gravel and rock edges in coastal waters, surf beaches and estuary mouths; juveniles enter estuaries. It grubs the bottom for invertebrates with the small barbel under its chin.",
+    "season": "Spring to autumn, best in late spring and early autumn on sand near rock; fish move inshore in summer. Spawning runs from spring into summer.",
+    "bestMonths": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "closedMonths": [],
+    "conditions": "Sand and gravel edges at dawn or dusk, in gentle surf or at slack, 5–30 m. A 90–100 cm gun; the fish is wary and often in a loose group.",
+    "approach": "Work the sand edge and surf line, looking for the wavy gold lines and the very black gill membrane. Let the group settle and take one; do not chase a fish that has turned away.",
+    "identification": "Silver-grey with oblique wavy golden lines along the flank, a very black opercular membrane, a small barbel under the chin and a slightly concave tail.",
+    "notes": "Not the brown meagre (القرب), which is dark bronze, lives in caves and has no barbel; not the meagre (كوربين), which is much larger. IUCN Vulnerable: leave the big ones.",
+    "iucn": "Vulnerable (A2b)",
+    "refs": [
+      "https://www.fishbase.se/summary/Umbrina-cirrosa.html",
+      "http://moroccanseafood.mpm.gov.ma/en/diversity/white-fish",
+      "https://www.iucnredlist.org/search?query=Umbrina%20cirrosa"
+    ]
   }
 ]
