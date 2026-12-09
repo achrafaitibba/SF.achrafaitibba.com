@@ -132,7 +132,7 @@ The app now separates **fish activity** (a biological index) from **huntability*
 The day rating itself is unchanged: still the worst sea-state class between 5 am
 and 9 pm, so parity with the reference site is preserved.
 
-### Fish guide### Fish guide
+### Fish guide
 
 `/species.html` is a separate page with 29 species and groups: common octopus,
 seabreams (white, gilthead, black, zebra, pandora, red porgy), sea basses,
