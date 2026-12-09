@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SpeciesEntry } from '../types-species';
 import { COASTS, FAMILIES, MONTHS, MONTHS_LONG, SPECIES, statusClass } from '../data/species';
 
@@ -87,6 +87,7 @@ function hostOf(url: string): string {
 }
 
 function SpeciesCard({ species, onOpen }: { species: SpeciesEntry; onOpen: (id: string) => void }) {
+  const photo = species.photos[0];
   return (
     <button
       type="button"
@@ -95,9 +96,9 @@ function SpeciesCard({ species, onOpen }: { species: SpeciesEntry; onOpen: (id: 
       aria-haspopup="dialog"
     >
       <span className="species-photo">
-        {species.photo ? (
+        {photo ? (
           <img
-            src={species.photo.photo}
+            src={photo.photo}
             alt={`${species.english} (${species.scientific})`}
             loading="lazy"
             width={960}
@@ -151,6 +152,11 @@ function SpeciesModal({
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [species.id]);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -166,7 +172,8 @@ function SpeciesModal({
     };
   }, [onClose]);
 
-  const photo = species.photo;
+  const photos = species.photos;
+  const photo = photos[photoIndex] ?? photos[0] ?? null;
 
   return (
     <div className="species-modal-backdrop" onMouseDown={onClose}>
@@ -190,13 +197,34 @@ function SpeciesModal({
         <div className="species-modal-head">
           <div className="species-modal-photo">
             {photo ? (
-              <img src={photo.photo} alt={`${species.english} (${species.scientific})`} />
+              <img
+                src={photo.photo}
+                alt={`${species.english} (${species.scientific}) — photo ${photoIndex + 1} of ${photos.length}`}
+              />
             ) : (
               <span className="species-photo-empty">No photo</span>
             )}
+
+            {photos.length > 1 && (
+              <div className="species-thumbs" role="group" aria-label="Photos of this species">
+                {photos.map((p, i) => (
+                  <button
+                    key={p.photo}
+                    type="button"
+                    className={`species-thumb ${i === photoIndex ? 'is-active' : ''}`}
+                    onClick={() => setPhotoIndex(i)}
+                    aria-label={`Show photo ${i + 1} of ${photos.length}`}
+                    aria-pressed={i === photoIndex}
+                  >
+                    <img src={p.photo} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
+
             {photo && (
               <p className="photo-credit">
-                Photo:{' '}
+                Photo {photoIndex + 1} of {photos.length}:{' '}
                 <a href={photo.sourceUrl} target="_blank" rel="noreferrer noopener">
                   {photo.author}
                 </a>{' '}
@@ -308,6 +336,60 @@ function SpeciesModal({
   );
 }
 
+const NAME_GUIDE: {
+  names: string;
+  target: string;
+  slug?: string;
+  note?: string;
+}[] = [
+  {
+    names: 'الديب · الذيب',
+    target: 'Grey triggerfish',
+    slug: 'grey-triggerfish',
+    note: 'The “wolf” name belongs to the triggerfish, not the seabass or the bluefish.',
+  },
+  {
+    names: 'باديخو · باديشة · لاباديش',
+    target: 'Goldblotch grouper',
+    slug: 'goldblotch-grouper',
+    note: 'Badiho is the Darija name; badèche is the French name used by divers.',
+  },
+  {
+    names: 'اولاح · اولح · اولاغ',
+    target: 'Leerfish',
+    slug: 'leerfish',
+    note: 'Also liche and balomette; the fast silver runner of the surf.',
+  },
+  {
+    names: 'بولبرادع · بوبرادع · العسكري',
+    target: 'Zebra seabream',
+    slug: 'zebra-seabream',
+    note: 'The broad-striped sar of deep walls, not the white seabream.',
+  },
+  {
+    names: 'باجو · باجو أحمر',
+    target: 'Common pandora',
+    slug: 'common-pandora',
+    note: 'The slim red pageot of sand and seagrass edges.',
+  },
+  {
+    names: 'باجو روايال · شامة · الفريدي',
+    target: 'Red porgy',
+    slug: 'red-porgy',
+    note: 'Regional usage varies: some ports use chama for the pandora and some for the porgy.',
+  },
+  {
+    names: 'راية',
+    target: 'Rays (Mobula, Myliobatis and others)',
+    note: 'Not a spearfishing target; several species are protected. Identify and release.',
+  },
+  {
+    names: 'تريسينتي',
+    target: 'Electric ray (Torpedo spp.)',
+    note: 'Not a target, and it can give a serious shock. Leave it alone.',
+  },
+];
+
 export function SpeciesPage() {
   const [query, setQuery] = useState('');
   const [coast, setCoast] = useState<'All' | 'Atlantic' | 'Mediterranean'>('All');
@@ -325,10 +407,10 @@ export function SpeciesPage() {
     writeSpeciesParam(id);
   };
 
-  const close = () => {
+  const close = useCallback(() => {
     setSelectedId(null);
     writeSpeciesParam(null);
-  };
+  }, []);
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim());
@@ -385,7 +467,7 @@ export function SpeciesPage() {
 
       <main className="wrap species-main">
         <section className="species-hero">
-          <p className="eyebrow">Morocco · 26 species and groups</p>
+          <p className="eyebrow">Morocco · {SPECIES.length} species and groups</p>
           <h1>The fish of the Moroccan coast</h1>
           <p className="species-lede">
             What you may meet between the Strait and Dakhla: the names used on the quay and in
@@ -394,7 +476,7 @@ export function SpeciesPage() {
           </p>
           <div className="species-stats">
             <div>
-              <strong>26</strong>
+              <strong>{SPECIES.length}</strong>
               <span>species and groups</span>
             </div>
             <div>
@@ -524,6 +606,38 @@ export function SpeciesPage() {
                 measurements. Log your own water — it is the only data that knows your spot.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="species-names-guide" aria-labelledby="names-title">
+          <div className="section-head">
+            <div>
+              <h2 id="names-title">Darija names, and where they belong</h2>
+              <p className="muted">
+                The names that cause the most confusion, with the species they actually
+                describe. Usage changes from port to port — if your coast says it
+                differently, that belongs in the sheet.
+              </p>
+            </div>
+          </div>
+          <div className="name-grid">
+            {NAME_GUIDE.map((row) => (
+              <div className="name-row" key={row.names}>
+                <p className="name-ar" lang="ar" dir="rtl">
+                  {row.names}
+                </p>
+                <p className="name-target">
+                  {row.slug ? (
+                    <button type="button" onClick={() => open(row.slug!)}>
+                      {row.target}
+                    </button>
+                  ) : (
+                    <span>{row.target}</span>
+                  )}
+                  {row.note && <span className="name-note">{row.note}</span>}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       </main>

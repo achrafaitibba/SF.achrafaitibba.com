@@ -16,9 +16,9 @@ Live: <https://SF.achrafaitibba.com>
   1–5 fish-activity index per hour with the day's mean.
 - A “when to get in” window around daylight slack water, with spring/neap,
   flood/ebb and a short clarity note.
-- A fish guide at `/species.html`: 26 species and groups with photo, English,
-  French, scientific and Darija names, legal minimum, depth, habitat, a
-  12-month season and how to hunt each one.
+- A fish guide at `/species.html`: 29 species and groups with 2–3 photos each,
+  English, French, scientific and Darija names, legal minimum, depth, habitat,
+  a 12-month season and how to hunt each one.
 - Sunrise, first light, sunset, daylight, moon phase and air temperature.
 - An estimated visibility range (clearly marked as an estimate).
 - A location picker grouped by coast (Mediterranean, North Atlantic, Central
@@ -134,23 +134,29 @@ and 9 pm, so parity with the reference site is preserved.
 
 ### Fish guide### Fish guide
 
-`/species.html` is a separate page with 26 species and groups: common octopus,
-seabreams, sea basses, meagre, conger, moray, cuttlefish, mullets, turbot, sole,
-bluefish, leerfish, amberjack, barracuda, bonito, tuna, groupers, dentex,
-triggerfish, hake and spiny lobster. Each sheet gives:
+`/species.html` is a separate page with 29 species and groups: common octopus,
+seabreams (white, gilthead, black, zebra, pandora, red porgy), sea basses,
+meagre, conger, moray, cuttlefish, mullets, turbot, sole, bluefish, leerfish,
+amberjack, barracuda, bonito, tuna, groupers, dentex, triggerfish, hake and spiny
+lobster. Each sheet gives:
 
 - the English, French, scientific and Darija names;
 - the minimum legal size (order no. 1154-88 as amended), protected/regulated
   status, and the cautions that go with it;
 - a 12-month strip: best months, approximate spawning months, closures;
 - depth, coast, habitat, best conditions and how to approach the species;
-- a freely licensed photograph with author, licence and Commons link.
+- 2–3 freely licensed photographs where available, with author, licence and
+  source link, so the colours can be checked against a fresh fish as well as an
+  underwater one.
 
 The legal sizes come from the order; the biology is from the reference site,
 FishBase/SeaLifeBase and IUCN, not from measurements taken on the Moroccan coast.
 Spawning months vary between the Mediterranean, the Atlantic and the Sahara and
 are shown as indications. Photos are not hotlinked: they are downloaded under
-their CC/PD licences and attributed on each sheet.
+their CC/PD licences and attributed on each sheet. A Darija-name glossary at the
+bottom maps regional names — including the wolf name (الديب), badiho, aoulah,
+boulbrad3, bajo, chama and the rays — to the right species or explains why they
+are not targets.
 
 ## Development
 

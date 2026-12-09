@@ -5,17 +5,33 @@
     "french": "Sériole couronnée",
     "scientific": "Seriola dumerili",
     "family": "Carangidae — jacks",
-    "localNames": ["السريولة", "سيريا"],
+    "localNames": [
+      "السريولة",
+      "سيريا"
+    ],
     "minSize": "No minimum in order 1154-88",
     "minSizeCm": null,
     "legalNote": "Absent from order 1154-88, so no minimum size was found; a gap in the text, not permission. Confirm local rules and keep only what you will eat.",
     "status": "No minimum listed",
     "depth": "Blue water, 0–40 m over pinnacles and walls; big fish deeper",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Open-water jack of offshore rocks, seamounts and current-swept walls, usually above the structure. It follows sardine and mackerel, and juveniles shelter under floating objects.",
     "season": "Late spring to autumn, when warm water and bait bring it to exposed points; Atlantic fish linger longer in the south. Mediterranean spawning is May–July offshore.",
-    "bestMonths": [6, 7, 8, 9, 10],
-    "spawnMonths": [5, 6, 7],
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      5,
+      6,
+      7
+    ],
     "closedMonths": [],
     "conditions": "Clear blue water, current along a wall or point, an early start, and a float with plenty of line. Work midwater.",
     "approach": "Hang still at mid-depth and let it circle, drawing it in with a flasher or slight movement. Shoot broadside, high behind the gills, and let the float absorb the run.",
@@ -33,17 +49,33 @@
     "french": "Bécune / Barracuda",
     "scientific": "Sphyraena sphyraena / Sphyraena viridensis",
     "family": "Sphyraenidae — barracudas",
-    "localNames": ["بركودة", "باراكودا"],
+    "localNames": [
+      "بركودة",
+      "باراكودا"
+    ],
     "minSize": "No minimum in order 1154-88",
     "minSizeCm": null,
     "legalNote": "Not in order 1154-88, so no legal minimum was found; records rarely separate them. Verify locally.",
     "status": "No minimum listed",
     "depth": "Surface to 100 m, mostly the top 30 m",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Midwater fish of rocky points, walls and pinnacles, schooling over favoured rocks by day and hunting at dusk. It likes clear warm water and visits the Mediterranean in summer.",
     "season": "Mediterranean fish arrive with the warmth and stay into autumn; Atlantic fish appear in warm years north to Agadir. Spawning runs May–August offshore.",
-    "bestMonths": [6, 7, 8, 9],
-    "spawnMonths": [5, 6, 7, 8],
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "spawnMonths": [
+      5,
+      6,
+      7,
+      8
+    ],
     "closedMonths": [],
     "conditions": "Calm, clear water over a point where a school holds, at first light or late afternoon. Watch the current edge, which repositions fish.",
     "approach": "Hang still at midwater and let the school drift onto you, then shoot a near-edge fish behind the head. Solitary fish follow and need a deeper wait; hold the catch by the tail.",
@@ -62,17 +94,34 @@
     "french": "Bonite à dos rayé",
     "scientific": "Sarda sarda",
     "family": "Scombridae — mackerels and tunas",
-    "localNames": ["بونيتو", "طون صغير", "بونيت"],
+    "localNames": [
+      "بونيتو",
+      "طون صغير",
+      "بونيت"
+    ],
     "minSize": "No minimum in order 1154-88",
     "minSizeCm": null,
     "legalNote": "No minimum in order 1154-88; the reported bag limit of five fish a day still applies. Verify locally.",
     "status": "No minimum listed",
     "depth": "Surface to about 30 m, occasionally far deeper",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Fast coastal tuna of open water off points and bay mouths, following sardine and anchovy near the surface. It never stops moving and reaches the shore only when bait and current align.",
     "season": "Two runs matter: spring along Mediterranean points, autumn on the Atlantic coast, with fish lingering longer in the south. Spawning is late spring to midsummer.",
-    "bestMonths": [5, 6, 9, 10, 11],
-    "spawnMonths": [5, 6, 7],
+    "bestMonths": [
+      5,
+      6,
+      9,
+      10,
+      11
+    ],
+    "spawnMonths": [
+      5,
+      6,
+      7
+    ],
     "closedMonths": [],
     "conditions": "Blue, moving water off a point or current edge, with birds marking the school. Be in the water and loaded before it arrives.",
     "approach": "Ambush at the school's travelling depth and stay still; a flasher helps before the fish appear, not during the pass. Lead ahead of the gill plate, then bleed and ice at once.",
@@ -90,17 +139,34 @@
     "french": "Thon",
     "scientific": "Thunnus thynnus / T. albacares / T. obesus",
     "family": "Scombridae — mackerels and tunas",
-    "localNames": ["طون", "التونة", "التون"],
+    "localNames": [
+      "طون",
+      "التونة",
+      "التون"
+    ],
     "minSize": "Bluefin 6.5 kg; yellowfin 3.2 kg; bigeye 3.2 kg",
     "minSizeCm": null,
     "legalNote": "Managed by weight, not length: reference minima are bluefin 6.5 kg, yellowfin 3.2 kg and bigeye 3.2 kg, though ICCAT bluefin limits are larger. Bluefin is quota-regulated and must never be spearfished; verify current rules with the delegation.",
     "status": "Regulated",
     "depth": "Blue water, 0–40 m and beyond; open ocean",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Open-ocean predators of current edges, seamounts and fronts, usually far offshore. Bluefin cross the Strait of Gibraltar in spring; yellowfin and bigeye stay in warmer Atlantic water.",
     "season": "Bluefin pass in spring and early summer towards Mediterranean spawning grounds, the best chance for divers. Yellowfin and bigeye are summer-autumn fish.",
-    "bestMonths": [5, 6, 7, 8, 9, 10],
-    "spawnMonths": [6, 7],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      6,
+      7
+    ],
     "closedMonths": [],
     "conditions": "Settled blue water, strong current and visible bait, usually well offshore; a boat and heavy float gear are essential. Not a shore-dive fish.",
     "approach": "Treat bluefin as untouchable: protected from recreational take and heavily policed. If a legal yellowfin or bigeye appears, use a blue-water float and take only a modest fish.",
@@ -119,18 +185,35 @@
     "french": "Mérou brun",
     "scientific": "Epinephelus marginatus",
     "family": "Serranidae — groupers",
-    "localNames": ["ميرو", "الهامور", "ميرو كحل"],
+    "localNames": [
+      "ميرو",
+      "الهامور",
+      "ميرو كحل"
+    ],
     "minSize": "Protected — do not take",
     "minSizeCm": null,
     "legalNote": "Order 1154-88 sets no minimum size, and the reported July–August closure could not be confirmed in a text. IUCN Vulnerable: do not take one.",
     "status": "Protected",
     "depth": "Caves, ledges and boulder ground, 5–40 m",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Territorial fish of holes, arches and boulder fields on rocky coasts, sitting at a shelter mouth or just off the rock. Large fish hold the best holes for years.",
     "season": "Most active on the rock in summer, with spawning aggregations forming June–August. A July–August closure is reported, exactly when it is most vulnerable.",
-    "bestMonths": [6, 9],
-    "spawnMonths": [6, 7, 8],
-    "closedMonths": [7, 8],
+    "bestMonths": [
+      6,
+      9
+    ],
+    "spawnMonths": [
+      6,
+      7,
+      8
+    ],
+    "closedMonths": [
+      7,
+      8
+    ],
     "conditions": "Warm, clear water over rocky ground with caves and ledges at 5–40 m. Look into holes with a torch and stay off the bottom.",
     "approach": "No hunting approach is recommended. Curious, unafraid and slow to mature, one shot can remove a territory's only male; photograph it and move on.",
     "identification": "Heavy, thick-set grouper with a huge head, rounded tail and dark brown body mottled with pale blotches. It faces divers instead of leaving.",
@@ -147,17 +230,32 @@
     "french": "Badèche",
     "scientific": "Epinephelus costae",
     "family": "Serranidae — groupers",
-    "localNames": ["لاباديش", "باديشة"],
+    "localNames": [
+      "لاباديش",
+      "باديشة",
+      "باديخو"
+    ],
     "minSize": "No minimum in order 1154-88",
     "minSizeCm": null,
     "legalNote": "No minimum size in order 1154-88, and Data Deficient is not safe. Take only a middling fish, never the largest; confirm local rules.",
     "status": "No minimum listed",
     "depth": "Walls, boulder slopes and reef edges, mostly 15–50 m",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Slimmer, more mobile grouper of deep walls, boulder slopes and reef edges, using holes but often in open water. It patrols a stretch of rock, usually in twos or threes.",
     "season": "A summer fish, most active on the rock June–August when it spawns. Present year-round, but warm months give the most encounters.",
-    "bestMonths": [6, 7, 8],
-    "spawnMonths": [6, 7, 8],
+    "bestMonths": [
+      6,
+      7,
+      8
+    ],
+    "spawnMonths": [
+      6,
+      7,
+      8
+    ],
     "closedMonths": [],
     "conditions": "Clear water on a deep wall or boulder slope with current along the rock. A still diver gets approached; a moving one does not.",
     "approach": "Wait motionless at the edge of a wall and let it circle, taking the shot on the second or third pass. Aim for head or shoulder, away from holes.",

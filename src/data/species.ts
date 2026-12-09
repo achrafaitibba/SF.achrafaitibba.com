@@ -3,6 +3,7 @@ import speciesA from './species-a.json';
 import speciesB from './species-b.json';
 import speciesC from './species-c.json';
 import speciesD from './species-d.json';
+import speciesE from './species-e.json';
 import photoData from './species-photos.json';
 
 const RAW = [
@@ -10,9 +11,10 @@ const RAW = [
   ...(speciesB as Species[]),
   ...(speciesC as Species[]),
   ...(speciesD as Species[]),
+  ...(speciesE as Species[]),
 ];
 
-const PHOTOS = photoData as Record<string, SpeciesPhoto>;
+const PHOTOS = photoData as Record<string, SpeciesPhoto[]>;
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTHS_LONG = [
@@ -34,7 +36,7 @@ export const MONTHS_LONG = [
 export const SPECIES: SpeciesEntry[] = RAW.map((s) => ({
   ...s,
   familyGroup: s.family.split('—')[0].trim(),
-  photo: PHOTOS[s.id] ?? null,
+  photos: PHOTOS[s.id] ?? [],
 })).sort((a, b) => a.english.localeCompare(b.english));
 
 export const FAMILIES = [...new Set(SPECIES.map((s) => s.family))].sort((a, b) =>

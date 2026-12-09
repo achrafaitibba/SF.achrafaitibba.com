@@ -1,0 +1,148 @@
+[
+  {
+    "id": "zebra-seabream",
+    "english": "Zebra Seabream",
+    "french": "Sar tambour",
+    "scientific": "Diplodus cervinus",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "بولبرادع",
+      "بوبرادع",
+      "العسكري",
+      "الشرغو المخطط"
+    ],
+    "minSize": "14 cm fork length",
+    "minSizeCm": 14,
+    "legalNote": "Order 1154-88 as amended sets 14 cm fork length; females mature around 30 cm at five to six years, so a legal fish is immature.",
+    "status": "Legal",
+    "depth": "10–40 m, to 80 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Deep rock walls, boulder fields and stone patches from 15 m down, with holes and overhangs. It is more solitary and sedentary than the other sars, and a big fish keeps the same stretch of wall for years.",
+    "season": "Worth targeting all year on deep rock, best in spring and autumn when fish hold on the walls; the southern Atlantic gives the largest fish. Spawning runs from late winter to spring.",
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11
+    ],
+    "spawnMonths": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "closedMonths": [],
+    "conditions": "A long, silent ambush on a deep wall at the edge of visibility, at slack or with little surge, 15–40 m. Use a 90–100 cm gun: ranges are longer than in the white water and the fish is heavy.",
+    "approach": "Descend slowly and settle without a fin kick, facing the base of the wall. Expect it late in the wait, not early. Do not follow a fish into a hole.",
+    "identification": "Deep, heavy-shouldered seabream with four or five broad dark bands on a pale flank and a blunt head; the bands are about as wide as the pale gaps.",
+    "notes": "Slow-growing and late-maturing: a large zebra is old, and a wall fished hard stays empty for years. Take one, leave the pair.",
+    "iucn": "Least Concern",
+    "refs": [
+      "https://spearfishing.ma/en/species/sar-tambour",
+      "https://www.fishbase.se/summary/Diplodus-cervinus.html",
+      "https://www.iucnredlist.org/search?query=Diplodus%20cervinus"
+    ]
+  },
+  {
+    "id": "red-porgy",
+    "english": "Red Porgy",
+    "french": "Pagre commun",
+    "scientific": "Pagrus pagrus",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "الفريدي",
+      "باجو روايال",
+      "شامة"
+    ],
+    "minSize": "14 cm fork length",
+    "minSizeCm": 14,
+    "legalNote": "Order 1154-88 as amended sets 14 cm fork length; first maturity is around 24–30 cm, so a legal fish is immature. The big fish are males.",
+    "status": "Legal",
+    "depth": "15–80 m, occasionally 250 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Mixed ground where rock breaks into sand, gravel slopes and the sandy fringe at the base of walls. Adults are usually deeper than 15 m; juveniles use shallow seagrass and sand.",
+    "season": "Spring to autumn on mixed ground, most reliable on the central and southern Atlantic. Big fish are solitary and deeper in summer.",
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11
+    ],
+    "spawnMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "closedMonths": [],
+    "conditions": "A deep ambush at the sand edge, at slack or gentle current, 15–40 m. Use a 90–100 cm gun; the fish circles wide before it commits.",
+    "approach": "Lie flat against rock at the sand fringe and stay still through two passes; take the third. Work the transition, not the reef.",
+    "identification": "Deep-bodied pink to red-silver seabream with a rounded forehead, small pale blue spots on the upper flank and white tips on the forked tail. No gold brow and no gill-cover blotch.",
+    "notes": "Female first, male later: the big fish are the males. Leave the largest and take a middle one; the legal minimum is far below maturity.",
+    "iucn": "Least Concern",
+    "refs": [
+      "https://spearfishing.ma/en/species/pagre",
+      "https://www.fishbase.se/summary/Pagrus-pagrus.html",
+      "https://www.iucnredlist.org/search?query=Pagrus%20pagrus"
+    ]
+  },
+  {
+    "id": "common-pandora",
+    "english": "Common Pandora",
+    "french": "Pageot commun",
+    "scientific": "Pagellus erythrinus",
+    "family": "Sparidae — seabreams",
+    "localNames": [
+      "باجو",
+      "باجو أحمر"
+    ],
+    "minSize": "14 cm fork length",
+    "minSizeCm": 14,
+    "legalNote": "Order 1154-88 sets 14 cm fork length. Maturity is around 15–18 cm in Mediterranean studies, so the legal minimum is close to first spawning.",
+    "status": "Legal",
+    "depth": "5–50 m, to 100 m",
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
+    "habitat": "Sandy and muddy ground, seagrass edges and rubble in bays and along the open coast, often in loose groups. Small fish are shallow; adults move deeper in summer.",
+    "season": "Spring to autumn, best in late spring and early autumn on sandy ground. Winter fish are deeper and harder to find.",
+    "bestMonths": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "closedMonths": [],
+    "conditions": "Sandy or mixed ground at dawn and dusk, on slack or gentle current, 5–30 m. A small fish: 75–90 cm gun, a quiet approach and a quick shot.",
+    "approach": "Work the sand edge and seagrass fringe in short, quiet moves; let the group settle, then pick a single fish. Broken or slightly murky water makes the approach easier.",
+    "identification": "Slim red-pink seabream with a pointed snout, a straighter forehead than the red porgy and a small dark spot at the upper pectoral base. Usually in loose groups.",
+    "notes": "A legal 14 cm fish may only just have spawned; take a middle-sized fish. Common in markets, but not a big-fish target.",
+    "iucn": "Least Concern",
+    "refs": [
+      "https://www.fishbase.se/summary/Pagellus-erythrinus.html",
+      "https://spearfishing.ma/en/sizes",
+      "https://www.iucnredlist.org/search?query=Pagellus%20erythrinus"
+    ]
+  }
+]

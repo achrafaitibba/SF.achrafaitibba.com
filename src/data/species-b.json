@@ -5,17 +5,35 @@
     "french": "Murène de Méditerranée",
     "scientific": "Muraena helena",
     "family": "Muraenidae — morays",
-    "localNames": ["لمرينة", "مرينة", "لمرن"],
+    "localNames": [
+      "لمرينة",
+      "مرينة",
+      "لمرن"
+    ],
     "minSize": "No minimum in order 1154-88",
     "minSizeCm": null,
     "legalNote": "Not in the marketable-size table of order no. 1154-88 as amended, so no Moroccan minimum applies. It is a minor local catch with no size protection, so restraint is the only limit.",
     "status": "No minimum listed",
     "depth": "3–40 m, mostly 5–25 m in rock crevices",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Rocky reefs, drop-offs, wrecks and caves, with the body hidden and the head at the entrance. The same fish often uses the same hole for years, so it is predictable and easily over-harvested.",
     "season": "Fishable all year, but most active and most visible from late spring to early autumn. In cold water it retreats and feeds less, and sightings drop sharply.",
-    "bestMonths": [5, 6, 7, 8, 9, 10],
-    "spawnMonths": [6, 7, 8],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      6,
+      7,
+      8
+    ],
     "closedMonths": [],
     "conditions": "Best on calm, clear days at slack water, when a diver can hang still at a hole without surge pushing him around. Night is when morays hunt, but spearfishing in Morocco is a daylight activity, so work slowly in good light. Keep the gun short enough to swing inside a cave.",
     "approach": "Scan cave mouths and rubble for a head, then hang motionless until the eel extends further out. Shoot only when the head and first third of the body are clear of the rock, aiming behind the eyes. Never put a hand in a hole — morays bite hard and do not readily let go.",
@@ -34,17 +52,37 @@
     "french": "Seiche commune",
     "scientific": "Sepia officinalis",
     "family": "Sepiidae — cuttlefish",
-    "localNames": ["سيبيا", "شبيطة", "سيبي"],
+    "localNames": [
+      "سيبيا",
+      "شبيطة",
+      "سيبي"
+    ],
     "minSize": "100 g (by weight)",
     "minSizeCm": null,
     "legalNote": "Order no. 1154-88 as amended sets a 100 g whole-weight minimum; below it, catching, transport, sale and purchase are prohibited. It is a commercial market size, well below a spawning adult.",
     "status": "Legal",
     "depth": "2–30 m, mostly 3–15 m over sand, seagrass and rock",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Sandy, muddy and seagrass bottoms, reef flats and shallow rock, where it sits buried or camouflaged by day. Adults move offshore in autumn and winter, then return inshore in spring to spawn.",
     "season": "Inshore from spring through autumn, best in late spring and summer when spawning adults gather shallow. From late autumn the population moves deeper and offshore, and the inshore grounds empty.",
-    "bestMonths": [4, 5, 6, 7, 8, 9],
-    "spawnMonths": [3, 4, 5, 6, 7],
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "spawnMonths": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
     "closedMonths": [],
     "conditions": "Hunt calm, clear days at slack water over sand and seagrass edges in 3–12 m, when animals sit exposed rather than buried. Dawn and dusk are the best low-light windows, but spearfishing in Morocco is legal only in daylight. Move slowly and scan the bottom ahead.",
     "approach": "Glide low and look for the shadow and paired fins, then stop and let the animal settle before closing the last metre. A pole spear or low-power gun is enough; aim at the mantle centre, not the arms. Handle it head-up behind the mantle, as a live cuttlefish inks, bites and jets away.",
@@ -63,17 +101,38 @@
     "french": "Mulet",
     "scientific": "Mugil cephalus / Chelon & Liza spp.",
     "family": "Mugilidae — mullets",
-    "localNames": ["بوري", "بورة"],
+    "localNames": [
+      "بوري",
+      "بورة"
+    ],
     "minSize": "14 cm total length",
     "minSizeCm": 14,
     "legalNote": "Order no. 1154-88 as amended sets 14 cm total length, a market size written for commercial nets. Atlantic thicklip mature at roughly 30–35 cm, so a legal 14 cm fish has never spawned — release it.",
     "status": "Legal",
     "depth": "Surface to 10 m, mostly the top 3 m",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Harbours, estuaries, lagoons, river mouths, surf beaches and white water over rock, wherever algae and organic film coat the surfaces. Several species share the niche, with different seasons.",
     "season": "Present all year, but reliable hunting runs spring to autumn, when schools graze shallow in warm water. Flathead spawn in late summer and autumn, thinlip in autumn and winter, thicklip in late winter and spring.",
-    "bestMonths": [4, 5, 6, 7, 8, 9, 10],
-    "spawnMonths": [2, 3, 4, 9, 10, 11],
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      2,
+      3,
+      4,
+      9,
+      10,
+      11
+    ],
     "closedMonths": [],
     "conditions": "Best with moving water and a little colour — surf, swell over rock or a rising tide in a harbour — at dawn or late afternoon, in the top three metres. Calm, clear water makes mullet unapproachable, while a breeze that dirties the water helps. A 60–75 cm gun and a float are enough.",
     "approach": "Hang still just below the surface at the edge of the white water and let the school graze past you. Pick one fish on the edge, lead it slightly and shoot behind the gill cover, because a shaft into the middle of the school hits nothing. Stay out of port security zones and shipping channels.",
@@ -92,17 +151,36 @@
     "french": "Turbot",
     "scientific": "Scophthalmus maximus",
     "family": "Scophthalmidae — turbots",
-    "localNames": ["التيربو", "تيربو"],
+    "localNames": [
+      "التيربو",
+      "تيربو"
+    ],
     "minSize": "23 cm total length",
     "minSizeCm": 23,
     "legalNote": "Order no. 1154-88 as amended lists turbot at 23 cm total length; below it, catching, transport, sale and purchase are prohibited. Turbot mature near 40 cm, so a legal 23 cm fish is immature — leave it.",
     "status": "Legal",
     "depth": "5–40 m, mostly 10–30 m on sand and gravel",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Sandy, gravelly and mixed bottoms, often near rock or weed edges, where it lies half-buried and relies on camouflage. Juveniles use shallow coastal nurseries; adults move deeper in winter.",
     "season": "Best in spring and early summer, when fish are shallower and feeding — February to April in the Mediterranean, May to July in the Atlantic. In autumn and winter turbot move deeper and shore sightings fall away.",
-    "bestMonths": [3, 4, 5, 6, 7],
-    "spawnMonths": [2, 3, 4, 5, 6, 7],
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "spawnMonths": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
     "closedMonths": [],
     "conditions": "Fish calm, clear water over clean sand at slack tide, when a buried turbot reads as an outline rather than a silt cloud. Work slowly in 10–25 m along sand-and-gravel edges with enough light to see the bottom. Dawn and late afternoon are best; strong surge ruins both visibility and the shot.",
     "approach": "Swim a slow zigzag over likely bottom, scanning two or three metres ahead for the faint oval outline and the two eyes. When you spot one, stop, mark it and descend vertically so it does not feel a horizontal pressure wave. Shoot down through the head, then pin the fish to the sand before lifting it.",
@@ -120,17 +198,37 @@
     "french": "Sole commune",
     "scientific": "Solea solea",
     "family": "Soleidae — soles",
-    "localNames": ["الصول", "سمك موسى"],
+    "localNames": [
+      "الصول",
+      "سمك موسى"
+    ],
     "minSize": "14 cm total length",
     "minSizeCm": 14,
     "legalNote": "Order no. 1154-88 as amended lists sole at 14 cm total length; below it, catching, transport, sale and purchase are prohibited. Common sole mature at 25–30 cm, so the legal minimum is about half the spawning size.",
     "status": "Legal",
     "depth": "3–25 m, mostly 5–15 m on sand and mud",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Sandy and muddy bottoms in bays, estuaries and shallow shelves, where it burrows by day and feeds at night on worms, molluscs and crustaceans. Juveniles use very shallow, often brackish nurseries.",
     "season": "Most accessible from spring to autumn, when soles work into shallow sandy bays and the water clears. In winter they retreat deeper and the inshore flats fish poorly.",
-    "bestMonths": [4, 5, 6, 7, 8, 9],
-    "spawnMonths": [12, 1, 2, 3, 4, 5],
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "spawnMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "closedMonths": [],
     "conditions": "Hunt flat, calm sandy ground at slack water in 5–15 m, on days when the bottom is visible from the surface. Early morning and late afternoon are best; a slow swim just above the sand reveals a buried fish. Night is when sole feed, but spearfishing in Morocco is a daylight activity.",
     "approach": "Swim a slow grid over sand and mud, looking for the faint almond outline and the two eyes breaking the surface. Free-dive vertically, shoot down at the head, then hold the fish against the bottom, because soles are strong and lift off easily. Mark the spot on the surface before you dive.",
@@ -148,17 +246,35 @@
     "french": "Tassergal",
     "scientific": "Pomatomus saltatrix",
     "family": "Pomatomidae — bluefishes",
-    "localNames": ["تسركال", "ساركالة", "شرغو الماء", "الذيب"],
+    "localNames": [
+      "تسركال",
+      "ساركالة",
+      "شرغو الماء"
+    ],
     "minSize": "No minimum in order 1154-88",
     "minSizeCm": null,
     "legalNote": "Bluefish is not in the marketable-size table of order no. 1154-88 as amended, so Morocco sets no legal minimum. That gap is not permission: the species is assessed as Vulnerable worldwide, so your own size limit is the only brake.",
     "status": "No minimum listed",
     "depth": "Surface to 30 m, mostly the top 15 m",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "Open coastal water, surf beaches, harbour mouths, estuaries and the water column over rock and sand, following sardine, anchovy and mullet shoals. It hunts in fast packs, often driving bait against the surface or shore.",
     "season": "Summer and autumn are the main seasons, with big autumn runs on Atlantic beaches and river mouths from Rabat to Agadir; the south holds fish longer. It moves offshore and south in winter, and Mediterranean fish appear mainly in the warm months.",
-    "bestMonths": [7, 8, 9, 10, 11],
-    "spawnMonths": [5, 6, 7, 8],
+    "bestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "spawnMonths": [
+      5,
+      6,
+      7,
+      8
+    ],
     "closedMonths": [],
     "conditions": "Look for working birds, bait spraying at the surface and confused, choppy water where a pack is feeding; flat, calm days are poor. Fish the edge of the action at dawn or late afternoon, at midwater, with a 90–110 cm gun and a float. A flasher or wobbled gun tip turns a passing pack.",
     "approach": "Ambush where bait is being driven and let the pack come to you, because swimming at it scatters it. Pick one fish, lead it slightly and aim behind the head — a shaft into the pack hits gills and lands nothing. Handle it by the tail wrist or gill cover, dispatch it at once and keep it off a waist stringer.",
@@ -177,17 +293,37 @@
     "french": "Liche",
     "scientific": "Lichia amia",
     "family": "Carangidae — jacks",
-    "localNames": ["الليتشة", "بالوميت"],
+    "localNames": [
+      "الليتشة",
+      "بالوميت",
+      "اولاح",
+      "اولح",
+      "اولاغ"
+    ],
     "minSize": "No minimum in order 1154-88",
     "minSizeCm": null,
     "legalNote": "Leerfish is absent from the marketable-size table of order no. 1154-88 as amended, so there is no Moroccan legal minimum; that is a gap in the text, not a licence to take anything. It matures near 60 cm, so release smaller fish.",
     "status": "No minimum listed",
     "depth": "Surface to 40 m, mostly the first 15 m",
-    "coasts": ["Atlantic", "Mediterranean"],
+    "coasts": [
+      "Atlantic",
+      "Mediterranean"
+    ],
     "habitat": "The surf zone and the water just outside it — beaches, river mouths, white water off a point, and lagoon channels — plus rock at 5–15 m near a beach. It hunts mullet and other schooling fish in shallow, moving, often turbid water.",
     "season": "Warm months bring it inshore, from late spring to autumn, with the Atlantic beaches and river mouths from Larache to Agadir the classic ground. It is scarce in winter, and Mediterranean fish appear only in summer.",
-    "bestMonths": [6, 7, 8, 9, 10],
-    "spawnMonths": [5, 6, 7, 8],
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "spawnMonths": [
+      5,
+      6,
+      7,
+      8
+    ],
     "closedMonths": [],
     "conditions": "Fish the surf on a moving tide with a little colour and swell, low and still on a patrol line, at dawn or late afternoon. Flat, clear water lets a leerfish see you from far away, while turbid moving water is your cover. Use a 110–130 cm gun and a float with a strong line.",
     "approach": "Find a stretch of surf a fish is patrolling and wait where it went, not where it was, because it works a circuit. Do not swim at it, follow it with your eyes or swing the gun until it is broadside. A hit fish runs hard and straight, so let the float and line do the work.",

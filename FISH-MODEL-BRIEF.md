@@ -154,9 +154,9 @@ tide phase with the Gibraltar current.
 
 ## 6. Target species (functional groups)
 
-- **Reef/struct:** white seabream, gilthead, black seabream, common dentex, dusky
-  and goldblotch groupers, grey triggerfish, common octopus, spiny lobster, moray,
-  conger.
+- **Reef/struct:** white seabream, gilthead, black seabream, zebra seabream,
+  common pandora, red porgy, common dentex, dusky and goldblotch groupers, grey
+  triggerfish, common octopus, spiny lobster, moray, conger.
 - **Surf/ambush:** European seabass, spotted seabass, meagre, brown meagre,
   bluefish, leerfish, barracuda.
 - **Pelagic:** greater amberjack, Atlantic bonito, tuna (bluefin/yellowfin/bigeye).

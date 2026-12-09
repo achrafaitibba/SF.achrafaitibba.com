@@ -44,5 +44,5 @@ export interface SpeciesPhoto {
 
 export interface SpeciesEntry extends Species {
   familyGroup: string;
-  photo: SpeciesPhoto | null;
+  photos: SpeciesPhoto[];
 }

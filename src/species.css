@@ -469,6 +469,41 @@
   background: var(--bg);
 }
 
+.species-thumbs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.species-thumb {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.species-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.species-thumb.is-active {
+  border-color: var(--accent);
+}
+
+.species-thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .photo-credit {
   padding: 6px 10px;
   border-top: 1px solid var(--line);
@@ -729,5 +764,68 @@
   .species-app .head-link {
     padding: 5px 9px;
     font-size: 11px;
+  }
+}
+
+/* local-name glossary */
+
+.species-names-guide {
+  margin-top: 42px;
+}
+
+.name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.75fr) 1fr;
+  gap: 10px 14px;
+  align-items: start;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.name-ar {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.name-target {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.name-target button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.name-target button:hover {
+  color: var(--ink);
+}
+
+.name-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .name-grid {
+    grid-template-columns: 1fr;
   }
 }

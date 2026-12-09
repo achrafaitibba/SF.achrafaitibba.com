@@ -1,210 +1,652 @@
 {
-  "common-octopus": {
-    "photo": "/fish/common-octopus.jpg",
-    "author": "Albert Kok",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
-    "width": 960
-  },
-  "white-seabream": {
-    "photo": "/fish/white-seabream.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sargo_com%C3%BAn_(Diplodus_sargus),_Madeira,_Portugal,_2019-05-31,_DD_29.jpg",
-    "width": 960
-  },
-  "european-seabass": {
-    "photo": "/fish/european-seabass.jpg",
-    "author": "Miguel Mendez from Malahide, Ireland",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sealife,_Bray,_Ireland._(6985874908).jpg",
-    "width": 960
-  },
-  "spotted-seabass": {
-    "photo": "/fish/spotted-seabass.jpg",
-    "author": "Fernando Lisón Martín",
-    "license": "CC BY-SA 2.5 es",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/es/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dicentrarchus_punctatus.jpg",
-    "width": 960
-  },
-  "meagre": {
-    "photo": "/fish/meagre.jpg",
-    "author": "Dguendel",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lisbon,_Oceanarium,_Argyrosomus_regius.JPG",
-    "width": 960
-  },
-  "brown-meagre": {
-    "photo": "/fish/brown-meagre.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corvinas_negras_(Sciaena_umbra),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-14,_DD_52_(cropped).jpg",
-    "width": 960
-  },
-  "european-conger": {
-    "photo": "/fish/european-conger.jpg",
-    "author": "West Brom 4ever",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_conger.jpg",
-    "width": 960
-  },
-  "mediterranean-moray": {
-    "photo": "/fish/mediterranean-moray.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morena_del_Mediterr%C3%A1neo_(Muraena_helena),_Regga,_Gozo,_Malta,_2021-08-23,_DD_14.jpg",
-    "width": 960
-  },
-  "common-cuttlefish": {
-    "photo": "/fish/common-cuttlefish.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sepia_com%C3%BAn_(Sepia_officinalis),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_62.jpg",
-    "width": 960
-  },
-  "grey-mullet": {
-    "photo": "/fish/grey-mullet.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BAjol_(Mugil_cephalus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2021-09-09,_DD_25.jpg",
-    "width": 960
-  },
-  "turbot": {
-    "photo": "/fish/turbot.jpg",
-    "author": "Luc Viatour",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psetta_maxima_Luc_Viatour.jpg",
-    "width": 960
-  },
-  "common-sole": {
-    "photo": "/fish/common-sole.jpg",
-    "author": "Hans Hillewaert",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solea_solea_1.jpg",
-    "width": 960
-  },
-  "bluefish": {
-    "photo": "/fish/bluefish.jpg",
-    "author": "Conway Hawn",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pomatomus_saltatrix_287704526.jpg",
-    "width": 960
-  },
-  "leerfish": {
-    "photo": "/fish/leerfish.jpg",
-    "author": "Frederick Hermanus Van der Bank, University of Johannesburg",
-    "license": "Copyrighted free use",
-    "licenseUrl": "",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lichia_amia.jpg",
-    "width": 960
-  },
-  "greater-amberjack": {
-    "photo": "/fish/greater-amberjack.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_lim%C3%B3n_(Seriola_dumerili),_Madeira,_Portugal,_2019-05-31,_DD_31.jpg",
-    "width": 960
-  },
-  "barracuda": {
-    "photo": "/fish/barracuda.jpg",
-    "author": "Xavier Mas",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sphyraena_viridensis_678403639.jpg",
-    "width": 960
-  },
-  "atlantic-bonito": {
-    "photo": "/fish/atlantic-bonito.jpg",
-    "author": "Etrusko25",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarda_sarda_1.jpg",
-    "width": 900
-  },
-  "tuna": {
-    "photo": "/fish/tuna.jpg",
-    "author": "Unknown author (Wikimedia Commons)",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Large_bluefin_tuna_on_deck.jpg",
-    "width": 960
-  },
-  "dusky-grouper": {
-    "photo": "/fish/dusky-grouper.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mero_(Epinephelus_marginatus),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-15,_DD_34.jpg",
-    "width": 960
-  },
-  "goldblotch-grouper": {
-    "photo": "/fish/goldblotch-grouper.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falso_abadejo_(Epinephelus_costae),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-14,_DD_40.jpg",
-    "width": 960
-  },
-  "gilthead-seabream": {
-    "photo": "/fish/gilthead-seabream.jpg",
-    "author": "Julien Renoult",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sparus_aurata,_Alpes-Maritimes,_Provence-Alpes-C%C3%B4te_d%27Azur,_FR_imported_from_iNaturalist_photo_207799710.jpg",
-    "width": 960
-  },
-  "black-seabream": {
-    "photo": "/fish/black-seabream.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopa_(Spondyliosoma_cantharus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_57.jpg",
-    "width": 960
-  },
-  "common-dentex": {
-    "photo": "/fish/common-dentex.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dent%C3%B3n_com%C3%BAn_(Dentex_dentex),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-15,_DD_59.jpg",
-    "width": 900
-  },
-  "grey-triggerfish": {
-    "photo": "/fish/grey-triggerfish.jpg",
-    "author": "Diego Delso",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_ballesta_(Balistes_capriscus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-23,_DD_24.jpg",
-    "width": 960
-  },
-  "european-hake": {
-    "photo": "/fish/european-hake.jpg",
-    "author": "Fernando Losada Rodríguez",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Merluccius_merluccius.002_-_Aquarium_Finisterrae.JPG",
-    "width": 960
-  },
-  "european-spiny-lobster": {
-    "photo": "/fish/european-spiny-lobster.jpg",
-    "author": "Georges Jansoone ( JoJan )",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monaco.Mus%C3%A9e_oc%C3%A9anographique089.jpg",
-    "width": 960
-  }
+  "common-octopus": [
+    {
+      "photo": "/fish/common-octopus.jpg",
+      "author": "Albert Kok",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/common-octopus-2.jpg",
+      "author": "Radu Teodoreanu",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/310744284",
+      "width": 500
+    }
+  ],
+  "white-seabream": [
+    {
+      "photo": "/fish/white-seabream.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sargo_com%C3%BAn_(Diplodus_sargus),_Madeira,_Portugal,_2019-05-31,_DD_29.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/white-seabream-2.jpg",
+      "author": "Thomas Dreux",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/91103361",
+      "width": 500
+    }
+  ],
+  "european-seabass": [
+    {
+      "photo": "/fish/european-seabass.jpg",
+      "author": "Miguel Mendez from Malahide, Ireland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sealife,_Bray,_Ireland._(6985874908).jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/european-seabass-2.jpg",
+      "author": "Ruben Ciantia",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/240606106",
+      "width": 500
+    },
+    {
+      "photo": "/fish/european-seabass-3.jpg",
+      "author": "Donald Davesne",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/255705142",
+      "width": 500
+    }
+  ],
+  "spotted-seabass": [
+    {
+      "photo": "/fish/spotted-seabass.jpg",
+      "author": "Fernando Lisón Martín",
+      "license": "CC BY-SA 2.5 es",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/es/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dicentrarchus_punctatus.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/spotted-seabass-3.jpg",
+      "author": "Lisa Bennett",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/195591005",
+      "width": 500
+    }
+  ],
+  "meagre": [
+    {
+      "photo": "/fish/meagre.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lisbon,_Oceanarium,_Argyrosomus_regius.JPG",
+      "width": 960
+    },
+    {
+      "photo": "/fish/meagre-2.jpg",
+      "author": "Karim Haddad",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/39645937",
+      "width": 500
+    },
+    {
+      "photo": "/fish/meagre-3.jpg",
+      "author": "Vsevolod Rudyi",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/397961016",
+      "width": 500
+    }
+  ],
+  "brown-meagre": [
+    {
+      "photo": "/fish/brown-meagre.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corvinas_negras_(Sciaena_umbra),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-14,_DD_52_(cropped).jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/brown-meagre-2.jpg",
+      "author": "shahar chaikin",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/388587494",
+      "width": 500
+    },
+    {
+      "photo": "/fish/brown-meagre-3.jpg",
+      "author": "Donald Davesne",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/291247812",
+      "width": 500
+    }
+  ],
+  "european-conger": [
+    {
+      "photo": "/fish/european-conger.jpg",
+      "author": "West Brom 4ever",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_conger.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/european-conger-3.jpg",
+      "author": "Libby Keatley",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/309220924",
+      "width": 500
+    }
+  ],
+  "mediterranean-moray": [
+    {
+      "photo": "/fish/mediterranean-moray.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morena_del_Mediterr%C3%A1neo_(Muraena_helena),_Regga,_Gozo,_Malta,_2021-08-23,_DD_14.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/mediterranean-moray-2.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morena_del_Mediterr%C3%A1neo_(Muraena_helena),_Catania,_Sicilia,_Italia,_2025-04-05,_DD_04.jpg",
+      "width": 640
+    },
+    {
+      "photo": "/fish/mediterranean-moray-3.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morena_del_Mediterr%C3%A1neo_(Muraena_helena),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-17,_DD_65.jpg",
+      "width": 640
+    }
+  ],
+  "common-cuttlefish": [
+    {
+      "photo": "/fish/common-cuttlefish.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sepia_com%C3%BAn_(Sepia_officinalis),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_62.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/common-cuttlefish-2.jpg",
+      "author": "Charlotte Kirchner",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/289568721",
+      "width": 500
+    },
+    {
+      "photo": "/fish/common-cuttlefish-3.jpg",
+      "author": "Katerina Kalogerini",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/30927192",
+      "width": 500
+    }
+  ],
+  "grey-mullet": [
+    {
+      "photo": "/fish/grey-mullet.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BAjol_(Mugil_cephalus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2021-09-09,_DD_25.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/grey-mullet-2.jpg",
+      "author": "Ken-ichi Ueda",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/263129653",
+      "width": 500
+    },
+    {
+      "photo": "/fish/grey-mullet-3.jpg",
+      "author": "etrusko25",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/184142120",
+      "width": 500
+    }
+  ],
+  "turbot": [
+    {
+      "photo": "/fish/turbot.jpg",
+      "author": "Luc Viatour",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psetta_maxima_Luc_Viatour.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/turbot-2.jpg",
+      "author": "Emőke Dénes",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hal_-_Scophthalmus_maximus_-_3.jpg",
+      "width": 960
+    }
+  ],
+  "common-sole": [
+    {
+      "photo": "/fish/common-sole.jpg",
+      "author": "Hans Hillewaert",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solea_solea_1.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/common-sole-2.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lenguado_com%C3%BAn_(Solea_solea),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2023-07-28,_DD_08.jpg",
+      "width": 640
+    },
+    {
+      "photo": "/fish/common-sole-3.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lenguado_com%C3%BAn_(Solea_solea),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2023-07-28,_DD_06.jpg",
+      "width": 640
+    }
+  ],
+  "bluefish": [
+    {
+      "photo": "/fish/bluefish.jpg",
+      "author": "Conway Hawn",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pomatomus_saltatrix_287704526.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/bluefish-2.jpg",
+      "author": "Jason E. Farabaugh",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/54875404",
+      "width": 500
+    }
+  ],
+  "leerfish": [
+    {
+      "photo": "/fish/leerfish.jpg",
+      "author": "Frederick Hermanus Van der Bank, University of Johannesburg",
+      "license": "Copyrighted free use",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lichia_amia.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/leerfish-3.jpg",
+      "author": "Justin Ponder",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/118487439",
+      "width": 500
+    }
+  ],
+  "greater-amberjack": [
+    {
+      "photo": "/fish/greater-amberjack.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_lim%C3%B3n_(Seriola_dumerili),_Madeira,_Portugal,_2019-05-31,_DD_31.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/greater-amberjack-3.jpg",
+      "author": "Karim Haddad",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/96732754",
+      "width": 500
+    }
+  ],
+  "barracuda": [
+    {
+      "photo": "/fish/barracuda.jpg",
+      "author": "Xavier Mas",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sphyraena_viridensis_678403639.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/barracuda-2.jpg",
+      "author": "iNaturalist contributor",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://www.inaturalist.org/observations/163888689",
+      "width": 500
+    },
+    {
+      "photo": "/fish/barracuda-3.jpg",
+      "author": "Donald Davesne",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/255624935",
+      "width": 500
+    }
+  ],
+  "atlantic-bonito": [
+    {
+      "photo": "/fish/atlantic-bonito.jpg",
+      "author": "Etrusko25",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarda_sarda_1.jpg",
+      "width": 900
+    },
+    {
+      "photo": "/fish/atlantic-bonito-2.jpg",
+      "author": "iNaturalist contributor",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://www.inaturalist.org/observations/16271313",
+      "width": 500
+    }
+  ],
+  "tuna": [
+    {
+      "photo": "/fish/tuna.jpg",
+      "author": "Unknown author (Wikimedia Commons)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Large_bluefin_tuna_on_deck.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/tuna-2.jpg",
+      "author": "Michel Frisch",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/66888674",
+      "width": 500
+    },
+    {
+      "photo": "/fish/tuna-3.jpg",
+      "author": "Thomas Stjernegaard Jeppesen",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/182444654",
+      "width": 500
+    }
+  ],
+  "dusky-grouper": [
+    {
+      "photo": "/fish/dusky-grouper.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mero_(Epinephelus_marginatus),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-15,_DD_34.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/dusky-grouper-2.jpg",
+      "author": "Fábio Olmos",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/47162116",
+      "width": 500
+    },
+    {
+      "photo": "/fish/dusky-grouper-3.jpg",
+      "author": "jeyre",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/82684867",
+      "width": 500
+    }
+  ],
+  "goldblotch-grouper": [
+    {
+      "photo": "/fish/goldblotch-grouper.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falso_abadejo_(Epinephelus_costae),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-14,_DD_40.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/goldblotch-grouper-3.jpg",
+      "author": "vtzanatos",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/",
+      "sourceUrl": "https://www.inaturalist.org/observations/59688488",
+      "width": 500
+    }
+  ],
+  "gilthead-seabream": [
+    {
+      "photo": "/fish/gilthead-seabream.jpg",
+      "author": "Julien Renoult",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sparus_aurata,_Alpes-Maritimes,_Provence-Alpes-C%C3%B4te_d%27Azur,_FR_imported_from_iNaturalist_photo_207799710.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/gilthead-seabream-2.jpg",
+      "author": "etrusko25",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/189645991",
+      "width": 500
+    },
+    {
+      "photo": "/fish/gilthead-seabream-3.jpg",
+      "author": "Ewout Knoester",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/",
+      "sourceUrl": "https://www.inaturalist.org/observations/292413061",
+      "width": 500
+    }
+  ],
+  "black-seabream": [
+    {
+      "photo": "/fish/black-seabream.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopa_(Spondyliosoma_cantharus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_57.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/black-seabream-3.jpg",
+      "author": "Julien Renoult",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/160423076",
+      "width": 500
+    }
+  ],
+  "common-dentex": [
+    {
+      "photo": "/fish/common-dentex.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dent%C3%B3n_com%C3%BAn_(Dentex_dentex),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-15,_DD_59.jpg",
+      "width": 900
+    },
+    {
+      "photo": "/fish/common-dentex-3.jpg",
+      "author": "Katerina Kalogerini",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/246958951",
+      "width": 500
+    }
+  ],
+  "grey-triggerfish": [
+    {
+      "photo": "/fish/grey-triggerfish.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pez_ballesta_(Balistes_capriscus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-23,_DD_24.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/grey-triggerfish-2.jpg",
+      "author": "Assianir",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balistes_capriscus_2.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/grey-triggerfish-3.jpg",
+      "author": "Assianir",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balistes_capriscus_3.jpg",
+      "width": 960
+    }
+  ],
+  "european-hake": [
+    {
+      "photo": "/fish/european-hake.jpg",
+      "author": "Fernando Losada Rodríguez",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Merluccius_merluccius.002_-_Aquarium_Finisterrae.JPG",
+      "width": 960
+    },
+    {
+      "photo": "/fish/european-hake-2.jpg",
+      "author": "Julien Renoult",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/122715304",
+      "width": 500
+    },
+    {
+      "photo": "/fish/european-hake-3.jpg",
+      "author": "iNaturalist contributor",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://www.inaturalist.org/observations/182814014",
+      "width": 500
+    }
+  ],
+  "european-spiny-lobster": [
+    {
+      "photo": "/fish/european-spiny-lobster.jpg",
+      "author": "Georges Jansoone ( JoJan )",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monaco.Mus%C3%A9e_oc%C3%A9anographique089.jpg",
+      "width": 960
+    },
+    {
+      "photo": "/fish/european-spiny-lobster-2.jpg",
+      "author": "Tony Gilbert",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/",
+      "sourceUrl": "https://www.inaturalist.org/observations/104911592",
+      "width": 500
+    },
+    {
+      "photo": "/fish/european-spiny-lobster-3.jpg",
+      "author": "Bernard Picton",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/44258934",
+      "width": 500
+    }
+  ],
+  "zebra-seabream": [
+    {
+      "photo": "/fish/zebra-seabream.jpg",
+      "author": "Parent Géry",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diplodus_cervinus_(Lowe,_1838)_1.jpg",
+      "width": 900
+    },
+    {
+      "photo": "/fish/zebra-seabream-2.jpg",
+      "author": "Donald Davesne",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/256891402",
+      "width": 500
+    },
+    {
+      "photo": "/fish/zebra-seabream-3.jpg",
+      "author": "Donald Davesne",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/291247840",
+      "width": 500
+    }
+  ],
+  "red-porgy": [
+    {
+      "photo": "/fish/red-porgy.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pargo_com%C3%BAn_(Pagrus_pagrus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2023-07-26,_DD_77.jpg",
+      "width": 900
+    },
+    {
+      "photo": "/fish/red-porgy-2.jpg",
+      "author": "Lasse R",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/",
+      "sourceUrl": "https://www.inaturalist.org/observations/308717727",
+      "width": 500
+    },
+    {
+      "photo": "/fish/red-porgy-3.jpg",
+      "author": "Donald Davesne",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/278656645",
+      "width": 500
+    }
+  ],
+  "common-pandora": [
+    {
+      "photo": "/fish/common-pandora.jpg",
+      "author": "Isabelle Cheret",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pageot_commun_(Pagellus_erythrinus)_(Ifremer_00710-82226).jpg",
+      "width": 900
+    },
+    {
+      "photo": "/fish/common-pandora-3.jpg",
+      "author": "Selim Türeli",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/",
+      "sourceUrl": "https://www.inaturalist.org/observations/294541504",
+      "width": 500
+    }
+  ]
 }
