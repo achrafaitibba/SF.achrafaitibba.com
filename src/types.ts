@@ -71,6 +71,13 @@ export interface Astro {
   moonIllumination: number;
 }
 
+export interface FishDay {
+  /** activity 1..5, keyed by display hour */
+  byHour: Record<number, number>;
+  /** mean activity over the day's hours, one decimal */
+  average: number;
+}
+
 export interface DaySummary {
   date: string;
   score: Rank;
@@ -78,6 +85,8 @@ export interface DaySummary {
   period: number;
   wind: number;
   barPct: number;
+  /** mean fish activity of the day, 1..5 */
+  fishAvg: number;
 }
 
 export interface DayView {
@@ -92,6 +101,7 @@ export interface DayView {
   tideRange: number;
   coefficient: number | null;
   astro: Astro;
+  fish: FishDay;
 }
 
 export interface Conditions {

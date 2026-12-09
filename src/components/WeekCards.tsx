@@ -42,13 +42,17 @@ export function WeekCards({ conditions, selected, onSelect }: Props) {
               <span className="v muted">
                 {Math.round(d.period)} s · {Math.round(d.wind)} km/h
               </span>
+              <span className="v muted" title="Mean fish activity, 1 to 5">
+                fish {d.fishAvg.toFixed(1)}/5
+              </span>
             </span>
           </button>
         ))}
       </div>
       <p className="footnote">
         Each day is judged on its worst moment between 5 am and 9 pm, not on its average.
-        Bars share one scale: 0 to 3.0 m. Reliability drops sharply beyond three days.
+        Bars share one scale: 0 to 3.0 m. The fish figure is a separate activity index
+        (1–5), averaged over the 24 hours. Reliability drops sharply beyond three days.
       </p>
     </section>
   );

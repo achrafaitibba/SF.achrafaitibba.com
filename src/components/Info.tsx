@@ -50,6 +50,16 @@ export function HowToRead({ spot }: { spot: SpotConfig }) {
             current with a simple published rule — judge it on the spot.
           </dd>
         </div>
+        <div>
+          <dt>Fish activity</dt>
+          <dd>
+            An index from 1 (nothing moving) to 5 (peak feeding), computed for every hour
+            from four drivers: sun height (dawn and dusk peaks), tide flow (moving water),
+            water temperature, and the Moon's transit, rise and set. It is a model built
+            from what the literature reports — not a count of fish, and no substitute for
+            local knowledge.
+          </dd>
+        </div>
       </dl>
     </section>
   );
@@ -82,6 +92,10 @@ export function AboutData({ spot }: { spot: SpotConfig }) {
             <li>Sunrise, first light, sunset and day length from the solar position.</li>
             <li>Moon phase and illumination from the lunar age.</li>
             <li>Two-hour blocks, ratings and the best window.</li>
+            <li>
+              Fish activity, a 1–5 index from sun height, tide flow, water temperature and
+              the Moon's transit, rise and set.
+            </li>
             <li>Visibility: a rule-of-thumb estimate, clearly marked as such.</li>
           </ul>
         </div>
@@ -134,7 +148,8 @@ export function Footer({ spot }: { spot: SpotConfig }) {
         </p>
         <p className="small">
           Sea conditions are a forecast, not a guarantee. Tides are computed from an open model
-          and are not official predictions — never use this page for navigation. Never dive alone.
+          and are not official predictions — never use this page for navigation. Fish activity
+          is a computed index, not a measurement. Never dive alone.
         </p>
         <p className="small muted">
           Updated {new Date().toLocaleString('en-GB', { hour12: false })} · forecasts refresh

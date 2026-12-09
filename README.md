@@ -12,7 +12,8 @@ Live: <https://SF.achrafaitibba.com>
 - Tide table with high/low water, chart-datum heights and the French-style
   coefficient, plus a tide curve.
 - Seven-day outlook with a rating per day and a "best window".
-- The day in 2-hour blocks and an hour-by-hour table (05:00–21:00).
+- The day in 2-hour blocks, an hour-by-hour table for all 24 hours, and a
+  1–5 fish-activity index per hour with the day's mean.
 - Sunrise, first light, sunset, daylight, moon phase and air temperature.
 - An estimated visibility range (clearly marked as an estimate).
 - A location picker grouped by coast (Mediterranean, North Atlantic, Central
@@ -26,6 +27,7 @@ Live: <https://SF.achrafaitibba.com>
 | Wind, gusts, air temperature | [Open-Meteo Forecast](https://open-meteo.com/en/docs) (DWD ICON) |
 | Sunrise / sunset / twilight / moon | computed in the browser |
 | Visibility | computed in the browser (rule of thumb, not measured) |
+| Fish activity | computed in the browser (model, not measured) |
 
 Open-Meteo data is CC BY 4.0. Free, non-commercial, keyless.
 
@@ -54,6 +56,54 @@ reference page. Agreement is ~87 % of hours and ~86 % of days on a live
 side-by-side comparison; differences come from forecast runs published at
 different times.
 
+### Fish activity
+
+There is no free, measured fish-activity forecast (the commercial fishing apps
+keep theirs private), so the hourly 1–5 index is computed in the browser from
+four drivers reported in the literature:
+
+| Driver | Weight | Input |
+|---|---|---|
+| Light — dawn and dusk feeding peaks | 44 % | solar altitude |
+| Tide flow — moving water, flood-tide food | 28 % | 15-minute sea-level series |
+| Water temperature — appetite and metabolism | 18 % | sea-surface temperature |
+| Solunar — lunar transit, rise and set | 10 % | Meeus lunar position |
+
+```
+raw = 0.44·light + 0.28·flow + 0.18·temp + 0.10·solunar
+1 = nothing moving … 5 = peak feeding, cuts at 0.26 / 0.44 / 0.62 / 0.80
+```
+
+Tide flow is normalised by the port's spring-tide flow (`0.253 × coefficient
+unit`), so a 20 cm Mediterranean tide is judged against its own regime rather
+than the Atlantic's.
+
+The evidence is mixed and the weights say so. Crepuscular peaks are well
+documented — telemetry of *Sarpa salpa* shows maximum mobility at the twilight
+transitions
+([Jadot et al.](https://www.sciencedirect.com/science/article/abs/pii/S0990744002011932)),
+as do groupers. Moving and flood tides carry plankton and trigger feeding
+([snapper](https://www.tandfonline.com/doi/full/10.1080/00288330.2024.2402088),
+[reef-fish aggregations](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0209234)),
+and temperature is the classic metabolic control. Solunar timing is the weakest
+part: solunar tables failed to predict trout CPUE in
+[Quigley et al. 2023](https://doi.org/10.1007/s42452-023-05379-8), while a
+342k-fish angler dataset found only a ~5 % lunar-phase effect
+([Vinson & Angradi 2014](https://doi.org/10.1371/journal.pone.0098046)) — hence
+its 10 % weight.
+
+The index is a comparison tool, not a count. The constants are in
+[`src/lib/fish.ts`](src/lib/fish.ts). The hour-by-hour table covers all 24 hours;
+the day's sea rating still judges the 5 am–9 pm window, while the fish figure is
+the mean of the 24 hours.
+
+**Planned revision (v2).** The reference guide for this coast puts slack water
+at the centre — enter about an hour before the turn, leave an hour after — and
+treats peak flow as the hardest part of the cycle. The v1 tide term above
+(moving water = feeding) is therefore slated to be replaced by a slack-centred phase
+factor, with spring/neap and flood/ebb guidance. The design is in
+[`PLAN.md` §11](PLAN.md). Until it ships, the live numbers are the v1 model.
+
 ## Development
 
 ```bash
@@ -69,7 +119,9 @@ Per-location constants (chart-datum offset, tide time correction, coefficient
 unit) live in [`src/config.ts`](src/config.ts); they are the only stored values
 and were fitted against published tide tables for each port. The tide engine is
 [`src/lib/tide.ts`](src/lib/tide.ts), ratings [`src/lib/score.ts`](src/lib/score.ts),
-aggregation [`src/lib/conditions.ts`](src/lib/conditions.ts).
+fish activity [`src/lib/fish.ts`](src/lib/fish.ts) with the lunar position in
+[`src/lib/moon.ts`](src/lib/moon.ts), aggregation
+[`src/lib/conditions.ts`](src/lib/conditions.ts).
 
 ## Deploy
 

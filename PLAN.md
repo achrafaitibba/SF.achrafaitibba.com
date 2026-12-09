@@ -9,6 +9,13 @@ reference page and live APIs on **2026-12-04** (Casablanca is UTC+0 on that date
 per the current tz database — the whole page is rendered in `Africa/Casablanca`).
 The measurement scripts and raw comparison data are in `research/`.
 
+**2026-12-09 update — §11.** The reference site's own guide
+([*Which tide for spearfishing?*](https://spearfishing.ma/en/articles/best-tide-for-spearfishing))
+puts **slack water** at the centre of the decision. That contradicts the v1
+tide term that was shipped with the fish-activity column (it peaks at maximum
+flow). §11 records the guidance, the evidence, and the v2 model that replaces
+it. §2–§5 are untouched: the sea rating stays calibrated, so parity is kept.
+
 **Companion documents**
 - [`research/api-survey.md`](research/api-survey.md) — 650-line survey of every
   free/keyless provider tested, with raw curl/CORS evidence and licensing quotes.
@@ -83,6 +90,11 @@ One page, seven sections. This is the complete data inventory.
 
 ### 1.6 "Hour by hour" (05:00 → 21:00)
 Per hour: state, swell, period (+dir), chop, wind (+dir), current, tide, water.
+
+**Implementation note (2026-12-09):** our table now renders **all 24 hours**
+(plus a fish-activity column), because the APIs carry every hour. The day
+rating still judges the 05:00–21:00 window (§5.4), so the two are deliberately
+different. §11 adds the tide-aware "when to get in" layer on top.
 
 ### 1.7 "How to read these numbers"
 Static editorial text. **Write your own** (see §9).
@@ -648,6 +660,208 @@ Estimated effort: M0–M2 one day, M3–M5 two days, M6–M8 one day.
 | Model run differs from reference at render time | wind/ratings flicker | accept; show "updated HH:MM" |
 | Rate limits (unlikely) | page blank | 30-min cache, 2 calls/load |
 | Moon/brand/copy similarity | legal | own copy/design, attribution |
+
+
+## 11. Picking the hour — v2 hunt model (2026-12-09)
+
+The reference site publishes a guide that answers exactly this:
+[Which tide for spearfishing?](https://spearfishing.ma/en/articles/best-tide-for-spearfishing).
+Its rules, plus the corroborating sources below, supersede the v1 tide term.
+
+### 11.1 What the guidance actually says
+
+| Rule | Source | Consequence for the app |
+|---|---|---|
+| **Slack water is the reference window.** Get in ~1 h before the slack you want, get out ~1 h after. | reference article | A day has 4 slack windows (each high/low ±1 h). These are the candidate "hunt windows". |
+| **Fish move just before/just after the turn**, and slack is the calmest water (less drift, less effort). | reference article | Hunt window ≠ peak-flow hour; the old "max flow = best" tide term is wrong for this coast. |
+| **First 2 h of flood/ebb are productive; peak flood/ebb is hardest** (fish shelter, strong flow). | [spearo.uk — feeding windows](https://spearo.uk/knowledge/articles/using-tide-tables-to-predict-feeding-windows) | Tide-phase curve peaks at slack, stays high in the early tide, falls to ~0.35 at mid-tide. |
+| **Springs = big range, strong currents; neaps = smaller range, longer slack** (easier, especially beginners/current spots). | reference article; [spearo.uk — currents](https://spearo.uk/knowledge/articles/planning-optimal-dives-to-leverage-currents) | Display a spring/neap badge; penalise springs in the hunt score, reward neaps. Slack compresses at springs (15–20 min vs 40–50 min). |
+| **Flood usually clears the open coast; ebb drains lagoons/estuaries and can dirty the water** (Oualidia, river mouths). | reference article; [spearo.app — visibility](https://spearo.app/en/guide/spearfishing-visibility-forecast-explained) | Show flood/ebb arrows; penalise ebb only on flagged estuary/lagoon spots. |
+| **The swell of the previous days picks the day; the tide picks the hour.** | reference article; [Casablanca guide](https://spearfishing.ma/en/articles/spearfishing-casablanca) | Show a swell-trend sentence; never let a perfect slack override a big sea. |
+| **Mediterranean tide decides almost nothing** (except the Gibraltar current); at Tangier the hour/current decides. | reference article | Neutralise the tide phase on Mediterranean spots; blend current slack at the strait. |
+| **Spearfishing is a daylight activity in Morocco** (sunrise–sunset). | [legal guide](https://spearfishing.ma/en/articles/is-spearfishing-legal-in-morocco) | Hunt windows are daylight-only; night hours stay in the 24 h table but are excluded from "best window". |
+
+**Conflict to state openly:** some angling sources say the opposite — "most fish
+bite best on a moving tide" and peak feeds happen *around* the tide turn
+([On The Water](https://onthewater.com/understanding-tide-and-current),
+[Sea Tow](https://seatow.com/tides-fish/)). The outcome is species- and
+spot-dependent. We follow the reference site because it is the product's
+target and because it is spearfishing-specific; the v2 model below is a
+heuristic, not a law.
+
+### 11.2 Why v1 is wrong for this coast
+
+The shipped v1 (`src/lib/fish.ts`) uses `tide flow = |dh/dt| / spring flow`:
+
+| | v1 | reference guidance |
+|---|---|---|
+| Tide term peaks at | mid-flood / mid-ebb (max flow) | **slack** and early tide |
+| "Best hours" toggle | sea-state column only | should follow the hunt window |
+| Spring/neap | coefficient number only | badge + difficulty effect |
+| Flood vs ebb | not shown | arrows + estuary visibility effect |
+| Mediterranean | local tide normalised, still "matters" | tide is negligible |
+| Night | treated like any hour | not a legal hunt window |
+
+### 11.3 v2 fish activity — tide phase instead of flow
+
+Keep the four drivers, replace the tide term with a **slack-centred phase
+factor**. For an hour at `t`, take the nearest high/low water `e` (from
+`tideEvents`, including the previous/next day so early morning works):
+
+```
+half   = (e_next − e_prev) / 2          // actual half-cycle around t (mixed tides vary)
+u      = min(1, |t − e| / half)
+phase  = 1 − 0.60 · u^1.5              // 1.00 at slack → 0.40 at peak flow
+```
+
+Using the real adjacent events (rather than a fixed 3.10 h) keeps the curve
+honest on mixed tides: peak flow is not always at the halfway point. The
+`u^1.5` shape keeps the whole **first two hours** productive (the spearo.uk
+table) instead of collapsing immediately after the turn.
+
+Values (typical 6.21 h cycle): ±0 h → 1.00; ±0.5 h → 0.96; ±1 h → 0.89;
+±2 h → 0.69; ±3.1 h → 0.40. That is the "slack + early tide good, mid-tide
+poor" shape of the spearfishing table.
+
+New weights (sum = 1):
+
+| Driver | v1 | v2 |
+|---|---|---|
+| Light (dawn/dusk) | 0.44 | **0.42** |
+| Tide phase (slack) | 0.28 (flow) | **0.30** |
+| Water temperature | 0.18 | **0.18** |
+| Solunar | 0.10 | **0.10** |
+
+`raw = 0.42·light + 0.30·phase + 0.18·temp + 0.10·solunar`, mapped to 1–5 with
+recalibrated cuts. Target distribution over 51 spots × 7 days, **daylight
+hours only**: 5 ≈ 5–10 %, 4 ≈ 25–35 %, 3 ≈ 30–40 %, 2 ≈ 20–30 %, 1 < 10 %. Tune
+the cuts (starting point 0.26 / 0.44 / 0.62 / 0.80) until the targets hold; if
+they cannot all hold, document which one gives.
+
+**Mediterranean spots:** a 20 cm tide cannot drive feeding. Set the tide term to
+a neutral 0.50 and renormalise (light 0.46, temp 0.24, solunar 0.12, tide 0.18
+— or simply keep the weights and use 0.50). No slack windows are shown; the
+hunt window falls back to dawn/dusk + sea state.
+
+### 11.4 v2 hunt window — the actionable layer
+
+Hunt windows are **daylight slack windows**: each high/low water between
+sunrise and sunset, expanded by ±1 h (the reference's hour rule), clipped to
+daylight. Drop windows shorter than 30 min after clipping; if all are dropped,
+fall back to the best daylight block (below).
+
+A window's score:
+
+```
+sea     = min hourScore over the window / 3          // 0..1, weather rating
+fish    = (mean fish activity over the window − 1) / 4   // 0..1
+score   = 0.55·sea + 0.45·fish
+          − 0.08 if coef ≥ 70 (spring currents)
+          + 0.05 if coef ≤ 45 (neap, longer slack)
+          + 0.05 if flood on an open-coast spot
+          − 0.10 if ebb on a river/lagoon spot
+```
+
+Pick the highest score; tie-break the earlier window. Display:
+
+> **Best window 07:06 → 09:06** · slack 08:07 · sea Fair → Good · fish 3.8/5 ·
+> spring tide (coef 82): strong current, shorter slack · flood: the coast clears.
+
+If no daylight slack exists (rare at these latitudes), fall back to the best
+2-hour daylight block by mean fish activity, labelled "no daylight slack".
+
+Slack itself is computed from the 15-min series: the contiguous run around the
+event where `|dh/dt| < 0.25 × day max`. Sanity check on Casablanca
+2026-12-09 (coef 82): measured slack lasts **58–71 min**, so the ±1 h window
+covers slack and the productive shoulders — the article's rule holds.
+
+**Highlight toggle:** re-point "Highlight best hours" to this layer — green =
+inside the best daytime slack window, red = Poor sea or peak flow. The State
+column keeps its colour scale; the toggle is about *when to get in*, not the
+weather class.
+
+### 11.5 Spring/neap, flood/ebb, per-spot metadata
+
+- **Spring/neap** (only when `coefficientUnit` exists):
+  `coef = round(100 × daily range / unit)`; `≥ 70` spring, `45–70` mid,
+  `< 45` neap. French convention: 95 = average spring, 45 = average neap
+  ([SHOM](https://refmar.shom.fr/sites/default/files/2025-01/GT-TSH_CatD_Fiche_Prediction_maree.pdf)).
+  Label: "Spring tides — big range, strong currents" / "Neap tides — smaller
+  range, longer slack" / "Mid tides — moderate range". When `unit` is null,
+  classify against the week median range (≥ 1.2× spring, ≤ 0.8× neap) or hide.
+- **Flood/ebb**: sign of `dh/dt` (rising = flood). Show `↑` / `↓` after the tide
+  height in the hourly table and in the tide card.
+- **Spot metadata** (new fields in `src/config.ts`):
+  - `tideRegime: 'atlantic' | 'med' | 'strait'` — 'med' neutralises the tide
+    phase; 'strait' (Tangier, Ceuta side) blends tide phase with the current
+    slack, because the Gibraltar current dominates.
+  - `water: 'open' | 'river' | 'lagoon'` — ebb penalty on river/lagoon spots.
+  - Starter river/lagoon list to review: **Oualidia, Moulay Bousselham, Mehdia
+    (Sebou), Larache (Loukkos), Nador (Marchica), Dakhla (lagoon), Sidi Abed,
+    Foum El Oued.** Everything else defaults to open coast + flood-clears.
+  - The guide is explicit that these are tendencies, not laws: expose them as
+    guidance in the window sentence, not as hard failures.
+
+### 11.6 Swell history — the day is decided before the hour
+
+- Add `past_days=2` to the **marine** request (supported, 0–92; see
+  [Open-Meteo Marine docs](https://open-meteo.com/en/docs/marine-weather-api)).
+- `buildConditions` must filter `dates` to **today onward** before slicing the
+  7-day window — otherwise the past days shift "Today" and the week cards.
+- Reuse §5.6: "Swell easing — up to X m over the last two days, Y m today.
+  The water should clear." Only when |Δ| > 0.2 m.
+- This is context, not a rating input: the sea rating stays calibrated and
+  parity-safe.
+
+### 11.7 UI changes
+
+| Place | Change |
+|---|---|
+| Tide card | coef + spring/neap badge; slack windows list (±1 h); flood/ebb arrow. |
+| New "When to get in" card (Planning) | best window, slack time, sea/fish summary, spring/neap + direction note. |
+| Hourly table | tide direction arrow; phase tag (Slack / Early / Mid); night rows dimmed; toggle highlights the hunt window. |
+| Tide curve | shade the two daylight slack windows; flood/ebb halves. |
+| Week cards | keep fish avg; optionally a tiny spring/neap tag. |
+| Footer/Info | "Hunt window = daylight slack ±1 h; a model, not a guarantee." |
+
+### 11.8 Validation plan
+
+1. **Unit tests** (temporary SSR scripts, like the existing checks):
+   phase factor at 0/0.5/1/2/3.1 h; classifier at coef 69/70/44/45; window
+   selection returns the event ±60 min; no window outside sunrise–sunset.
+2. **Calibration run**: 51 spots × 7 days, daylight hours, distribution targets
+   of §11.3; print the count of 5s per day (should be 1–3 h, not a flat 4).
+3. **Regression**: tide events still ±3 min vs SHOM; sea ratings unchanged on a
+   fixed sample (parity ~87 %); 24 rows per day; average = mean of hours.
+4. **Spot checks**: Casablanca (Atlantic, spring 82), Saïdia (Med, tide
+   neutral), Tangier (strait), Oualidia (lagoon, ebb penalty). Verify the best
+   window is slack-based, not the max-flow hour.
+5. **Manual review**: compare the best window with the reference's tide times
+   and the article's ±1 h rule on 3 days.
+
+### 11.9 Phased implementation
+
+1. Tide utilities: direction, nearest-event distance, phase factor, spring/neap
+   classifier, slack duration; unit tests. **No UI change.**
+2. Fish activity v2: replace the flow term; recalibrate cuts; update README.
+3. Hunt windows + "When to get in" card.
+4. Toggle/highlight + tide arrows + night dimming.
+5. Spot metadata: Med neutral, strait current, river/lagoon ebb penalty.
+6. Swell history (`past_days=2`) + trend sentence.
+7. Docs (README §Fish activity, Info "How to read") and final checks.
+
+### 11.10 Open decisions
+
+- Replace the tide term outright (recommended) or keep `|dh/dt|` as a separate
+  "food transport" factor? Two tide terms would double-count and confuse.
+- Highlight toggle: hunt window (recommended) vs keep sea-state only and put the
+  window in the new card.
+- Window width: fixed ±1 h (reference rule) vs measured slack duration (58–71
+  min here) vs ±1 h clipped to the measured slack. Recommend fixed ±1 h for
+  entry/exit, display the measured slack inside it.
+- Ebb penalty: only river/lagoon spots (recommended) or all Atlantic spots.
+- Night: dim and label "outside daylight" (recommended) or hide.
+- Week cards: add spring/neap tag or keep only fish avg.
 
 ---
 

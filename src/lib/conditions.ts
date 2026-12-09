@@ -1,10 +1,12 @@
 import type { RawConditions } from '../api';
 import type { SpotConfig } from '../config';
-import type { Block, Conditions, DaySummary, DayView, HourPoint, Rank } from '../types';
+import type { Block, Conditions, DaySummary, DayView, FishDay, HourPoint, Rank } from '../types';
 import { computeAstro } from './astro';
 import { DAY_MS, MINUTE_MS } from './consts';
 import { scoreConditions } from './score';
 import { buildTideSeries, coefficient, tideAt, tideEvents, tideRange } from './tide';
+import { computeFishDay, flowReference, type FishSetup } from './fish';
+import { moonRiseSet } from './moon';
 import type { TideSample } from '../types';
 import { fmtDate, parseUTC } from './time';
 
@@ -81,7 +83,7 @@ export function hourScore(hour: HourPoint, blocks: Block[]): Rank {
   return block ? block.score : scoreConditions({ sea: hour.wave, wind: hour.wind, chop: hour.chop, current: hour.current }).score;
 }
 
-function summarise(date: string, hours: HourPoint[], blocks: Block[]): DaySummary {
+function summarise(date: string, hours: HourPoint[], blocks: Block[], fishAvg: number): DaySummary {
   const visible = hours.filter((h) => h.hour >= 5 && h.hour <= 21);
   const scored = (visible.length ? visible : hours).map((h) => hourScore(h, blocks));
   const score = (scored.length ? Math.min(...scored) : 3) as Rank;
@@ -95,6 +97,7 @@ function summarise(date: string, hours: HourPoint[], blocks: Block[]): DaySummar
     period,
     wind,
     barPct: Math.max(0, Math.min(100, (swell / 3) * 100)),
+    fishAvg,
   };
 }
 
@@ -109,13 +112,45 @@ export function buildConditions(
   const dates = [...new Set(hours.map((h) => h.date))].sort();
   const weekDates = dates.slice(0, 7);
 
+  const rangeOf = (date: string): number => {
+    const from = Date.parse(`${date}T00:00:00Z`) + offsetMs;
+    return tideRange(tide, from, from + DAY_MS);
+  };
+  const ranges = new Map(weekDates.map((date) => [date, rangeOf(date)]));
+
+  // Fish activity: normalise tide flow against this port's spring tide, then
+  // pre-compute the moonrise/moonset instants used by the solunar term.
+  const flowRef = flowReference([...ranges.values()], spot.coefficientUnit);
+  const moonFrom = Date.parse(`${weekDates[0]}T00:00:00Z`) - offsetMs - DAY_MS;
+  const moonTo = Date.parse(`${weekDates[weekDates.length - 1]}T00:00:00Z`) - offsetMs + 2 * DAY_MS;
+  const { rise, set } = moonRiseSet(moonFrom, moonTo, spot.lat, spot.lon);
+  const setup: FishSetup = {
+    spot,
+    tide,
+    flowRef,
+    moonEvents: [...rise, ...set].sort((a, b) => a - b),
+  };
+  const fishCache = new Map<string, FishDay>();
+  const fishFor = (date: string): FishDay => {
+    let fish = fishCache.get(date);
+    if (!fish) {
+      fish = computeFishDay(
+        hours.filter((h) => h.date === date),
+        setup,
+      );
+      fishCache.set(date, fish);
+    }
+    return fish;
+  };
+
   const dayView = (date: string): DayView => {
     const dayHours = hours.filter((h) => h.date === date);
     const blocks = buildBlocks(dayHours);
-    const summary = summarise(date, dayHours, blocks);
+    const fish = fishFor(date);
+    const summary = summarise(date, dayHours, blocks, fish.average);
     const from = Date.parse(`${date}T00:00:00Z`) + offsetMs;
     const to = from + DAY_MS;
-    const range = tideRange(tide, from, to);
+    const range = ranges.get(date) ?? rangeOf(date);
     const eventProminence = Math.max(0.03, range * 0.08);
     return {
       date,
@@ -129,6 +164,7 @@ export function buildConditions(
       tideRange: range,
       coefficient: spot.coefficientUnit ? coefficient(range, spot.coefficientUnit) : null,
       astro: computeAstro(date, spot),
+      fish,
     };
   };
 
@@ -137,7 +173,7 @@ export function buildConditions(
 
   const summaries = weekDates.map((date) => {
     const dayHours = hours.filter((h) => h.date === date);
-    return summarise(date, dayHours, buildBlocks(dayHours));
+    return summarise(date, dayHours, buildBlocks(dayHours), fishFor(date).average);
   });
 
   const best = [...summaries].sort(

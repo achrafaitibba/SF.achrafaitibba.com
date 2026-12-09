@@ -38,7 +38,8 @@ function solarParams(t: number): SolarParams {
   return { decl, eq };
 }
 
-function solarAltitude(t: number, lat: number, lon: number): number {
+/** Geometric altitude of the Sun above the horizon, degrees (UTC instant). */
+export function solarAltitude(t: number, lat: number, lon: number): number {
   const { decl, eq } = solarParams(t);
   const minutesOfDay = (((t % DAY_MS) + DAY_MS) % DAY_MS) / MINUTE_MS;
   const trueSolarTime = (minutesOfDay + eq + 4 * lon) % 1440;

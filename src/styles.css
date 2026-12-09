@@ -16,6 +16,16 @@
   --fair-soft: #fbf0d9;
   --poor: #ad3b3b;
   --poor-soft: #fae5e5;
+  --act-1: #ad3b3b;
+  --act-1-soft: #fae5e5;
+  --act-2: #b25f26;
+  --act-2-soft: #fbe8dc;
+  --act-3: #a8730c;
+  --act-3-soft: #fbf0d9;
+  --act-4: #2f7d55;
+  --act-4-soft: #e3f1e8;
+  --act-5: #0f6f4a;
+  --act-5-soft: #dff0e6;
   --shadow: 0 1px 2px rgba(16, 42, 48, 0.06), 0 8px 24px rgba(16, 42, 48, 0.04);
   --radius: 12px;
   color-scheme: light;
@@ -40,6 +50,16 @@
     --fair-soft: #332a15;
     --poor: #ef8b8b;
     --poor-soft: #3a1e1e;
+    --act-1: #ef8b8b;
+    --act-1-soft: #3a1e1e;
+    --act-2: #f0a06a;
+    --act-2-soft: #3a2618;
+    --act-3: #e0b25c;
+    --act-3-soft: #332a15;
+    --act-4: #7ad3a3;
+    --act-4-soft: #16302a;
+    --act-5: #4fd39a;
+    --act-5-soft: #12342a;
     --shadow: none;
     color-scheme: dark;
   }
@@ -899,6 +919,210 @@ table.hourly tbody th {
   font-weight: 700;
   border-radius: 4px;
   padding: 2px 7px;
+}
+
+/* ---------- hourly highlight ---------- */
+
+.hourly-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-self: center;
+}
+
+.hourly-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.legend-dot.is-go {
+  background: var(--exc);
+}
+
+.legend-dot.is-no {
+  background: var(--poor);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 4px 12px 4px 5px;
+  font-size: 12.5px;
+  line-height: 1;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.toggle:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle-track {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--line);
+  flex: none;
+  transition: background 0.15s ease;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 42, 48, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.toggle.is-on {
+  color: var(--ink);
+  border-color: var(--exc);
+}
+
+.toggle.is-on .toggle-track {
+  background: var(--exc);
+}
+
+.toggle.is-on .toggle-knob {
+  transform: translateX(13px);
+}
+
+table.hourly.is-highlighted tbody tr.is-go > * {
+  background: var(--exc-soft);
+}
+
+table.hourly.is-highlighted tbody tr.is-no > * {
+  background: var(--poor-soft);
+}
+
+table.hourly.is-highlighted tbody tr.is-go > th:first-child {
+  box-shadow: inset 3px 0 0 var(--exc);
+}
+
+table.hourly.is-highlighted tbody tr.is-no > th:first-child {
+  box-shadow: inset 3px 0 0 var(--poor);
+}
+
+/* keep the state chip readable on a tinted row */
+table.hourly.is-highlighted tbody tr.is-go .chip,
+table.hourly.is-highlighted tbody tr.is-no .chip {
+  background: var(--panel);
+}
+
+.hourly-note {
+  margin-top: 8px;
+}
+
+/* ---------- fish activity ---------- */
+
+.fish-avg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.fish-avg-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fish-avg-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.fish-avg-value .muted {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+table.hourly thead .unit {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.act {
+  display: inline-block;
+  min-width: 30px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.act-den {
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.act-1 {
+  background: var(--act-1-soft);
+  color: var(--act-1);
+}
+
+.act-2 {
+  background: var(--act-2-soft);
+  color: var(--act-2);
+}
+
+.act-3 {
+  background: var(--act-3-soft);
+  color: var(--act-3);
+}
+
+.act-4 {
+  background: var(--act-4-soft);
+  color: var(--act-4);
+}
+
+.act-5 {
+  background: var(--act-5-soft);
+  color: var(--act-5);
 }
 
 /* ---------- info ---------- */
